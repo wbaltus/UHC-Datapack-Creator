@@ -10,6 +10,7 @@ The plugin is made for **Minecraft 1.21.11**.
 | This page | Start the server and run a season |
 | [How the code works](Documentation/CODE_GUIDE.md) | Understand or change the code |
 | [Data files](Documentation/DATA_FILES.md) | Fill in players, seasons and settings |
+| [AGENTS.md](AGENTS.md) | Instructions for AI coding assistants |
 
 ## What happens during a season
 
@@ -34,6 +35,16 @@ Players who die come back, until the first kill after 20 minutes. Traitors never
 Everything works on Windows, macOS and Linux. On Windows, use `gradlew` instead of `./gradlew`. You can open the folder in IntelliJ
 IDEA as a Gradle project.
 
+### Installing Java
+
+| System | Commands |
+|---|---|
+| macOS, with [Homebrew](https://brew.sh) | `brew install --cask temurin@21`, and add `export JAVA_HOME=$(/usr/libexec/java_home -v 21)` to `~/.zshrc` |
+| Ubuntu or Debian | `sudo apt install openjdk-21-jdk` |
+| Windows | `winget install EclipseAdoptium.Temurin.21.JDK` |
+
+Open a new terminal, and check the version with `java -version`.
+
 ## Getting started
 
 | Command | Result |
@@ -46,7 +57,69 @@ IDEA as a Gradle project.
 `uhc-plugin/server`. Those settings are copied to `run` once, so you can change them there. Give yourself operator rights with
 `op <name>` in the server console.
 
-### On another server
+If a download fails the first time, for example from Mojang, use the command again.
+
+### Joining
+
+Players need Minecraft **Java Edition 1.21.11** with the mod [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat). The
+server removes everybody without the mod. To allow them, set `force_voice_chat=false` in
+`run/plugins/voicechat/voicechat-server.properties`, and restart the server.
+
+On the computer of the server, join `localhost`. For players outside your network, these ports have to be open:
+
+| Port | Used for |
+|---|---|
+| TCP 25565 | Minecraft |
+| UDP 24454 | Voice chat |
+
+### Hosting on a VPS
+
+These steps are for Ubuntu or Debian. The server uses up to 8 GB of memory, so choose a VPS with at least 10 GB.
+
+1. As `root`, install the programs, make a user for the server, and open the ports. If SSH uses another port than 22, allow that port
+   too before `ufw enable`. Some providers have a second firewall on their website.
+
+   ```bash
+   apt update && apt install -y openjdk-21-jdk tmux rsync ufw
+   adduser uhc
+   ufw allow OpenSSH
+   ufw allow 25565/tcp
+   ufw allow 24454/udp
+   ufw enable
+   ```
+
+2. On your own computer, copy the project. This leaves out the world and settings of your test server:
+
+   ```bash
+   rsync -av --exclude .git --exclude .idea --exclude .gradle --exclude build --exclude run ./ uhc@<address>:uhc/
+   ```
+
+3. Log in as `uhc`, not as `root`, and start the server in `tmux`, so that it keeps running when you log out:
+
+   ```bash
+   tmux new -s uhc
+   cd ~/uhc && ./gradlew runServer
+   ```
+
+   Leave it with Ctrl+B and then D. Go back with `tmux attach -t uhc`.
+4. Before the season, generate the world in the server console. This prevents lag when the players spread out. A radius of 750 is for
+   7 to 20 players; use 500 for fewer players, and 1000 for more.
+
+   ```
+   chunky center 0 0
+   chunky radius 750
+   chunky start
+   ```
+
+To update, stop the server, copy the project again, and start the server. This also replaces `Files/DIORITE` on the VPS.
+
+The world and settings are only in `run`, which is not in git. Stop the server and make a backup before a season:
+
+```bash
+tar -czf ~/uhc-backup-$(date +%F).tar.gz run
+```
+
+### On an existing Paper server
 
 1. Put the `.jar` from `uhc-plugin/build/libs` in `plugins`, and start the server once.
 2. Copy the files in `Files/DIORITE` to `plugins/UHC/community`, or change `community-folder` in `plugins/UHC/config.yml`.
@@ -167,11 +240,53 @@ The options are in `plugins/UHC/config.yml` on the server. For the server of `ru
 Restart the server after a change. The file contains all times, the way in which traitors are chosen, and the points for the
 Control Points and perks.
 
-### Testing with bots
+## Testing with bots
 
-1. Set `online-mode=false` in `run/server.properties`. Never do this on a public server.
-2. Start the server, and run `bots/connect_bots.sh`. On Windows, run `connect_bots.bat` in the folder `bots`. A bot joins for each participant in `players.txt`.
-3. Shorten the times in `config.yml`, so that you do not have to wait 40 minutes.
+Bots have no Minecraft account and no mods, so the server has to allow that. **With `online-mode=false`, anybody can join with the name
+of an operator.** Only do this on your own computer, or on a VPS that only your own address can reach.
+
+1. Start the server once, stop it with `stop`, and change these files:
+
+   | File in `run` | For bots | For a season |
+   |---|---|---|
+   | `server.properties` | `online-mode=false` | `online-mode=true` |
+   | `plugins/voicechat/voicechat-server.properties` | `force_voice_chat=false` | `force_voice_chat=true` |
+   | `plugins/UHC/config.yml` | Shorter times and fewer points | The original values |
+
+2. Start the server, and then the bots in a second terminal. A bot joins for each participant in `players.txt`, about 4 seconds apart:
+
+   ```bash
+   bots/connect_bots.sh                    # a server on this computer
+   bots/connect_bots.sh <address>:25565    # another server
+   ```
+
+   On Windows, use `connect_bots.bat` in the folder `bots`. Ctrl+C stops the bots.
+3. Join after the bots. If there is a bot with your name, you replace it.
+4. Start a match with these commands in the server console, one at a time:
+
+   ```
+   uhc setup
+   uhc random 7
+   uhc calls
+   uhc spread
+   uhc survival
+   uhc start
+   ```
+
+The bots do not play. Use the console to make something happen, with the names of your bots:
+
+| Command | Result |
+|---|---|
+| `damage Vogelfan 100` | Vogelfan dies |
+| `damage Kalazniq 100 minecraft:player_attack by Vogelfan` | Vogelfan kills Kalazniq |
+| `tp Vogelfan @n[type=armor_stand,tag=uhc_control_point_1]` | Vogelfan goes to the first Control Point |
+
+On a VPS, first allow only your own address, as `root`. Open the port to everybody again only after `online-mode=true` is active:
+
+```bash
+ufw delete allow 25565/tcp
+ufw allow from <your address> to any port 25565 proto tcp
+```
 
 ## Folders
 

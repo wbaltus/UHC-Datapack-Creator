@@ -1,37 +1,32 @@
 package uhc.core;
 
 /**
- * Static configuration class holding all essential, high-level metadata
- * required by the datapack and the generator.
+ * The names and version numbers of the datapack.
  */
-public class DatapackConfig {
+public final class DatapackConfig {
 
-    // --- PACK METADATA (For pack.mcmeta) ---
-    /**
-     * The minimum resource pack format version required (e.g., 88 for Minecraft 1.21.9).
-     * This value is used for both min_format and max_format.
-     */
-    public static final int PACK_FORMAT = 88;
+    private DatapackConfig() {
+    }
 
-    /**
-     * The user-friendly description displayed in the Minecraft resource pack list.
-     */
-    public static final String PACK_DESCRIPTION = "Example pack for Minecraft 1.21.9";
+    /** The version of this program. */
+    public static final String VERSION = "4.0";
 
-    // --- FILE SYSTEM CONFIGURATION (For Generator) ---
-    /**
-     * The name of the custom namespace where all primary functions and resources reside
-     * (e.g., used in data/uhc_core_pack/).
-     */
-    public static final String CUSTOM_NAMESPACE = "uhc_core_pack";
+    /** The Minecraft version for which the datapack is made. */
+    public static final String MINECRAFT_VERSION = "1.21.11";
 
-    /**
-     * The name of the top-level folder generated inside the datapacks directory.
-     */
-    public static final String DATAPACK_FOLDER_NAME = "uhc_datapack";
+    /** The data pack format of {@link #MINECRAFT_VERSION}. */
+    public static final int PACK_FORMAT_MAJOR = 94;
+    public static final int PACK_FORMAT_MINOR = 1;
 
-    /**
-     * The root directory where the final datapack folder will be placed.
-     */
-    public static final String OUTPUT_DIR_ROOT = "Server/world/datapacks";
+    public static final String PACK_DESCRIPTION = "A datapack designed specifically for UHC. Version: " + VERSION + ".";
+
+    public static final String MINECRAFT_NAMESPACE = "minecraft";
+
+    /** The namespace of everything that is made by this program, for example {@code uhc:startup/start_game}. */
+    public static final String CUSTOM_NAMESPACE = "uhc";
+
+    /** @return the name of the folder of the datapack of a season. */
+    public static String getFolderName(String uhcNumber) {
+        return "uhc-datapack-" + uhcNumber + "v" + VERSION;
+    }
 }

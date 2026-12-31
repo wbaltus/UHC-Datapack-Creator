@@ -1,79 +1,150 @@
 package uhc.components.tags;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import uhc.components.functions.FunctionPath;
 import uhc.core.DatapackComponent;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Objects;
 
 /**
- * Represents a Minecraft function tag file (e.g., tick.json or load.json).
+ * 🏷️ **Minecraft Function Tag Component**
  * <p>
- * File location: data/&lt;namespace&gt;/tags/function/&lt;name&gt;.json
+ * This class represents a Minecraft function tag JSON file. These tags allow the game
+ * to group multiple functions under a single alias (e.g., {@code #minecraft:tick})
+ * for automatic execution or organizational purposes.
+ * </p>
+ * <p><b>File Structure:</b> {@code data/<namespace>/tags/function/<name>.json}</p>
  */
 public class FunctionTag implements DatapackComponent {
 
-    private final String name;
-    private final List<String> functions = new ArrayList<>();
+    // --- 📂 Constants ---
+
+    /** * The relative directory path where function tags are stored within a namespace.
+     * Minecraft 1.21+ uses the singular 'function' folder inside 'tags'.
+     */
+    private static final String CATEGORY_FOLDER = "tags/function";
+
+    /** * The standard file extension for Minecraft tag definitions.
+     */
+    private static final String FILE_EXTENSION = ".json";
+
+    /** * Shared Jackson {@link ObjectMapper} used to construct and serialize the JSON tree.
+     */
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+    // --- 🛠️ Fields ---
+
+    /** * The type-safe path identity of the tag (e.g., {@code LOAD} or {@code TICK}).
+     * This defines the final filename and the tag's purpose.
+     */
+    private final FunctionTagPath tagPath;
+
+    /** * The ordered list of {@link FunctionPath} references that this tag will execute.
+     * Maintains the sequence in which functions are called by the game engine.
+     */
+    private final List<FunctionPath> functions = new ArrayList<>();
+
+    // --- 🏗️ Constructor ---
 
     /**
-     * Creates a new Function Tag.
-     * @param name The name of the tag (e.g., "tick" or "load").
-     * Do not include the .json extension.
+     * Constructs a new Function Tag instance.
+     * @param tagPath The {@link FunctionTagPath} defining the identity of this tag; must not be null.
+     * @throws NullPointerException if the tagPath argument is null.
      */
-    public FunctionTag(String name) {
-        // specific safety check: remove .json if the user accidentally added it
-        if (name.endsWith(".json")) {
-            this.name = name.substring(0, name.length() - 5);
-        } else {
-            this.name = name;
-        }
+    public FunctionTag(FunctionTagPath tagPath) {
+        this.tagPath = Objects.requireNonNull(tagPath, "Tag Initialization Error: The FunctionTagPath cannot be null.");
     }
 
+    // --- 🛰️ Datapack Identity Methods ---
+
     /**
-     * Returns the category folder for this component.
-     * Note: Minecraft 1.21+ uses the singular 'function' folder inside 'tags'.
+     * Retrieves the category folder used for directory organization within the datapack.
+     * @return The constant {@code "tags/function"}.
      */
     @Override
     public String getCategory() {
-        return "tags/function";
-    }
-
-    @Override
-    public String getPath() {
-        return name + ".json";
+        return CATEGORY_FOLDER;
     }
 
     /**
-     * Adds a function to this tag.
-     * * @param functionId The full resource location of the function.
-     * Format: "namespace:path/to/function"
-     * Example: "uhc_core_pack:init/load"
+     * Constructs the relative file path for this tag, including the file extension.
+     * @return The formatted filename (e.g., {@code "tick.json"}).
+     * @throws IllegalStateException if the internal tagPath produces a null or blank name.
      */
-    public void addFunction(String functionId) {
-        this.functions.add(functionId);
+    @Override
+    public String getPath() {
+        String name = this.tagPath.getPath();
+        if (name == null || name.isBlank()) {
+            throw new IllegalStateException("Tag Path Error: The FunctionTagPath returned a null or blank filename for: " + this.tagPath);
+        }
+        return name + FILE_EXTENSION;
     }
 
+    // --- ⚔️ Management Methods ---
+
+    /**
+     * Appends a single function reference to this tag's values list.
+     * @param functionPath The {@link FunctionPath} to be included; must not be null.
+     * @throws NullPointerException if the functionPath is null.
+     */
+    public void addFunction(FunctionPath functionPath) {
+        Objects.requireNonNull(functionPath, "Tag Edit Error: Cannot add a null FunctionPath to tag: " + this.tagPath.getPath());
+        this.functions.add(functionPath);
+    }
+
+    /**
+     * Appends a collection of function references to this tag's values list.
+     * @param functionPaths The list of functions to add; must not be null and must not contain null elements.
+     * @throws NullPointerException if the list is null or if any specific element in the list is null.
+     */
+    public void addAll(List<FunctionPath> functionPaths) {
+        Objects.requireNonNull(functionPaths, "Tag Edit Error: The provided function list for tag '" + this.tagPath.getPath() + "' is null.");
+        for (FunctionPath fp : functionPaths) {
+            // Re-using addFunction to ensure individual element validation
+            this.addFunction(fp);
+        }
+    }
+
+    // --- ⚙️ Content Generation (Jackson) ---
+
+    /**
+     * Generates the compliant JSON content for the Minecraft tag file.
+     * <p>Uses the Jackson tree model to build an object with a {@code "values"} array
+     * containing the fully qualified identifiers of the stored functions.</p>
+     * @return A pretty-printed JSON string containing the function values.
+     * @throws RuntimeException if JSON construction fails or if a function produces a null identifier.
+     */
     @Override
     public String generateContent() {
-        // If the list is empty, return a simple empty JSON object to avoid formatting errors
-        if (functions.isEmpty()) {
-            return "{\n  \"values\": []\n}";
-        }
+        try {
+            // Initialize the root JSON object: {}
+            ObjectNode root = MAPPER.createObjectNode();
 
-        // Collect all function IDs, wrap them in quotes, and join them with a comma and newline
-        // Indentation (4 spaces) is added here to align with the text block below
-        String values = functions.stream()
-                .map(id -> "    \"" + id + "\"")
-                .collect(Collectors.joining(",\n"));
+            // Create the "values" array: "values": []
+            ArrayNode valuesArray = root.putArray("values");
 
-        // Use a multi-line text block for clean JSON structure
-        // %s will be replaced by the list of formatted functions
-        return String.format("""
-                {
-                  "values": [
-                %s
-                  ]
+            // Populating the array with identifiers
+            for (FunctionPath fp : this.functions) {
+                String identifier = fp.getIdentifier();
+
+                // Strict validation: No null identifiers allowed in the output
+                if (identifier == null || identifier.isBlank()) {
+                    throw new IllegalStateException("Tag Content Error: FunctionPath in tag '" + this.tagPath.getPath() + "' produced a null identifier.");
                 }
-                """, values);
+
+                valuesArray.add(identifier);
+            }
+
+            // Return the serialized JSON with indentation for readability
+            return MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(root);
+
+        } catch (Exception e) {
+            // Clear Error Message: Wrap the exception with the specific tag context
+            throw new RuntimeException("CRITICAL GENERATION FAILURE: Error building JSON for function tag [" + this.tagPath.getPath() + "]. Reason: " + e.getMessage(), e);
+        }
     }
 }

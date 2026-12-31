@@ -34,6 +34,11 @@ public final class CommunityFiles {
         this.folder = Path.of("Files", mode.getFolder());
     }
 
+    /** @return the folder with all files of the community. */
+    public Path getFolder() {
+        return folder;
+    }
+
     /** A location for a control point. */
     public record ControlPointLocation(BlockPos pos, BiomeId biome) {}
 

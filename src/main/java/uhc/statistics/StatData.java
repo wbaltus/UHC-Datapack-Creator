@@ -54,6 +54,16 @@ public class StatData {
         return load(DATA_FOLDER.resolve(name + ".txt"));
     }
 
+    /** Loads the latest data of a community. The result is empty if the community has no statistics. */
+    public static StatData loadLatest(Path communityFolder) throws IOException {
+        Path file = communityFolder.resolve("Statistics").resolve(LATEST + ".txt");
+        if (Files.notExists(file)) {
+            System.out.println("There are no statistics in " + file + ". Only the ranks in players.txt are used.");
+            return new StatData();
+        }
+        return load(file);
+    }
+
     public static StatData load(Path file) throws IOException {
         StatData data = new StatData();
         String section = "";

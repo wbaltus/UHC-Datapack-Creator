@@ -22,7 +22,7 @@ public final class TeamFunctions {
     }
 
     /** Settings of the team selection. The bounds are used by the algorithm, the tolerances to accept its result. */
-    static class Settings {
+    public static class Settings {
         int teamSize;
         double lowerBound;
         double upperBound;
@@ -30,10 +30,23 @@ public final class TeamFunctions {
         double upperTolerance;
         int maxConnections;
         double noise;
+
+        /** The normal settings for teams of this size. */
+        public static Settings forTeamSize(int teamSize) {
+            Settings settings = new Settings();
+            settings.teamSize = teamSize;   // Number of players per team
+            settings.lowerBound = 5;        // Maximum negative deviation of score median
+            settings.upperBound = 5;        // Maximum positive deviation of score mean
+            settings.lowerTolerance = settings.lowerBound + 5;  // Maximum allowed negative deviation
+            settings.upperTolerance = settings.upperBound + 5;  // Maximum allowed positive deviation
+            settings.maxConnections = 2;    // Maximum number of times players have played together
+            settings.noise = 20;            // Additional score noise to account for inaccuracies
+            return settings;
+        }
     }
 
     /** A line of players.txt. */
-    record Participant(int index, String name, double rank) {
+    public record Participant(int index, String name, double rank) {
     }
 
     /** Average score per team, compensated for teams that are not of the desired size (getTeamScore.m). */

@@ -153,7 +153,7 @@ The comment at the top of each `.mcfunction` file shows which Java class made it
 - Location: `uhc:startup/developer/developer_potion_control`
 - Execution: Repeats every second
 - Parents: `timer_developer_20`
-- Children: `developer_mode`, `into_calls`, `predictions`, `spread_players`, `start_game`, `survival_mode`
+- Children: `developer_mode`, `into_calls`, `predictions`, `spread_players`, `start_game`, `survival_mode`, `teams`
 
 ### disable_respawn
 - Disable automatic respawn mechanic.
@@ -391,7 +391,7 @@ The comment at the top of each `.mcfunction` file shows which Java class made it
 - Puts players on the teams of the team generator. Only exists after you generate teams in the menu.
 - Location: `uhc:startup/teams/teams`
 - Execution: Runs once when it is called
-- Parents: -
+- Parents: `developer_potion_control`
 - Children: -
 
 ### teams_alive_check

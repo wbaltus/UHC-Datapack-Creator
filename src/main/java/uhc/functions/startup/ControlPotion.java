@@ -15,7 +15,7 @@ public enum ControlPotion {
     DEVELOPER_MODE("Developer Mode", "Set operational mode to Developer Mode.",
             "808080", EffectId.SPEED, FunctionPath.DEVELOPER_MODE),
     ASSIGN_TEAMS("Assign Teams", "Assign players to teams.",
-            "FF9933", EffectId.WEAKNESS, FunctionPath.RANDOM_TEAMS), // This function does not exist without a number, see issue 132.
+            "FF9933", EffectId.WEAKNESS, FunctionPath.TEAMS), // Only exists after teams have been generated.
     PREDICTIONS("Predictions", "Who will win this season?",
             "6633CC", EffectId.SLOW_FALLING, FunctionPath.PREDICTIONS),
     INTO_CALLS("Into Calls", "Allow players to gather in their Discord channel.",

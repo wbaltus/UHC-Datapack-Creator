@@ -72,8 +72,13 @@ public class Chart extends JPanel {
 
     /** Uses the largest centered square, for drawings without visible axes. */
     void squareAxes(double min, double max) {
-        int size = Math.min(getWidth(), getHeight());
-        axes(new Rectangle((getWidth() - size) / 2, (getHeight() - size) / 2, size, size), min, max, min, max);
+        squareAxes(min, max, getWidth());
+    }
+
+    /** Uses the largest centered square in the left part of the panel. */
+    void squareAxes(double min, double max, int width) {
+        int size = Math.min(width, getHeight());
+        axes(new Rectangle((width - size) / 2, (getHeight() - size) / 2, size, size), min, max, min, max);
     }
 
     double x(double value) {

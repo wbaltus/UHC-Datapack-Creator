@@ -12,16 +12,20 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.function.BooleanSupplier;
 import java.util.stream.IntStream;
 
 /**
  * Creates balanced teams of players that have not played together often (teamSelector_v2.m).
- * Uses players.txt and preAssignedTeams.txt, and writes random_teams.mcfunction.
+ * The menu uses it to create the teams of the datapack. When started separately, it uses players.txt and
+ * preAssignedTeams.txt, and writes random_teams.mcfunction.
  */
 public class TeamSelectorV2 {
 
     private static final boolean PLOT_RESULTS = true;
     private static final boolean VERBOSE = false;
+    /** Number of players per team, only used when this class is started separately. */
+    private static final int TEAM_SIZE = 7;
     /** Seasons of this many years ago no longer count as experience. */
     private static final int EXPIRATION_YEARS = 4;
     private static final double SIZE_PRIORITY = 1e6;
@@ -30,14 +34,14 @@ public class TeamSelectorV2 {
     private final Settings settings;
     private final Random random;
 
-    TeamSelectorV2(StatData data, Settings settings, Random random) {
+    public TeamSelectorV2(StatData data, Settings settings, Random random) {
         this.data = data;
         this.settings = settings;
         this.random = random;
     }
 
     /** Players with their (noisy) score, and optionally the team they are in. */
-    static class Pool {
+    public static class Pool {
         final List<Integer> indices = new ArrayList<>();
         final List<String> names = new ArrayList<>();
         final List<Double> scores = new ArrayList<>();
@@ -65,25 +69,41 @@ public class TeamSelectorV2 {
         int[] teamArray() {
             return teams.stream().mapToInt(Integer::intValue).toArray();
         }
+
+        /** The identifiers of the players in each team. */
+        public List<List<Integer>> getTeams() {
+            return IntStream.rangeClosed(1, teams.stream().max(Comparator.naturalOrder()).orElse(0))
+                    .mapToObj(team -> IntStream.range(0, teams.size()).filter(i -> teams.get(i) == team).mapToObj(indices::get).toList())
+                    .toList();
+        }
     }
 
+    /** Starts the selector separately. The menu of the program uses it through uhc.team.TeamGenerator. */
     public static void main(String[] args) throws IOException {
-        Settings settings = new Settings();
-        settings.teamSize = 7;          // Number of players per team
-        settings.lowerBound = 5;        // Maximum negative deviation of score median
-        settings.upperBound = 5;        // Maximum positive deviation of score mean
-        settings.lowerTolerance = settings.lowerBound + 5;  // Maximum allowed negative deviation
-        settings.upperTolerance = settings.upperBound + 5;  // Maximum allowed positive deviation
-        settings.maxConnections = 2;    // Maximum number of times players have played together
-        settings.noise = 20;            // Additional score noise to account for inaccuracies
-
-        new TeamSelectorV2(StatData.load(args), settings, new Random()).run();
-    }
-
-    private void run() throws IOException {
         List<Participant> participants = TeamFunctions.importPlayers(StatData.COMMUNITY_FOLDER.resolve("players.txt"));
         List<int[]> preAssignedTeams = TeamFunctions.importTeams(StatData.COMMUNITY_FOLDER.resolve("preAssignedTeams.txt"));
+        Scanner scanner = new Scanner(System.in);
 
+        Pool teams = new TeamSelectorV2(StatData.load(args), Settings.forTeamSize(TEAM_SIZE), new Random())
+                .select(participants, preAssignedTeams, () -> {
+                    System.out.print("Which team should be picked? (1) no constraints, (2) team up constraint: ");
+                    return !scanner.hasNextLine() || !scanner.nextLine().trim().equals("1");
+                }, TeamProgress.NONE);
+
+        StatData.writeOutput("random_teams.mcfunction", joinCommands(teams.teamArray(), teams.nameArray()), " \n");
+        if (PLOT_RESULTS) TeamConnectivityDiagram.show(teams.teamArray(), teams.nameArray());
+    }
+
+    /**
+     * Divides the players into teams.
+     *
+     * @param preAssignedTeams the identifiers of the players in each fixed team
+     * @param useOptimized     is asked after both compositions are shown: true for the one that avoids players who often
+     *                         played together, false for the one that is only based on the scores
+     * @param progress         is informed of each better composition
+     * @return all players with their team (from 1), sorted by identifier
+     */
+    public Pool select(List<Participant> participants, List<int[]> preAssignedTeams, BooleanSupplier useOptimized, TeamProgress progress) {
         // Split the participants in players to optimize and pre-assigned players
         Pool all = determineScores(participants, LocalDate.now());
         Pool optimize = new Pool();
@@ -95,43 +115,48 @@ public class TeamSelectorV2 {
         }
         int teamNumber = optimize.indices.size() / settings.teamSize;
 
-        Pool result = new Pool();
+        // The team of every player, in the order of the participants
+        int[] preAssigned = new int[all.indices.size()];
+        for (int i = 0; i < preAssignedTeams.size(); i++) {
+            for (int index : preAssignedTeams.get(i)) {
+                int row = all.indices.indexOf(index);
+                if (row < 0) throw new IllegalArgumentException("Pre-assigned player " + index + " is not participating");
+                preAssigned[row] = teamNumber + i + 1;
+            }
+        }
+        progress.start(all.nameArray(), all.scoreArray(), settings.teamSize);
+
+        int[] chosen = preAssigned;
         if (!optimize.indices.isEmpty()) {
             int[] initial = initialTeams(optimize.scoreArray(), teamNumber);
-            int[] optimized = optimizeTeams(optimize, initial, teamNumber);
+            progress.update(combine(all, preAssigned, optimize, initial));
+            int[] optimized = optimizeTeams(optimize, initial, teamNumber,
+                    (phase, best) -> progress.update(combine(all, preAssigned, optimize, best)));
 
             System.out.println("No constraints:");
             display(optimize, initial);
             System.out.println("Team up constraint:");
             display(optimize, optimized);
 
-            System.out.print("Which team should be picked? (1) no constraints, (2) team up constraint: ");
-            Scanner scanner = new Scanner(System.in);
-            int[] chosen = scanner.hasNextLine() && scanner.nextLine().trim().equals("1") ? initial : optimized;
+            chosen = combine(all, preAssigned, optimize, useOptimized.getAsBoolean() ? optimized : initial);
             System.out.println();
-            for (int i = 0; i < chosen.length; i++) {
-                result.add(optimize.indices.get(i), optimize.names.get(i), optimize.scores.get(i), chosen[i]);
-            }
         }
+        int[] teams = TeamFunctions.eliminateEmptyTeams(chosen);
+        progress.update(teams);
 
-        for (int i = 0; i < preAssignedTeams.size(); i++) {
-            for (int index : preAssignedTeams.get(i)) {
-                int row = all.indices.indexOf(index);
-                if (row < 0) throw new IllegalArgumentException("Pre-assigned player " + index + " is not participating");
-                result.add(index, all.names.get(row), all.scores.get(row), teamNumber + i + 1);
-            }
-        }
-
-        // Sort by player index
         Pool sorted = new Pool();
-        IntStream.range(0, result.indices.size()).boxed().sorted(Comparator.comparing(result.indices::get))
-                .forEach(i -> sorted.add(result.indices.get(i), result.names.get(i), result.scores.get(i), result.teams.get(i)));
-        int[] teams = TeamFunctions.eliminateEmptyTeams(sorted.teamArray());
-
+        IntStream.range(0, teams.length).boxed().sorted(Comparator.comparing(all.indices::get))
+                .forEach(i -> sorted.add(all.indices.get(i), all.names.get(i), all.scores.get(i), teams[i]));
         System.out.println("Final teams:");
-        display(sorted, teams);
-        StatData.writeOutput("random_teams.mcfunction", joinCommands(teams, sorted.nameArray()), " \n");
-        if (PLOT_RESULTS) TeamConnectivityDiagram.show(teams, sorted.nameArray());
+        display(sorted, sorted.teamArray());
+        return sorted;
+    }
+
+    /** Adds the teams of the optimized players to the teams of all players. */
+    private static int[] combine(Pool all, int[] preAssigned, Pool optimize, int[] teams) {
+        int[] combined = preAssigned.clone();
+        for (int i = 0; i < teams.length; i++) combined[all.indices.indexOf(optimize.indices.get(i))] = teams[i];
+        return combined;
     }
 
     private static boolean contains(int[] team, int index) {
@@ -154,17 +179,15 @@ public class TeamSelectorV2 {
 
         Pool pool = new Pool();
         for (Participant participant : participants) {
-            String name = participant.name();
             double rank = participant.rank();
             double experience = 0;
             if (participant.index() <= data.players.size()) {
                 StatPlayer player = data.player(participant.index());
-                name = player.name;
                 if (!Double.isNaN(player.rank)) rank = player.rank;
                 for (int i = firstSeason; i < player.participation.length; i++) experience += player.participation[i];
             }
             double noise = settings.noise * Math.exp(-experience) * random.nextGaussian();
-            pool.add(participant.index(), name, Math.max(rank + noise, 0), 0);
+            pool.add(participant.index(), participant.name(), Math.max(rank + noise, 0), 0);
         }
         return pool;
     }
@@ -205,14 +228,13 @@ public class TeamSelectorV2 {
     }
 
     /** Runs the genetic algorithm until the team scores are within the tolerance, which grows after each failure. */
-    int[] optimizeTeams(Pool pool, int[] initial, int teamNumber) {
+    int[] optimizeTeams(Pool pool, int[] initial, int teamNumber, GeneticAlgorithm.Listener listener) {
         double[] scores = pool.scoreArray();
         int[][] adjacency = TeamFunctions.createConnectivityAdjacencyMatrix(data.connections, pool.indexArray());
-        // The listeners in TeamPlots can be used instead of null to follow the progress
         GeneticAlgorithm algorithm = new GeneticAlgorithm(
                 teams -> TeamFunctions.groupPlayers(teams, scores, teamNumber, settings.teamSize),
                 teams -> prioritizeSize(TeamFunctions.constrainTeams(teams, scores, teamNumber, adjacency, settings), teamNumber),
-                initial.length, teamNumber, random, null);
+                initial.length, teamNumber, random, listener);
 
         while (true) {
             int[] teams = algorithm.run(initial);

@@ -8,7 +8,7 @@ import java.awt.Color;
 import java.awt.Rectangle;
 
 /**
- * Listeners that show the progress of the genetic algorithm. They are optional, see TeamSelectorV2.optimizeTeams.
+ * Listeners that show the progress of the genetic algorithm. They are optional, and can be passed to TeamSelectorV2.optimizeTeams.
  */
 public final class TeamPlots {
 

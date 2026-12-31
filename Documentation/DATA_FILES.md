@@ -17,9 +17,9 @@ file.
 | [`quotes.txt`](#quotestxt) | Quotes that are shown during the game | Datapack |
 | [`seasonData.txt`](#seasondatatxt) | All seasons | Datapack |
 | [`preAssignedTeams.txt`](#preassignedteamstxt) | Fixed teams | Teams, statistics |
-| [`playerConnections.txt`](#playerconnectionstxt) | Who was in a team together | Teams |
+| [`playerConnections.txt`](#playerconnectionstxt) | Who was in a team together | Updated by teams |
 | [`playerData.txt`](#playerdatatxt) | Results per player | Nothing |
-| [`Statistics/`](#statistics) | Results and ranks of all seasons | Statistics |
+| [`Statistics/`](#statistics) | Results and ranks of all seasons | Teams, statistics |
 | `Reddit/` | Texts of the Reddit posts | Nothing |
 
 `nicknames.txt`, `playerConnections_copy.txt` and `Statistics/Output/` are generated, and ignored by git.
@@ -51,6 +51,7 @@ The last two are only needed if `GameOptions.TRAITOR_FACTION` is on.
 
 - **Name:** the exact Minecraft username.
 - **Rank:** a whole number, calculated with the [statistics](../README.md#ranks-and-statistics). For a new player this is an estimate.
+  The team generator only uses this rank for players who are not in the statistics yet.
 - **Last traitor season:** `0` if the player has never been a traitor.
 - **Participating:** `true` if the player takes part in the coming season.
 
@@ -140,3 +141,6 @@ seasons.
 | `[connections]` | Pair of players | Identifiers and the number of times they were in a team together |
 
 `NaN` means that there is no value for that season.
+
+The team generator uses the ranks, participation and connections in the latest file, so the connections in
+`playerConnections.txt` do not affect the teams.

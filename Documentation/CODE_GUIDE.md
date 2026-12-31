@@ -76,8 +76,8 @@ All code is in `src/main/java/uhc`.
 | `menu` | The menu in the console |
 | `data.files` | Reads and writes the files in `Files` |
 | `server` | Server settings, structures and plugins |
-| `team` | The team generator |
-| `statistics` | Ranks, statistics and another team selector. These are separate programs, see the [README](../README.md#ranks-and-statistics) |
+| `team` | Connects the team selector to the menu and the datapack |
+| `statistics` | The team selector, ranks and statistics. Most classes are separate programs, see the [README](../README.md#ranks-and-statistics) |
 | `logging`, `util` | Console messages and JSON |
 
 **The UHC**
@@ -309,18 +309,25 @@ flowchart LR
 
 ## Creating teams
 
-`TeamGenerator` divides the participants into teams with about the same total rank.
+`TeamGenerator` connects the menu, the team selector and the datapack:
 
-1. **Pre-assigned teams** are taken out first.
-2. **The team size** follows from the number of remaining players, see the [README](../README.md#creating-teams).
-3. **One composition** is made team by team. The best remaining player starts a team, and gets random teammates that bring the
-   total rank close to the average and that did not play together too often. If nobody fits, the limits become wider.
-4. **Remaining players** join the teams with the lowest rank. A team with an extra player counts 30 rank points more.
-5. **This is repeated** about 3 million times for the first composition, and 300,000 times for each of the five others.
-   Each new composition is compared with the best one so far, from the strongest to the weakest team. At the first clear
-   difference in rank, the new one is only better if its next team is weaker.
+1. It reads the participants, the pre-assigned teams and the statistics, and asks for the team size.
+2. `TeamSelectorV2` divides the players.
+3. `TeamsFunction` writes the teams to the datapack, and `CommunityFiles` saves who played together.
 
-`TeamsFunction` then writes the chosen teams to the datapack, and `CommunityFiles` saves who played together.
+`TeamSelectorV2.select` works like this:
+
+1. **Scores.** Each player gets the rank from the statistics, plus a random deviation that is smaller for experienced players. For
+   players who are not in the statistics, the rank in `players.txt` is used.
+2. **First composition** (no constraints). Each team gets the best and the worst player who are left, and then the players who
+   bring its average closest to the average of everyone.
+3. **Second composition** (team up constraint). `GeneticAlgorithm` starts with the first composition and keeps changing and
+   combining the best ones. The limits are in `TeamFunctions.Settings`: the difference in score, and how often teammates may have
+   played together. If the scores do not fit, the limits become wider and the algorithm runs again.
+4. **Pre-assigned teams** are not changed. They get the last colors.
+
+The selector reports each better composition to a `TeamProgress`. `LiveTeamView` uses this to draw the window. Automatic runs use
+`TeamProgress.NONE`, which does nothing.
 
 ## Common changes
 
@@ -339,6 +346,7 @@ flowchart LR
 | Banned items | `functions.util.RemoveBannedItemsFunction` |
 | Start potions | `functions.startup.ControlPotion` |
 | Objectives in the sidebar | `score.ScoreboardObjectives` |
+| Limits of the team selector | `statistics.TeamFunctions.Settings` |
 | World seed and server settings | `server.ServerFiles` |
 | Plugins | `server.Plugin` |
 | Season, players and quotes | The [data files](DATA_FILES.md) |
@@ -369,6 +377,7 @@ There are no automatic tests, so check a change like this:
 | `Data Error: ... has 3 values, but 5 are needed.` | A line in a data file is not complete. The message shows the line and the file |
 | `Data Error: The file ... does not exist.` | The community misses a data file, or the program was not started in the project folder |
 | `Session Error: No data has been loaded yet.` | `GameSession.current()` was used before the data was loaded |
+| `Team Error: ...` | The players cannot be divided, or `preAssignedTeams.txt` or `uhcNumber` is not correct. The message explains which |
 | `Generator Error: Two parts of the datapack use the file ...` | A function was added to `FunctionModules` twice, or two classes use the same path |
 | `Function Error: Failed to build ...` | A command in `build` got a wrong value. The rest of the message explains which one |
 | `This plugin is listed in Plugin.java, but the file does not exist.` | The name in `server.Plugin` is different from the file in `plugins` |

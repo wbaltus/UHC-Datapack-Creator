@@ -1,6 +1,6 @@
-# UHC Function List
+# Function list
 
-All functions in the datapack, with their location and the functions that call them.
+All functions in the datapack, what they do, and which functions call them.
 
 ## Running a function
 
@@ -12,27 +12,19 @@ Functions are in folders, and the folder is a part of the name. For example:
 
 An `i` at the end of a name stands for a number, for example `control_point_1`.
 
-To prepare a season, run `uhc:init/initialize` once in a new world, and then `uhc:startup/developer/developer_mode`.
-That function gives you potions for all other steps.
+The [README](../README.md#running-a-season) explains which functions you need to run a season.
 
-## Adding a function
+## Reading the list
 
-1. Add a name to `FunctionPath`, together with the folder of the function.
-2. Make a class in the matching package in `src/main/java/uhc/functions`. It extends `GeneratedFunction`, and adds its
-   commands in `build`.
-3. Add the class to `FunctionModules`.
+- **Location:** the complete name, to use in a command.
+- **Execution:** whether the function runs once, or is repeated by a timer. A function with conditions can be checked more
+  often than it really runs.
+- **Parents:** the functions that call this function. A function without parents is run by hand.
+- **Children:** the functions that this function calls. The potions of `developer_mode` are listed as children of
+  `developer_potion_control`.
 
-## Changing the game
-
-| Subject | Where |
-|---|---|
-| Turn parts of the UHC on or off | `uhc.game.GameOptions` |
-| Times and limits of the game | `uhc.game.GameRules` |
-| Teams and their colors | `uhc.game.team.TeamRegistry` |
-| Control points and perks | `uhc.game.control_points` |
-| Loot of the care packages | `uhc.functions.care_packages.SupplyDrop` |
-| Plugins on the server | `uhc.server.Plugin` |
-| Version numbers | `uhc.core.DatapackConfig` |
+The comment at the top of each `.mcfunction` file shows which Java class made it. See
+[How the code works](CODE_GUIDE.md) for the timers, and to add or change a function. Add new functions to this list by hand.
 
 ## Functions
 

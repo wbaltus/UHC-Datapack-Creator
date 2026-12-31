@@ -3,7 +3,7 @@
 A [Paper](https://papermc.io/) plugin that runs **The Diorite Experts UltraHardCore (UHC)**: a survival competition for teams, in
 which health does not regenerate naturally. It comes with tools that create balanced teams and calculate the ranks.
 
-The plugin is made for **Minecraft 1.21.11**.
+The plugin is made for **Minecraft 26.3**, the latest version with a stable Paper build.
 
 | Document | Read it to |
 |---|---|
@@ -33,7 +33,7 @@ that are left.
 
 ## Requirements
 
-- JDK 21 or newer. Gradle downloads JDK 21 itself if you have another version.
+- JDK 21 or newer to start Gradle. Minecraft needs Java 25, which Gradle downloads itself if you do not have it.
 - 8 GB of free memory for the server.
 
 Everything works on Windows, macOS and Linux. On Windows, use `gradlew` instead of `./gradlew`. You can open the folder in IntelliJ
@@ -65,7 +65,7 @@ If a download fails the first time, for example from Mojang, use the command aga
 
 ### Joining
 
-Players need Minecraft **Java Edition 1.21.11** with the mod [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat). The
+Players need Minecraft **Java Edition 26.3** with the mod [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat). The
 server removes everybody without the mod. To allow them, set `force_voice_chat=false` in
 `run/plugins/voicechat/voicechat-server.properties`, and restart the server.
 
@@ -277,7 +277,8 @@ of an operator.** Only do this on your own computer, or on a VPS that only your 
    uhc start
    ```
 
-The bots do not play. Use the console to make something happen, with the names of your bots:
+The bots do not play, and use an older Minecraft version. After a bot goes to another dimension, nothing can hurt it until it joins
+again. Use the console to make something happen, with the names of your bots:
 
 | Command | Result |
 |---|---|

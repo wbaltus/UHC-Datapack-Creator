@@ -60,6 +60,7 @@ flowchart TD
    table, the `tags` folder and the `worldgen` folder. Nothing is written yet.
 4. **Write the files.** `Generator` writes only the files that changed, and deletes files that no longer belong in the datapack.
    The generated teams (`startup/teams/teams.mcfunction`) are kept, because they are made in a separate step.
+   It also copies the icon, `pack.png`, from `src/main/resources`.
 5. **Menu or teams.** Without arguments the menu opens. With arguments teams are generated without questions.
 
 The data has to be loaded before the functions are built. `GameSession.current()` and the registries give an error if that
@@ -348,6 +349,7 @@ The selector reports each better composition to a `TeamProgress`. `LiveTeamView`
 | Start potions | `functions.startup.ControlPotion` |
 | Objectives in the sidebar | `score.ScoreboardObjectives` |
 | Limits of the team selector | `statistics.TeamFunctions.Settings` |
+| Icon of the datapack | `src/main/resources/pack.png`, a square image |
 | World seed and server settings | `server.ServerFiles` |
 | Plugins | `server.Plugin` |
 | Season, players and quotes | The [data files](DATA_FILES.md) |

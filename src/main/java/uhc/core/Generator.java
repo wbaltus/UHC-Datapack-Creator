@@ -1,9 +1,11 @@
 package uhc.core;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -20,6 +22,8 @@ import java.util.stream.Stream;
 public class Generator {
 
     private static final Logger LOGGER = Logger.getLogger(Generator.class.getName());
+    /** The icon of the datapack, in src/main/resources. */
+    private static final String ICON = "pack.png";
 
     /** Files that are made by another part of the program, and may not be deleted. */
     private final Set<Path> keptFiles = new HashSet<>();
@@ -51,6 +55,7 @@ public class Generator {
         for (Map.Entry<Path, String> file : files.entrySet()) {
             writeIfChanged(folder.resolve(file.getKey()), file.getValue());
         }
+        copyIcon(folder.resolve(ICON));
     }
 
     /** Writes one component without changing the rest of the datapack. */
@@ -110,6 +115,21 @@ public class Generator {
                 }
             } else if (isEmpty(path)) {
                 Files.delete(path);
+            }
+        }
+    }
+
+    /** Copies the icon, or removes the old one if the program has no icon. */
+    private void copyIcon(Path target) throws IOException {
+        try (InputStream icon = Generator.class.getClassLoader().getResourceAsStream(ICON)) {
+            if (icon == null) {
+                LOGGER.warning("There is no " + ICON + " in the resources, so the datapack has no icon.");
+                Files.deleteIfExists(target);
+                return;
+            }
+            final byte[] content = icon.readAllBytes();
+            if (!Files.exists(target) || !Arrays.equals(Files.readAllBytes(target), content)) {
+                Files.write(target, content);
             }
         }
     }

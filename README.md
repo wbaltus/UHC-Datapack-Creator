@@ -212,6 +212,7 @@ For other changes, such as times, teams or loot, see [Common changes](Documentat
 | Folder | Contents |
 |---|---|
 | `src\main\java\uhc` | Source code, see [How the code works](Documentation/CODE_GUIDE.md) |
+| `src\main\resources` | The icon of the datapack (`pack.png`) |
 | `src` | Scripts to start the server and the bots |
 | `Files` | Data per community |
 | `generated` | Structures, such as the Control Points |

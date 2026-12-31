@@ -148,7 +148,7 @@ Go through these steps with a command, or by throwing the start potions while yo
 |---|---|---|
 | Developer Mode | `/uhc setup` | Resets everything to the state before the game, also the teams |
 | Assign Teams | `/uhc teams` | Assigns the generated teams |
-| Predictions | `/uhc predictions` | Drops all players into the void; the last team alive is the predicted winner |
+| Predictions | `/uhc predictions` | A random player dies every second, until one team is left. That team is the predicted winner. This needs teams |
 | Into Calls | `/uhc calls` | Gathers all players at the starting point |
 | Spread players | `/uhc spread` | Spreads the teams across the map |
 | Survival Mode | `/uhc survival` | Sets the game rules for the game |
@@ -271,11 +271,14 @@ of an operator.** Only do this on your own computer, or on a VPS that only your 
    ```
    uhc setup
    uhc random 7
+   uhc predictions
    uhc calls
    uhc spread
    uhc survival
    uhc start
    ```
+
+   Wait until the predictions show a winner before you use `uhc calls`, because that stops them. You can also skip them.
 
 The bots do not play, and use an older Minecraft version. After a bot goes to another dimension, nothing can hurt it until it joins
 again. Use the console to make something happen, with the names of your bots:

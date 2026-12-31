@@ -170,9 +170,23 @@ class GameTest {
     void predictionsEndWithOneTeam() {
         run("predictions");
         assertEquals(Phase.PREDICTIONS, game().state().match.phase());
-        yellow1.setHealth(0);
-        assertEquals(Phase.PREDICTIONS, game().state().match.phase());
-        blue.setHealth(0);
+        seconds(2);
+        assertEquals(Phase.LOBBY, game().state().match.phase());
+        assertTrue(game().state().predictions.winner().isPresent());
+    }
+
+    @Test
+    void lostConnectionDoesNotStopThePredictions() {
+        run("predictions");
+        blue.disconnect();
+        seconds(2);
+        assertEquals(Phase.LOBBY, game().state().match.phase());
+    }
+
+    @Test
+    void predictionsNeedTeams() {
+        game().scores().assign(List.of());
+        run("predictions");
         assertEquals(Phase.LOBBY, game().state().match.phase());
     }
 

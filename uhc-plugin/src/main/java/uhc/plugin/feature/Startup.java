@@ -26,6 +26,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import uhc.core.rules.Match;
 import uhc.core.rules.Match.Phase;
+import uhc.core.rules.Predictions;
+import uhc.core.rules.Predictions.Participant;
 import uhc.core.rules.Team;
 import uhc.core.rules.WorldSize;
 import uhc.plugin.Game;
@@ -37,9 +39,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 
 /** Everything from an empty world to the start of the match. */
 public final class Startup {
@@ -164,33 +165,46 @@ public final class Startup {
         game.scores().assign(teams);
     }
 
-    /** Drops everybody into the void. The last team is the predicted winner. */
+    /** Eliminates random players until one team is left, which is the predicted winner. */
     public void startPredictions() {
-        game.state().match.prepare(Phase.PREDICTIONS);
-        game.state().predictedLosers.clear();
+        requireNotStarted();
+        final List<Participant> participants = new ArrayList<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
-            player.clearActivePotionEffects();
-            effect(player, PotionEffectType.REGENERATION, 1, 255, true);
-            player.setFlying(false);
-            player.teleport(new Location(game.overworld(), 0, -100, 0));
+            final Team team = game.scores().teamOf(player);
+            if (team != null) participants.add(new Participant(player.getUniqueId(), player.getName(), team));
+        }
+        game.state().predictions.start(participants);
+        game.state().match.prepare(Phase.PREDICTIONS);
+        // Dead players come back in the same room, so everybody can follow it
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            player.teleport(game.overworld().getSpawnLocation().add(0.5, 0, 0.5));
         }
         Messages.banner(game.community(), "PREDICTIONS STARTED! GOOD LUCK");
         game.save();
     }
 
-    /** Registers a death during the predictions, and checks whether one team is left. */
-    public void predictLoser(Player player) {
-        game.state().predictedLosers.add(player.getUniqueId());
-        final Set<Team> left = new HashSet<>();
-        for (Player other : Bukkit.getOnlinePlayers()) {
-            if (!game.state().predictedLosers.contains(other.getUniqueId())) left.add(game.scores().teamOf(other));
-        }
-        if (left.size() == 1 && !left.contains(null)) {
-            Messages.banner(game.community(), TeamStyle.name(left.iterator().next())
-                    .append(Component.text(" WILL WIN THE SEASON!", NamedTextColor.LIGHT_PURPLE)));
-        }
-        if (left.size() <= 1) {
-            game.state().match.prepare(Phase.LOBBY);
+    /** Is called every tick during the predictions. */
+    public void tickPredictions() {
+        final Predictions predictions = game.state().predictions;
+        predictions.tick(game.settings().game(), ThreadLocalRandom.current()).ifPresent(loser -> {
+            eliminate(loser);
+            game.save();
+        });
+        if (!predictions.isDecided()) return;
+
+        game.state().match.prepare(Phase.LOBBY);
+        predictions.winner().ifPresent(team -> Messages.banner(game.community(), TeamStyle.name(team)
+                .append(Component.text(" WILL WIN THE SEASON!", NamedTextColor.LIGHT_PURPLE))));
+        game.save();
+    }
+
+    private static void eliminate(Participant loser) {
+        final Player player = Bukkit.getPlayer(loser.id());
+        if (player == null || player.isDead()) {
+            // There is no death message for somebody who lost the connection, or who did not respawn yet
+            Messages.everybody().sendMessage(Component.text(loser.name() + " died"));
+        } else {
+            player.setHealth(0);
         }
     }
 

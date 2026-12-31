@@ -12,6 +12,8 @@ times:
   traitors: 2400
   quotes: 420
   death-match: 180
+  # The time between two eliminated players in the predictions.
+  predictions: 1
   # Somebody who loses the connection counts as alive for this long.
   offline: 300
 

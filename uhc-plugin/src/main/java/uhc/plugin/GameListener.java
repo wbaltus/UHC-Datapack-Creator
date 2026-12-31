@@ -16,7 +16,6 @@ import org.bukkit.event.entity.EntityTameEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import uhc.core.rules.Match.Phase;
 
 import java.util.EnumSet;
 import java.util.Set;
@@ -49,9 +48,7 @@ public final class GameListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         final Player player = event.getEntity();
-        if (game.state().match.phase() == Phase.PREDICTIONS) {
-            game.startup().predictLoser(player);
-        } else if (game.isStarted() && player.getGameMode() != GameMode.SPECTATOR) {
+        if (game.isStarted() && player.getGameMode() != GameMode.SPECTATOR) {
             final boolean killed = player.getKiller() != null && player.getKiller() != player;
             final Location place = player.getLocation();
             Bukkit.getScheduler().runTask(game.plugin(), () -> game.deaths().died(player, killed, place));

@@ -32,7 +32,8 @@ If you change *what* happens, look in `uhc-core`. If you change *how it looks*, 
 
 ## A tick
 
-Minecraft calls `Game.tick` 20 times per second. It does nothing until the match has started, or if nobody is online.
+Minecraft calls `Game.tick` 20 times per second. It does nothing if nobody is online. Before the match has started,
+it only runs the predictions (`Predictions`).
 
 | When | What |
 |---|---|
@@ -203,7 +204,7 @@ The functions of the [old datapack](../README.md#the-old-datapack-generator), an
 | `horse_frost_walker`, `wolf_updates` | `Animals` |
 | `locate_teammate` | `TeammateTracker` |
 | `messages_eternal_day`, `messages_pvp`, `messages_schedule_single` | `Startup`, `Match` |
-| `predictions`, `predictions_loop` | `Startup.startPredictions`, `Startup.predictLoser` |
+| `predictions`, `predictions_loop` | `Startup.startPredictions`, `Startup.tickPredictions`, `Predictions` |
 | `random_teams_i`, `teams` | `Startup.assignRandomTeams`, `Startup.assignTeams` |
 | `remove_banned_items` | `BannedItems` |
 | `spread_players` | `Startup.spread` |

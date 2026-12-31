@@ -38,7 +38,7 @@ class RespawnRulesTest {
 
     @Test
     void respawningCanStopAtAFixedTime() {
-        final GameConfig fixed = new GameConfig(300, 1200, 1200, false, 1200, 1800, 2400, 420, 180, 9,
+        final GameConfig fixed = new GameConfig(300, 1200, 1200, false, 1200, 1800, 2400, 420, 180, 1, 9,
                 config.controlPointRates(), 720, 2400, config.perkScores(), TraitorMode.TWO_TRAITORS);
         assertTrue(rules.die(fixed, EARLY, false, false));
         assertFalse(rules.die(fixed, LATE, false, false));

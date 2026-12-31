@@ -14,6 +14,7 @@ import java.util.List;
  * @param traitors            when the traitors are chosen.
  * @param quoteInterval       the time between two quotes.
  * @param deathMatchDelay     the time between a victory and the death match.
+ * @param predictionInterval  the time between two eliminated players in the predictions.
  * @param ironManDamage       the damage that an iron man may have taken, in tenths of half a heart.
  * @param controlPointRates   the points per second on each control point.
  * @param secondPointScore    the score with which the second control point opens.
@@ -24,7 +25,7 @@ import java.util.List;
 public record GameConfig(
         int pvpMessage, int eternalDay, int respawnTime, boolean respawnBeforeKills,
         int carePackages, int controlPoint, int traitors, int quoteInterval, int deathMatchDelay,
-        int ironManDamage, List<Integer> controlPointRates, int secondPointScore, int winningScore,
+        int predictionInterval, int ironManDamage, List<Integer> controlPointRates, int secondPointScore, int winningScore,
         List<Integer> perkScores, TraitorMode traitorMode) {
 
     public GameConfig {
@@ -36,13 +37,16 @@ public record GameConfig(
         if (quoteInterval < 1) {
             throw new IllegalArgumentException("The time between quotes has to be at least a second.");
         }
+        if (predictionInterval < 1) {
+            throw new IllegalArgumentException("The time between two predictions has to be at least a second.");
+        }
     }
 
     /** @return the rules of a normal season. */
     public static GameConfig standard() {
         return new GameConfig(minutes(5), minutes(20), minutes(20), true,
                 minutes(20), minutes(30), minutes(40), minutes(7), minutes(3),
-                9, List.of(2, 3), 720, 2400,
+                1, 9, List.of(2, 3), 720, 2400,
                 List.of(360, 720, 1440, 1800), TraitorMode.FIRST_TWO_TEAMS);
     }
 

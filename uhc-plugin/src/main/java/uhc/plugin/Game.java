@@ -75,7 +75,9 @@ public final class Game {
 
     /** Is called every tick. The clock waits while nobody is online, for example after a restart. */
     public void tick() {
-        if (!isStarted() || Bukkit.getOnlinePlayers().isEmpty()) return;
+        if (Bukkit.getOnlinePlayers().isEmpty()) return;
+        if (state.match.phase() == Match.Phase.PREDICTIONS) startup.tickPredictions();
+        if (!isStarted()) return;
 
         for (MatchEvent event : state.match.tick(settings.game())) {
             handle(event);

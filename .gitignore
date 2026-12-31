@@ -30,3 +30,6 @@ Server/**
 # Copy files
 playerConnections_copy.txt
 nicknames.txt
+
+# Generated statistics
+Files/*/Statistics/Output/

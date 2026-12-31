@@ -98,7 +98,7 @@ class ToolsTest {
             chart.paint(image.getGraphics());
         }
         assertFalse(RedditText.redditText(data).isEmpty());
-        final List<String> post = RedditText.post(data);
+        final List<String> post = List.of(RedditText.post(data).split("\n\n"));
         assertTrue(post.getFirst().startsWith("*Note: Results from Season 1-"));
         assertTrue(post.getLast().contains("BAAPABUGGETS"));
         assertFalse(post.getLast().contains("Arrownymes"), "Somebody who never played");

@@ -21,9 +21,10 @@ The plugin reads the files when the server starts, and again after `/uhc reload`
 | [`playerData.txt`](#playerdatatxt) | Results per player | Nothing |
 | [`Statistics/`](#statistics) | Results and ranks of all seasons | Teams, statistics |
 | [`Seasons/`](#seasons) | What happened in a season | Statistics |
-| `Reddit/` | Texts of the Reddit posts | Updated by `add-season` |
+| [`Reddit/`](#reddit) | Texts of the Reddit posts | Updated by `add-season` |
 
 `teams.txt`, `nicknames.txt`, `playerConnections_copy.txt` and `Statistics/Output/` are generated, and ignored by git.
+`Statistics/Markdown/` and `Reddit/rankings.md` are also generated, but they are in git so that people can read them.
 
 The code that reads these files is in `uhc.core.data.CommunityFiles`. The statistics have their own code in `uhc.tools.StatData`.
 
@@ -151,6 +152,20 @@ seasons.
 
 The team generator uses the ranks, participation and connections in the latest file, so the connections in
 `playerConnections.txt` do not affect the teams.
+
+`Statistics/Markdown/` has [pages with tables](../Files/DIORITE/Statistics/Markdown/README.md), to read on GitHub. Do not edit them: the
+commands `add-season` and `pages` write them again, from the latest statistics and the texts in `Reddit/`.
+
+## Reddit
+
+`stats-1.md`, `stats-2.md` and `rankings.md` each have the text of one post, see
+[Updating the posts on Reddit](../README.md#updating-the-posts-on-reddit). The tools read the statistics from these files, so keep the
+format of the lines:
+
+- An empty line between all paragraphs, and `&nbsp;` between sections.
+- `stats-2.md` starts with `**Death Tracker**`.
+- `**Season 62:** ...`, `**1st-Snodog627 (65):** ...` and `**Snodog627:** S1: Gravity, S3: ...` for the lists.
+- `\_` instead of `_` in names, and `\*` for the mark of a note.
 
 ## Seasons
 

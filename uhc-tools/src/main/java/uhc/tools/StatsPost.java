@@ -6,21 +6,28 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
-/** The post on Reddit with the winners, kills and deaths of all seasons. It is a list of paragraphs, in sections. */
+/**
+ * The statistics on Reddit, with the winners, kills and deaths of all seasons. It is a list of paragraphs, in sections. The second
+ * post starts with the death tracker, which makes both about equally long.
+ */
 public final class StatsPost {
 
     private static final String SEPARATOR = "&nbsp;";
+    private static final String SECOND_PART = "**Death Tracker**";
     private static final Pattern RANKED = Pattern.compile("\\*\\*\\d+(?:st|nd|rd|th)-(.+) \\((\\d+)\\):\\*\\* (.*)");
-    private static final Pattern SEASON = Pattern.compile("\\*\\*Season (\\S+):\\*\\* .*");
+    private static final Pattern SEASON = Pattern.compile("\\*\\*Season (\\S+):\\*\\* (.*)");
     private static final Pattern TRACKED = Pattern.compile("\\*\\*(.+):\\*\\* (.*)");
 
     // The notes below the lists of winners and kills. The * has to be escaped on Reddit
@@ -30,12 +37,24 @@ public final class StatsPost {
 
     private final List<String> paragraphs;
 
-    public StatsPost(String text) {
-        paragraphs = new ArrayList<>(Arrays.asList(text.replace("\r\n", "\n").split("\n\n")));
+    public StatsPost(String firstPart, String secondPart) {
+        paragraphs = new ArrayList<>(split(firstPart));
+        paragraphs.add(SEPARATOR);
+        paragraphs.addAll(split(secondPart));
+        if (!paragraphs.contains(SECOND_PART)) throw new IllegalArgumentException("The statistics for Reddit have no " + SECOND_PART + ".");
     }
 
-    public String text() {
-        return String.join("\n\n", paragraphs);
+    private static List<String> split(String text) {
+        return Arrays.asList(text.replace("\r\n", "\n").strip().split("\n{2,}"));
+    }
+
+    public String firstPart() {
+        // Without the separator between the parts
+        return String.join("\n\n", paragraphs.subList(0, paragraphs.indexOf(SECOND_PART) - 1));
+    }
+
+    public String secondPart() {
+        return String.join("\n\n", paragraphs.subList(paragraphs.indexOf(SECOND_PART), paragraphs.size()));
     }
 
     /** @return the last season in the post, such as 52. */
@@ -100,7 +119,7 @@ public final class StatsPost {
         return player.toUpperCase(Locale.ROOT);
     }
 
-    private static String escape(String name) {
+    static String escape(String name) {
         return name.replace("_", "\\_");
     }
 
@@ -146,7 +165,42 @@ public final class StatsPost {
         paragraphs.add(lastRow("Death Tracker", TRACKED) + 1, "**" + player + ":** " + text);
     }
 
-    private record Entry(String name, int count, String items) {}
+    record Entry(String name, int count, String items) {}
+
+    static int place(List<Entry> entries, Entry entry) {
+        return 1 + (int) entries.stream().filter(other -> other.count() > entry.count()).count();
+    }
+
+    // ---- Reading ----
+
+    /** @return the text of each season in a section. */
+    Map<String, String> seasons(String title) {
+        final Map<String, String> result = new LinkedHashMap<>();
+        matches(title, SEASON).forEach(matcher -> result.put(matcher.group(1), matcher.group(2)));
+        return result;
+    }
+
+    List<Entry> ranked(String title) {
+        return matches(title, RANKED).map(matcher -> new Entry(matcher.group(1), Integer.parseInt(matcher.group(2)), matcher.group(3))).toList();
+    }
+
+    /** @return the deaths of each player. A player with two lines is only returned once, with all deaths. */
+    Map<String, List<String>> deaths() {
+        final Map<String, List<String>> result = new LinkedHashMap<>();
+        matches("Death Tracker", TRACKED).forEach(matcher -> result.computeIfAbsent(matcher.group(1), name -> new ArrayList<>()).add(matcher.group(2)));
+        return result;
+    }
+
+    /** @return the notes below a section. */
+    List<String> notes(String title) {
+        return section(title).stream().map(paragraphs::get).filter(paragraph -> paragraph.startsWith("\\")).toList();
+    }
+
+    private Stream<Matcher> matches(String title, Pattern pattern) {
+        return section(title).stream().map(row -> pattern.matcher(paragraphs.get(row))).filter(Matcher::matches);
+    }
+
+    // ---- Changing ----
 
     /** Adds one to the count of somebody, and puts the list in order again. Without a change in the count, the order stays the same. */
     void addRanked(String title, String name, String item) {
@@ -169,8 +223,7 @@ public final class StatsPost {
 
         final List<String> lines = new ArrayList<>();
         for (Entry entry : entries) {
-            final int place = 1 + (int) entries.stream().filter(other -> other.count() > entry.count()).count();
-            lines.add("**" + StatMath.ordinal(place) + "-" + entry.name() + " (" + entry.count() + "):** " + entry.items());
+            lines.add("**" + StatMath.ordinal(place(entries, entry)) + "-" + entry.name() + " (" + entry.count() + "):** " + entry.items());
         }
         paragraphs.subList(rows.getFirst(), rows.getLast() + 1).clear();
         paragraphs.addAll(rows.getFirst(), lines);

@@ -25,7 +25,7 @@ public final class RedditText {
     }
 
     /** @return the complete post, with the introduction and the players who no longer have a rank. */
-    public static List<String> post(StatData data) {
+    public static String post(StatData data) {
         int last = data.seasons.size() - 1;
         List<String> text = new ArrayList<>();
         data.seasons.stream().filter(season -> RankDetermine.weight(season.date(), data.seasons.get(last).date()) == 0)
@@ -37,7 +37,7 @@ public final class RedditText {
                 .sorted(Comparator.comparingInt(player -> lastPlayed(player)))
                 .map(player -> player.name.replace("_", "\\_")).collect(Collectors.joining(", "));
         if (!unranked.isEmpty()) text.add("**No longer classified: " + unranked + "**");
-        return text;
+        return String.join("\n\n", text);
     }
 
     private static int lastPlayed(StatPlayer player) {

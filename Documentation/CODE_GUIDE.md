@@ -84,7 +84,7 @@ The other classes in `uhc.plugin`: `UhcPlugin` starts everything, `UhcCommand` i
 | Write a line for each event | `MatchLog` in the plugin, with the format of `LogEvent` in `uhc-core` |
 | Make a report from the log: `read-log` | `MatchLogReader` |
 | Calculate kills, positions and winners | `SeasonReport` |
-| Change the files: `add-season` | `SeasonUpdate`, with `RankDetermine` for the ranks, and `StatsPost` and `RedditText` for Reddit |
+| Change the files: `add-season` | `SeasonUpdate`, with `RankDetermine` for the ranks, `StatsPost`, `RedditText` and `RedditFiles` for Reddit, and `StatsPages` for GitHub |
 
 If you change an event in `MatchLog`, also change `MatchLogReader` and the
 [list of events](DATA_FILES.md#lines-in-the-server-log). Do not write the traitors to the log before the match is decided, because the
@@ -146,7 +146,8 @@ This adds `/uhc fun heal`, which heals everybody.
 ## Checking a change
 
 1. **Run the tests** with `./gradlew build`. `uhc-core` tests the rules. `GameTest` in `uhc-plugin` plays short matches on a simulated
-   server, and `ToolsTest` calculates the ranks of S62 again. `SeasonTest` calculates S51 again, and writes S52 in the Reddit post.
+   server, and `ToolsTest` calculates the ranks of S62 again. `SeasonTest` calculates S51 and
+   S62 again, writes S62 in the Reddit posts, and checks that the posts are not too long for Reddit.
 2. **Try it** with `./gradlew runServer`. You can shorten the times in `config.yml` and
    [use bots](../README.md#testing-with-bots). The simulated server cannot check structures, loot or Minecraft commands.
 

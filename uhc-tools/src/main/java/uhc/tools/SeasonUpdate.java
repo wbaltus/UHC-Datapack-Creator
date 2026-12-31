@@ -18,6 +18,7 @@ import java.util.TreeSet;
 public final class SeasonUpdate {
 
     private final Map<Path, String> contents = new LinkedHashMap<>();
+    private final List<Path> redditFiles;
     private final List<String> warnings = new ArrayList<>();
 
     /** @param data the statistics up to the previous season. The new season is added to it. */
@@ -38,12 +39,20 @@ public final class SeasonUpdate {
                 + report.players().size() + "," + report.date.format(DateTimeFormatter.ofPattern("yyyy,MM,dd")));
         put(folder.resolve("playerConnections.txt"), connections(files, data, report, season));
 
-        final Path stats = folder.resolve("Reddit").resolve("stats.txt");
-        final StatsPost post = new StatsPost(read(stats));
+        final RedditFiles reddit = new RedditFiles(folder);
+        final StatsPost post = reddit.readStats();
         warnAboutGaps(post, data, report);
         post.add(report);
-        put(stats, post.text());
-        put(folder.resolve("Reddit").resolve("rankings.txt"), String.join(" \n\n", RedditText.post(data)));
+        for (Map.Entry<Path, String> file : reddit.write(post, data).entrySet()) {
+            put(file.getKey(), file.getValue());
+            if (file.getValue().length() > RedditFiles.MAXIMUM_LENGTH) {
+                warnings.add(file.getKey() + " has " + RedditFiles.describeLength(file.getValue()) + ".");
+            }
+        }
+        redditFiles = List.copyOf(reddit.write(post, data).keySet());
+        for (Map.Entry<Path, String> page : StatsPages.write(folder, post, data).entrySet()) {
+            put(page.getKey(), page.getValue());
+        }
     }
 
     /** Changes the ranks and the traitors, and adds new players. Everything else in the file stays the same. */
@@ -104,14 +113,14 @@ public final class SeasonUpdate {
     private void warnAboutGaps(StatsPost post, StatData data, SeasonReport report) {
         final String previous = data.seasons.get(data.seasons.size() - 2).name().substring(1);
         if (!post.lastSeason().equals(previous)) {
-            warnings.add("Reddit/stats.txt ends at season " + post.lastSeason() + ", but the previous season was " + previous
+            warnings.add("The statistics for Reddit end at season " + post.lastSeason() + ", but the previous season was " + previous
                     + ". The seasons between them are missing, so the numbers of wins and kills will be too low.");
         }
         final List<String> unknown = report.players().stream()
                 .filter(player -> !report.newPlayers.contains(player) && !post.knows(player)).toList();
         if (!unknown.isEmpty()) {
-            warnings.add("Reddit/stats.txt does not know " + String.join(", ", unknown)
-                    + ". If they had another name before, change it in that file first. Otherwise, they are listed twice.");
+            warnings.add("The statistics for Reddit do not know " + String.join(", ", unknown)
+                    + ". If they had another name before, change it in stats-1.md and stats-2.md first. Otherwise, they are listed twice.");
         }
     }
 
@@ -124,8 +133,14 @@ public final class SeasonUpdate {
         return List.copyOf(contents.keySet());
     }
 
+    /** @return the texts that have to be copied to Reddit. */
+    public List<Path> redditFiles() {
+        return redditFiles;
+    }
+
     public void save() throws IOException {
         for (Map.Entry<Path, String> file : contents.entrySet()) {
+            Files.createDirectories(file.getKey().getParent());
             Files.writeString(file.getKey(), file.getValue());
         }
     }

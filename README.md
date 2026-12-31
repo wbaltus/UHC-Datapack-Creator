@@ -202,8 +202,9 @@ The plugin writes the teams, deaths, traitors, iron man and victory to the serve
    ```
 
    It makes the new [statistics](#ranks-and-statistics), and updates `players.txt` with the ranks and traitors, `seasonData.txt`,
-   `playerConnections.txt`, and both posts in `Reddit`.
+   `playerConnections.txt`, the posts in `Reddit`, and the [pages with statistics](Files/DIORITE/Statistics/Markdown/README.md).
 4. Look at the changes in git before you commit them.
+5. [Update the posts on Reddit](#updating-the-posts-on-reddit).
 
 `read-log` skips matches on a server with `online-mode=false`, because those are tests with bots. If the logs have more than one real
 match, it uses the last one with a victory. Add a folder and a season to choose another: `read-log run/logs 62`.
@@ -212,6 +213,27 @@ match, it uses the last one with a victory. Add a folder and a season to choose 
 
 The traitors are only written to the log when the match is decided, so somebody who plays and also sees the console does not find out
 who they are.
+
+### Updating the posts on Reddit
+
+`Files/DIORITE/Reddit` has the text of each post:
+
+| File | Post |
+|---|---|
+| `stats-1.md` | Statistics: winners, most wins, most deadly and most kills |
+| `stats-2.md` | Statistics: death tracker, first and last deaths, first blood, iron man and debutants |
+| `rankings.md` | Rankings |
+
+A post on Reddit can have 40,000 characters, and the statistics were longer after season 62. They are therefore divided over two posts.
+A comment can only have 10,000 characters, so the second part does not fit in a comment.
+
+1. Open the file as plain text, and copy everything. Do not copy from a preview, because that loses the formatting.
+2. Edit the post on Reddit, and switch to the **Markdown editor**. Replace the text, and save.
+
+`add-season` shows the length of each text, and warns if one is too long. To correct something in the statistics, edit `stats-1.md` or
+`stats-2.md`, and update the pages for GitHub with `--args="pages"`. Do not edit `rankings.md`, because the tools write it again.
+
+In these files, `\*` is a star that readers see, and `*` makes text italic or bold. Write a note as `\*\**Match won by a Time Victory*`.
 
 ## Creating teams
 
@@ -255,19 +277,20 @@ yourself. The format is in [Data files](Documentation/DATA_FILES.md#results-of-a
 ./gradlew -q :uhc-tools:run --args="add-rank S63.txt"
 ```
 
-This only makes `Files/DIORITE/Statistics/DataS63.txt`, and shows the new ranks. The other files do not change. The other commands use the latest season, unless you add
-the name of another file, such as `DataS61`:
+This only makes `Files/DIORITE/Statistics/DataS63.txt`, and shows the new ranks. The other files do not change.
+The other commands use the latest season. All of them except `pages` can use another file, if you add its name, such as `DataS61`:
 
 | `--args` | Result |
 |---|---|
-| `rankings` | Text with the rankings for Reddit |
+| `rankings` | Text with the rankings for Reddit, in `Reddit/rankings.md`. For another season, it goes to `Statistics/Output` |
+| `pages` | [Pages with the statistics](Files/DIORITE/Statistics/Markdown/README.md), to read on GitHub |
 | `export` | Text files with the statistics |
 | `chart ranks` | Graph of the ranks over time |
 | `chart scores` | Box plot of the ranks of each active player |
 | `chart players` | Graph of the number of players per season |
 | `chart connections` | Diagram of the players that were in a team together |
 
-Text files are written to `Files/DIORITE/Statistics/Output`, which is not in git.
+Other text files are written to `Files/DIORITE/Statistics/Output`, which is not in git.
 
 ## Options
 

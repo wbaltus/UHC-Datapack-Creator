@@ -1,0 +1,25 @@
+// The same season as S62.txt, with the deaths as they are on Reddit.
+season:S62
+date:2026-02-28
+new:AmericanHawk23
+team:Yellow,Snodog627,Mr9Madness,Kalazniq,AurqSnqtcher,Vogelfan,Bredark,AmericanHawk23
+team:Blue,Vladik71,PerfidyIsKey,viccietors,sanswithagun,YeetFrog,Em0tic0n1212,SunshineWasTaken
+traitor:Snodog627
+traitor:AmericanHawk23
+traitor:Vladik71
+traitor:sanswithagun
+iron:PerfidyIsKey
+death:YeetFrog,Vogelfan
+death:Kalazniq,SunshineWasTaken
+death:Bredark,Gravity
+death:AmericanHawk23,PerfidyIsKey
+death:sanswithagun,SunshineWasTaken
+death:Vladik71,Mr9Madness
+death:viccietors,Mr9Madness
+death:Mr9Madness,Em0tic0n1212
+death:Em0tic0n1212,AurqSnqtcher
+death:PerfidyIsKey,AurqSnqtcher
+death:AurqSnqtcher,SunshineWasTaken
+death:Snodog627,Vogelfan
+death:SunshineWasTaken,Vogelfan
+victory:last_alive,Yellow

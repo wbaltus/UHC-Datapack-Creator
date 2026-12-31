@@ -32,7 +32,7 @@ class SeasonTest {
 
     private static final Path COMMUNITY = Path.of("..", "Files", "DIORITE");
     private static final Path S51 = Path.of("src", "test", "resources", "S51.txt");
-    private static final Path S52 = Path.of("src", "test", "resources", "S52.txt");
+    private static final Path S62 = Path.of("src", "test", "resources", "S62-report.txt");
 
     /** Two teams of two. Yellow wins, and has a traitor. */
     private static final List<String> LOG = List.of(
@@ -158,6 +158,13 @@ class SeasonTest {
     }
 
     @Test
+    void theDeathsOfS62GiveTheResultsOfS62() throws IOException {
+        final SeasonResults expected = SeasonResults.read(Path.of("src", "test", "resources", "S62.txt"));
+        final SeasonResults actual = SeasonReport.read(S62).toResults();
+        assertEquals(new HashSet<>(expected.results()), new HashSet<>(actual.results()));
+    }
+
+    @Test
     void teamKillsOnlyCountForTraitors() {
         final SeasonReport report = report();
         report.deaths.clear();
@@ -186,46 +193,90 @@ class SeasonTest {
 
     // ---- Files ----
 
-    /** Removes S52 from the post, and adds it again from the report. */
+    /** Removes S62 from the posts, and adds it again from the report. */
     @Test
-    void writesTheSamePostAsTheCommunity() throws IOException {
-        final String original = Files.readString(COMMUNITY.resolve("Reddit/stats.txt")).replace("\r\n", "\n");
+    void writesTheSamePostsAsTheCommunity() throws IOException {
+        final String part1 = readText("Reddit/stats-1.md");
+        final String part2 = readText("Reddit/stats-2.md");
+        final StatsPost post = new StatsPost(withoutS62(part1), withoutS62(part2));
+        assertEquals("61", post.lastSeason());
+        post.add(SeasonReport.read(S62));
+        assertEquals("62", post.lastSeason());
+        assertSameLines(part1, post.firstPart());
+        assertSameLines(part2, post.secondPart());
+    }
+
+    private static String readText(String file) throws IOException {
+        return Files.readString(COMMUNITY.resolve(file)).replace("\r\n", "\n");
+    }
+
+    private static String withoutS62(String text) {
         final Pattern list = Pattern.compile("\\*\\*(\\d+\\w\\w-)?(.+?)(?: \\((\\d+)\\))?:\\*\\* (.*)");
-        final List<String> without = new ArrayList<>();
-        for (String line : original.split("\n\n")) {
-            if (line.startsWith("**Season 52:")) continue;
+        final List<String> result = new ArrayList<>();
+        for (String line : text.split("\n\n")) {
+            if (line.startsWith("**Season 62:")) continue;
             final Matcher matcher = list.matcher(line);
-            if (line.startsWith("**Season") || !matcher.matches() || !line.contains("S52")) {
-                without.add(line);
+            if (line.startsWith("**Season") || !matcher.matches() || !line.contains("S62")) {
+                result.add(line);
                 continue;
             }
-            final List<String> items = Stream.of(matcher.group(4).split(", ")).filter(item -> !item.contains("S52")).toList();
+            final List<String> items = Stream.of(matcher.group(4).split(", ")).filter(item -> !item.contains("S62")).toList();
             if (items.isEmpty()) continue;
             final int removed = matcher.group(4).split(", ").length - items.size();
             final String count = matcher.group(3) == null ? "" : " (" + (Integer.parseInt(matcher.group(3)) - removed) + ")";
-            without.add("**" + (matcher.group(1) == null ? "" : matcher.group(1)) + matcher.group(2) + count + ":** " + String.join(", ", items));
+            result.add("**" + (matcher.group(1) == null ? "" : matcher.group(1)) + matcher.group(2) + count + ":** " + String.join(", ", items));
         }
-        final StatsPost post = new StatsPost(String.join("\n\n", without));
-        assertEquals("51", post.lastSeason());
-        post.add(SeasonReport.read(S52));
-        assertEquals("52", post.lastSeason());
-        // The post forgets the kill on Snodog627 and the death of ICEturbo
-        final List<String> expected = new ArrayList<>();
-        for (String line : original.split("\n\n")) {
-            expected.add(line.startsWith("**2nd-TheDinoGame (49):") ? line.replace("(49)", "(50)") + ", Snodog627 (S52)\\*\\*\\*" : line);
+        return String.join("\n\n", result);
+    }
+
+    /** The order of players with the same number of wins or kills is not important. */
+    private static void assertSameLines(String expected, String actual) {
+        assertEquals(Stream.of(expected.split("\n\n")).sorted().toList(), Stream.of(actual.split("\n\n")).sorted().toList());
+    }
+
+    @Test
+    void writesTheSameRankingsAsTheCommunity() throws IOException {
+        final StatData data = StatData.load(COMMUNITY.resolve("Statistics/DataS61.txt"));
+        SeasonReport.read(S62).toResults().addTo(data);
+        final List<String> expected = Stream.of(readText("Reddit/rankings.md").split("\n\n")).map(String::strip).toList();
+        final List<String> actual = Stream.of(RedditText.post(data).split("\n\n")).map(String::strip).toList();
+        // The last line has the players without a rank. The post has some players who left after the same season in another order
+        assertEquals(expected.subList(0, expected.size() - 1), actual.subList(0, actual.size() - 1));
+        assertEquals(sortedNames(expected.getLast()), sortedNames(actual.getLast()));
+    }
+
+    private static List<String> sortedNames(String line) {
+        return Stream.of(line.replace("**", "").replace("No longer classified: ", "").split(", ")).sorted().toList();
+    }
+
+    /** A cell too many or too few breaks a table. */
+    @Test
+    void pagesHaveCompleteTables() throws IOException {
+        final StatsPost post = new RedditFiles(COMMUNITY).readStats();
+        final Map<Path, String> pages = StatsPages.write(COMMUNITY, post, StatData.load(COMMUNITY.resolve("Statistics/DataS62.txt")));
+        assertEquals(6, pages.size());
+        pages.forEach((page, text) -> {
+            final List<String> rows = text.lines().filter(line -> line.startsWith("|")).toList();
+            assertTrue(rows.size() > 5, page.toString());
+            final long cells = rows.getFirst().chars().filter(character -> character == '|').count();
+            for (String row : rows) assertEquals(cells, row.chars().filter(character -> character == '|').count(), row);
+        });
+    }
+
+    @Test
+    void postsFitOnReddit() throws IOException {
+        for (String file : List.of("stats-1.md", "stats-2.md", "rankings.md")) {
+            assertTrue(readText("Reddit/" + file).length() <= RedditFiles.MAXIMUM_LENGTH, file);
         }
-        expected.add("**ICEturbo:** S52: TheDinoGame");
-        final List<String> actual = List.of(post.text().split("\n\n"));
-        assertEquals(List.of(), expected.stream().filter(line -> !actual.contains(line)).toList());
-        assertEquals(List.of(), actual.stream().filter(line -> !expected.contains(line)).toList());
-        assertEquals(expected.size(), actual.size());
+        assertEquals("3 of 40000 characters", RedditFiles.describeLength("a\r\nb"));
+        assertTrue(RedditFiles.describeLength("a".repeat(40_001)).contains("TOO LONG"));
     }
 
     @Test
     void updatesAllFiles() throws IOException {
         final SeasonUpdate update = new SeasonUpdate(folder, StatData.load(folder.resolve("Statistics/DataS62.txt")), report());
         assertEquals(Files.readString(COMMUNITY.resolve("players.txt")), Files.readString(folder.resolve("players.txt")), "Nothing changes before saving");
-        assertEquals(2, update.warnings().size(), String.join("\n", update.warnings()));
+        assertEquals(List.of(), update.warnings());
         update.save();
 
         final CommunityFiles files = new CommunityFiles(folder);
@@ -242,12 +293,16 @@ class SeasonTest {
         assertTrue(files.readConnections().stream().anyMatch(connection -> connection.player1() == 1 && connection.player2() == newcomer
                 && connection.seasons().equals(List.of(63.0))));
 
-        final String stats = Files.readString(folder.resolve("Reddit/stats.txt"));
-        assertTrue(stats.contains("\r\n\r\n**Season 63:** **Newcomer**\r\n"));
-        assertTrue(stats.contains("**YeetFrog:** S63: Snodog627's Wolf\r\n"));
+        final String stats = Files.readString(folder.resolve("Reddit/stats-1.md")) + Files.readString(folder.resolve("Reddit/stats-2.md"));
+        assertTrue(stats.contains("\n**Season 63:** **Newcomer**\r\n"));
+        assertTrue(stats.contains("S62: Vogelfan, S63: Snodog627's Wolf\r\n"));
         assertFalse(stats.replace("\r\n", "").contains("\n"));
-        final String rankings = Files.readString(folder.resolve("Reddit/rankings.txt"));
+        final String rankings = Files.readString(folder.resolve("Reddit/rankings.md"));
         assertTrue(rankings.startsWith("*Note: Results from Season 1-") && rankings.contains("Newcomer") && rankings.contains("**No longer classified: "));
+
+        final Path pages = folder.resolve("Statistics/Markdown");
+        assertTrue(Files.readString(pages.resolve("README.md")).contains("season 63"));
+        assertTrue(Files.readString(pages.resolve("seasons.md")).contains("| 63 | 2026-05-30 | 5 | **Newcomer** |"));
 
         final StatData latest = StatData.load(folder.resolve("Statistics/DataS62.txt"));
         assertThrows(IOException.class, () -> new SeasonUpdate(folder, latest, report()));

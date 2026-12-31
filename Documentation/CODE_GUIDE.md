@@ -13,6 +13,7 @@ with the [README](../README.md).
 - [Creating teams](#creating-teams)
 - [Common changes](#common-changes)
 - [Checking a change](#checking-a-change)
+- [Closing Issues](#closing-issues)
 - [Common errors](#common-errors)
 
 ## The idea
@@ -369,6 +370,15 @@ There are no automatic tests, so check a change like this:
    in the game.
 3. **Try it.** Run the function with `/function`. For parts that need players, you can
    [use bots](../README.md#testing-with-bots).
+
+## Closing Issues
+
+Write `Closes #142` in a commit message, or in the title or description of a PR, to close that Issue when the change reaches
+`Acceptance` or `master`. `Fixes` and `Resolves` work as well. Repeat the keyword for each Issue: `Closes #142, closes #132`.
+
+GitHub only does this for `master`. For `Acceptance`, it is done by the workflow in
+[close-issues.yml](../.github/workflows/close-issues.yml). The results are in the
+[Actions tab](https://github.com/wbaltus/UHC-Datapack-Creator/actions).
 
 ## Common errors
 

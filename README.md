@@ -48,8 +48,9 @@ Most events can be switched off, see [Options](#options).
 4. Start the server with `src\start_server.bat`. Run it from the `src` folder.
 5. Give yourself operator rights with `op <name>` in the server console.
 
-> **Warning:** each run of the program empties `Server\plugins`, including the settings and data that plugins saved there. It
-> also overwrites `server.properties`. Change plugin settings in `plugins`, and server settings in `uhc.server.ServerFiles`.
+> **Warning:** each run of the program overwrites `server.properties` and the plugin settings that are also in the `plugins` folder,
+> such as those of the voice chat. Change plugin settings in `plugins`, and server settings in `uhc.server.ServerFiles`. Other
+> settings and data in `Server\plugins` are kept.
 
 If the server is already running, use `/minecraft:reload` in the game after generating the datapack.
 
@@ -230,8 +231,6 @@ Changes in `generated`, `worldgen` and `tags` are copied each time you run the p
 
 - Only DIORITE works. URE and KINJIN show an error, because their data files are not complete.
   [#133](https://github.com/wbaltus/UHC-Datapack-Creator/issues/133)
-- Each run deletes the data that plugins saved in `Server\plugins`.
-  [#134](https://github.com/wbaltus/UHC-Datapack-Creator/issues/134)
 
 See the [issues](https://github.com/wbaltus/UHC-Datapack-Creator/issues) for the complete list.
 

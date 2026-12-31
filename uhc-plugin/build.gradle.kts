@@ -2,14 +2,15 @@ plugins {
     id("xyz.jpenilla.run-paper") version "3.2.0"
 }
 
-val minecraftVersion = "1.21.11"
+val minecraftVersion = "26.3"
+val paperBuild = "278"
 
 dependencies {
     implementation(project(":uhc-core"))
-    compileOnly("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:$minecraftVersion.build.$paperBuild-stable")
 
-    testImplementation("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
-    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3")
+    testImplementation("io.papermc.paper:paper-api:$minecraftVersion.build.$paperBuild-stable")
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1")
 }
 
 tasks.processResources {
@@ -39,10 +40,10 @@ tasks.runServer {
     runDirectory = rootProject.layout.projectDirectory.dir("run")
     jvmArgs("-Xms4G", "-Xmx8G", "-Dcom.mojang.eula.agree=true", "-Duhc.data=${rootProject.file("Files/DIORITE")}")
     downloadPlugins {
-        hangar("ViaVersion", "5.7.1")
-        hangar("ViaBackwards", "5.7.1")
-        // The ID of 1.4.40 for Paper. The version number alone also matches the Sponge version.
-        modrinth("chunky", "P3y2MXnd")
-        modrinth("simple-voice-chat", "bukkit-2.6.11")
+        hangar("ViaVersion", "5.13.2")
+        hangar("ViaBackwards", "5.13.2")
+        // The ID of 1.5.123 for Paper. The version number alone also matches the Sponge version.
+        modrinth("chunky", "OHR5NWjD")
+        modrinth("simple-voice-chat", "bukkit-2.6.25")
     }
 }

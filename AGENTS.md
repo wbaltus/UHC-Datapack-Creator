@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-A Paper plugin (Minecraft 1.21.11, Java 21) that runs a UHC season for one community, with command line tools for teams and ranks.
+A Paper plugin (Minecraft 26.3, Java 25) that runs a UHC season for one community, with command line tools for teams and ranks.
 Start with [CODE_GUIDE.md](Documentation/CODE_GUIDE.md) for the design, and [DATA_FILES.md](Documentation/DATA_FILES.md) for the
 file formats.
 

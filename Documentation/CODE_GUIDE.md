@@ -114,10 +114,18 @@ person at the console can be a player.
 
 ### Updating to a new Minecraft version
 
-1. Change `minecraftVersion` and the plugin versions in `uhc-plugin/build.gradle.kts`, and `api-version` in `paper-plugin.yml`.
-2. Change the pack format in `resources/datapack/pack.mcmeta`.
-3. Use `./gradlew build` and fix what no longer compiles.
-4. Use `./gradlew runServer` with a new world, and look for errors in the console.
+Only use a version with a stable build on [papermc.io](https://papermc.io/downloads/paper).
+
+1. Change `minecraftVersion`, `paperBuild` and the versions of the plugins and MockBukkit in `uhc-plugin/build.gradle.kts`, and
+   `api-version` in `paper-plugin.yml`. If Minecraft needs a newer Java, change it in `build.gradle.kts`.
+2. Change the pack format in `resources/datapack/pack.mcmeta`. It is in `version.json` in the server `.jar`.
+3. Compare the files in `resources/datapack/data` with those of the new version. **Minecraft gives no error for old folder and field
+   names, but ignores them.** In 26.3, for example, `worldgen/configured_feature` became `worldgen/feature`, and `functions` in a loot
+   table became `modifier`. Without that change, there would be about 20 times more diamonds, and Care Packages without enchantments.
+4. Add new blocks that stop the light of a beacon to `block_beacon_light.json`.
+5. Use `./gradlew build` and fix what no longer compiles.
+6. Use `./gradlew runServer` with a new world, and look for errors in the console. Check the loot with
+   `loot spawn ~ ~ ~ loot uhc:supply_drop`.
 
 The Control Points belong to the seed. If the world changes, they need new coordinates.
 

@@ -15,96 +15,96 @@
       "type" : "minecraft:item",
       "weight" : 17,
       "name" : "minecraft:ladder",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 10
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 15,
       "name" : "minecraft:stick",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 8
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 15,
       "name" : "minecraft:diorite",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 16
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 15,
       "name" : "minecraft:amethyst_block",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 16
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 15,
       "name" : "minecraft:iron_ingot",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 8
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 14,
       "name" : "minecraft:arrow",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 10
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 11,
       "name" : "minecraft:bone",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 3,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.4
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 10,
       "name" : "minecraft:copper_block",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 16
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 10,
       "name" : "minecraft:bread",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 5
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 10,
       "name" : "minecraft:cobweb",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 2,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.4
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 8,
       "name" : "minecraft:fishing_rod",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "enchantments" : {
             "minecraft:lure" : 3
@@ -115,49 +115,49 @@
       "type" : "minecraft:item",
       "weight" : 8,
       "name" : "minecraft:obsidian",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 4
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 7,
       "name" : "minecraft:glass",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 3
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 7,
       "name" : "minecraft:melon_slice",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 3,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.4
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 5,
       "name" : "minecraft:tnt",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 4
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 5,
       "name" : "minecraft:experience_bottle",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 3,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.2
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
@@ -167,36 +167,36 @@
       "type" : "minecraft:item",
       "weight" : 5,
       "name" : "minecraft:redstone",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 16
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 5,
       "name" : "minecraft:gunpowder",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 16
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 5,
       "name" : "minecraft:gold_ingot",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 4,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.3
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 5,
       "name" : "minecraft:lapis_lazuli",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 10
       } ]
     }, {
@@ -207,25 +207,25 @@
       "type" : "minecraft:item",
       "weight" : 4,
       "name" : "minecraft:apple",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 2,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.3
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:diamond",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 2,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.3
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
@@ -235,16 +235,16 @@
       "type" : "minecraft:item",
       "weight" : 3,
       "name" : "minecraft:spectral_arrow",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 10
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 1,
       "name" : "minecraft:horse_spawn_egg",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "entity_data" : {
             "id" : "minecraft:horse",
@@ -262,7 +262,7 @@
           }
         }
       }, {
-        "function" : "minecraft:set_name",
+        "type" : "minecraft:set_name",
         "name" : [ {
           "text" : "Driftwood's return"
         } ]
@@ -271,41 +271,41 @@
       "type" : "minecraft:item",
       "weight" : 3,
       "name" : "minecraft:glowstone_dust",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 6
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 3,
       "name" : "minecraft:ender_pearl",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 2,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.5
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:nether_wart",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 5
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:blaze_rod",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 2,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.1
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
@@ -323,13 +323,13 @@
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:wolf_spawn_egg",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 2,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.01
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
@@ -343,8 +343,8 @@
       "type" : "minecraft:item",
       "weight" : 1,
       "name" : "minecraft:trident",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "enchantments" : {
             "minecraft:loyalty" : 3
@@ -359,20 +359,20 @@
       "type" : "minecraft:item",
       "weight" : 1,
       "name" : "minecraft:netherite_scrap",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 4,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.001
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:splash_potion",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "potion_contents" : {
             "custom_color" : 5882118,
@@ -387,7 +387,7 @@
           }
         }
       }, {
-        "function" : "minecraft:set_name",
+        "type" : "minecraft:set_name",
         "name" : [ {
           "text" : "Potion of Care Package luck"
         } ]
@@ -396,8 +396,8 @@
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:splash_potion",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "potion_contents" : {
             "custom_color" : 5149489,
@@ -412,7 +412,7 @@
           }
         }
       }, {
-        "function" : "minecraft:set_name",
+        "type" : "minecraft:set_name",
         "name" : [ {
           "text" : "Potion of Poison"
         } ]
@@ -421,8 +421,8 @@
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:splash_potion",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "max_stack_size" : 64,
           "potion_contents" : {
@@ -438,24 +438,24 @@
           }
         }
       }, {
-        "function" : "minecraft:set_name",
+        "type" : "minecraft:set_name",
         "name" : [ {
           "text" : "Potion of Blindness"
         } ]
       }, {
-        "function" : "minecraft:set_count",
+        "type" : "minecraft:set_count",
         "count" : 5,
-        "conditions" : [ {
-          "condition" : "minecraft:random_chance",
+        "condition" : {
+          "type" : "minecraft:random_chance",
           "chance" : 0.3
-        } ]
+        }
       } ]
     }, {
       "type" : "minecraft:item",
       "weight" : 12,
       "name" : "minecraft:horse_spawn_egg",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "entity_data" : {
             "id" : "minecraft:horse",
@@ -473,7 +473,7 @@
           }
         }
       }, {
-        "function" : "minecraft:set_name",
+        "type" : "minecraft:set_name",
         "name" : [ {
           "text" : "Grazie Ragazzi"
         } ]
@@ -482,8 +482,8 @@
       "type" : "minecraft:item",
       "weight" : 1,
       "name" : "minecraft:written_book",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "written_book_content" : {
             "title" : "Terraria [Ep1]",
@@ -496,8 +496,8 @@
       "type" : "minecraft:item",
       "weight" : 1,
       "name" : "minecraft:written_book",
-      "functions" : [ {
-        "function" : "minecraft:set_components",
+      "modifier" : [ {
+        "type" : "minecraft:set_components",
         "components" : {
           "written_book_content" : {
             "title" : "The Diorite Experts UHC S01",
@@ -510,8 +510,8 @@
       "type" : "minecraft:item",
       "weight" : 2,
       "name" : "minecraft:wind_charge",
-      "functions" : [ {
-        "function" : "minecraft:set_count",
+      "modifier" : [ {
+        "type" : "minecraft:set_count",
         "count" : 5
       } ]
     } ]

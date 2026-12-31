@@ -18,6 +18,7 @@ import uhc.plugin.feature.ControlPointFeature;
 import uhc.plugin.feature.Deaths;
 import uhc.plugin.feature.Ending;
 import uhc.plugin.feature.Animals;
+import uhc.plugin.feature.PlayerHeads;
 import uhc.plugin.feature.Startup;
 import uhc.plugin.feature.TeammateTracker;
 import uhc.plugin.feature.Traitors;
@@ -52,6 +53,7 @@ public final class Game {
 
     private final Startup startup = new Startup(this);
     private final Deaths deaths = new Deaths(this);
+    private final PlayerHeads heads = new PlayerHeads(this);
     private final Ending ending = new Ending(this);
     private final ControlPointFeature controlPoints = new ControlPointFeature(this);
     private final CarePackages carePackages = new CarePackages(this);
@@ -199,6 +201,7 @@ public final class Game {
     /** Stops the match, and forgets everything about it. */
     public void reset() {
         controlPoints.close();
+        heads.removeAll();
         state = new GameState();
         save();
     }
@@ -266,6 +269,10 @@ public final class Game {
 
     public Deaths deaths() {
         return deaths;
+    }
+
+    public PlayerHeads heads() {
+        return heads;
     }
 
     public ControlPointFeature controlPoints() {

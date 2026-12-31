@@ -58,7 +58,8 @@ person who looks at them. Say clearly which of these you did not check.
 - `online-mode=false`: only for bots, on a server that others cannot reach.
 - `quotes.txt`: real quotes, with strong language. Do not edit or remove them unless the user asks.
 - `.jar` files: git ignores them, except the Gradle wrapper and the bots. Gradle downloads the dependencies.
-- Git: do not commit or push unless the user asks. `Closes #142` in a commit or pull request closes that Issue on `Acceptance`.
+- Git: do not commit or push unless the user asks. `Closes #142` in a commit or pull request closes that Issue on `Acceptance`
+  and `epic/rewrite`.
 
 ## Known behaviour that looks wrong
 

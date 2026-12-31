@@ -6,10 +6,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.GameRules;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.SkullMeta;
 import uhc.core.rules.RespawnRules;
 import uhc.core.rules.Team;
 import uhc.core.rules.WorldSize;
@@ -45,7 +42,7 @@ public final class Deaths {
         } else {
             game.state().dead.add(player.getUniqueId());
             game.state().offline.remove(player.getUniqueId());
-            place.getWorld().dropItemNaturally(place, headOf(player));
+            game.heads().place(player, place);
         }
         if (!wasDisabled && game.state().respawn.isDisabled()) {
             Bukkit.getWorlds().forEach(world -> world.setGameRule(GameRules.IMMEDIATE_RESPAWN, false));
@@ -58,12 +55,6 @@ public final class Deaths {
             Messages.lines(Component.text("A TRAITOR HAS BEEN ELIMINATED", NamedTextColor.RED), Component.text("WELL DONE", NamedTextColor.GOLD));
         }
         game.save();
-    }
-
-    private static ItemStack headOf(Player player) {
-        final ItemStack head = ItemStack.of(Material.PLAYER_HEAD);
-        head.editMeta(SkullMeta.class, meta -> meta.setPlayerProfile(player.getPlayerProfile()));
-        return head;
     }
 
     /** Brings back everybody whose time has come. Players without a connection come back when they join again. */

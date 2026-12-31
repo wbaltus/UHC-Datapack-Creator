@@ -1,13 +1,13 @@
 # GitHub only closes Issues automatically when a change reaches the default branch (master).
-# This workflow does the same for Acceptance, for keywords in commits and in the title or description of a PR.
-name: Close Issues on Acceptance
+# This workflow does the same for Acceptance and epic/rewrite, for keywords in commits and in the title or description of a PR.
+name: Close Issues
 
 on:
   push:
-    branches: [Acceptance]
+    branches: [Acceptance, epic/rewrite]
   pull_request:
     types: [closed]
-    branches: [Acceptance]
+    branches: [Acceptance, epic/rewrite]
 
 permissions:
   issues: write

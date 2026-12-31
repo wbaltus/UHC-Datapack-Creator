@@ -6,6 +6,7 @@ import com.google.gson.JsonParseException;
 import uhc.core.data.ControlPointLocation;
 import uhc.core.rules.ControlPoints;
 import uhc.core.rules.Match;
+import uhc.core.rules.Predictions;
 import uhc.core.rules.RespawnRules;
 
 import java.io.IOException;
@@ -53,8 +54,7 @@ public final class GameState {
     public Map<UUID, String> living = new LinkedHashMap<>();
     /** The names of the players on each team, in team order. */
     public List<List<String>> teams = new ArrayList<>();
-    /** Players that died during the predictions. */
-    public Set<UUID> predictedLosers = new HashSet<>();
+    public Predictions predictions = new Predictions();
     public String ironMan;
 
     public void save(Path file) throws IOException {

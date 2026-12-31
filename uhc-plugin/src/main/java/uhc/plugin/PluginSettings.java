@@ -31,6 +31,7 @@ public record PluginSettings(Path communityFolder, GameConfig game, int offlineT
                 config.getInt("times.traitors", normal.traitors()),
                 config.getInt("times.quotes", normal.quoteInterval()),
                 config.getInt("times.death-match", normal.deathMatchDelay()),
+                config.getInt("times.predictions", normal.predictionInterval()),
                 normal.ironManDamage(), normal.controlPointRates(),
                 config.getInt("control-points.second-opens-at", normal.secondPointScore()),
                 config.getInt("control-points.win-at", normal.winningScore()),

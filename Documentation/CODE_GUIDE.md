@@ -63,6 +63,7 @@ Each class in `uhc.plugin.feature` has one subject:
 |---|---|
 | `Startup` | Everything from `/uhc setup` to `/uhc start`, and the messages about PvP and eternal day |
 | `Deaths` | Dying and coming back |
+| `PlayerHeads` | The head of a dead player on a fence |
 | `ControlPointFeature` | Buildings, scores, boss bars, waypoints and perks |
 | `CarePackages` | Chests with loot |
 | `Traitors` | Choosing and showing the traitors |
@@ -139,9 +140,9 @@ When you change a rule, change or add a test as well.
 ## Closing Issues
 
 Write `Closes #142` in a commit message, or in the title or description of a PR, to close that Issue when the change reaches
-`Acceptance` or `master`. `Fixes` and `Resolves` work as well. Repeat the keyword for each Issue: `Closes #142, closes #132`.
+`Acceptance`, `epic/rewrite` or `master`. `Fixes` and `Resolves` work as well. Repeat the keyword for each Issue: `Closes #142, closes #132`.
 
-GitHub only does this for `master`. For `Acceptance`, it is done by the workflow in
+GitHub only does this for `master`. For the other two, it is done by the workflow in
 [close-issues.yml](../.github/workflows/close-issues.yml). The results are in the
 [Actions tab](https://github.com/wbaltus/UHC-Datapack-Creator/actions).
 
@@ -156,7 +157,7 @@ The rules are the same, except for these points:
 | Nobody is alive | All teams won | Nobody wins |
 | Lost connection | Counted as dead for the victory | Counts as alive for 5 minutes |
 | Nobody is online | The clock continued | The clock waits |
-| Head of a player | Dropped where the player was after the death, and only useful if they did not come back | Drops at the place of death, if the player does not come back |
+| Head of a player | Dropped where the player was after the death, and only useful if they did not come back | Stands on a nether brick fence at the place of death, if the player does not come back. It looks in the same direction as the player did |
 | Perks of somebody who joins late | The whole team got them again, with messages | Only that player gets them |
 | Care Packages | Fell from the sky | Are placed on the ground. Never on water, lava or fire |
 | Game rules | Mostly only in the overworld | In all worlds |
@@ -182,7 +183,8 @@ The functions of the [old datapack](../README.md#the-old-datapack-generator), an
 | `debug_give`, `debug_remove` | Removed, because nothing used the tag. Use `/uhc status` |
 | `developer_mode` | `Startup.setup` |
 | `developer_potion_control`, `start_potions`, `timer_developer_20` | `StartPotion`, `GameListener.onThrow` |
-| `disable_respawn`, `handle_player_death`, `drop_player_heads`, `respawn_player`, `update_min_health` | `Deaths`, `RespawnRules` |
+| `disable_respawn`, `handle_player_death`, `respawn_player`, `update_min_health` | `Deaths`, `RespawnRules` |
+| `drop_player_heads` | `PlayerHeads` |
 | `display_quotes` | `Game.showQuote` |
 | `display_rank`, `update_sidebar` | `Scores` |
 | `update_mine_count` | `GameListener.onBreak` |

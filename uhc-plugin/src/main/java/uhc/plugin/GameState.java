@@ -29,6 +29,9 @@ public final class GameState {
     /** A living player that lost the connection, and the tick of the match in which that happened. */
     public record Offline(String name, long since) {}
 
+    /** The fence below the head of a dead player. */
+    public record HeadPlace(String world, int x, int y, int z) {}
+
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     public Match match = new Match();
@@ -44,6 +47,7 @@ public final class GameState {
     public Map<UUID, Long> respawning = new LinkedHashMap<>();
     /** Players that died and do not come back. */
     public Set<UUID> dead = new HashSet<>();
+    public List<HeadPlace> heads = new ArrayList<>();
     public Map<UUID, Offline> offline = new LinkedHashMap<>();
     /** The living players when the state was saved. */
     public Map<UUID, String> living = new LinkedHashMap<>();

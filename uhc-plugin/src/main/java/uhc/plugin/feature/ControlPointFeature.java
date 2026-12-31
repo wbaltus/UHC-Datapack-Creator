@@ -301,6 +301,13 @@ public final class ControlPointFeature {
                 .filter(stand -> stand.getScoreboardTags().contains(WAYPOINT + number)).toList();
     }
 
+    /** @return whether this block is above or below a beacon, where the light has to pass. */
+    public boolean isBeam(Block block) {
+        final boolean nether = block.getWorld().getEnvironment() == World.Environment.NETHER;
+        return game.community().controlPoints().stream().anyMatch(point -> isNether(point) == nether
+                && point.location().x() == block.getX() && point.location().z() == block.getZ());
+    }
+
     private Block beacon(int number) {
         return beacon(game.state().locations.get(number - 1));
     }

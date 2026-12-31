@@ -27,6 +27,10 @@ final death match starts three minutes after a victory.
 
 Players who die come back, until the first kill after 20 minutes. Traitors never come back.
 
+The head of a player who does not come back appears on a nether brick fence where they died, and looks in the same direction as they
+did. Anybody can break it and take it. If there is no room, the head drops as an item. `/uhc setup` and `/uhc stop` remove the heads
+that are left.
+
 ## Requirements
 
 - JDK 21 or newer. Gradle downloads JDK 21 itself if you have another version.

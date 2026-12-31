@@ -1,0 +1,51 @@
+# GitHub only closes Issues automatically when a change reaches the default branch (master).
+# This workflow does the same for Acceptance, for keywords in commits and in the title or description of a PR.
+name: Close Issues on Acceptance
+
+on:
+  push:
+    branches: [Acceptance]
+  pull_request:
+    types: [closed]
+    branches: [Acceptance]
+
+permissions:
+  issues: write
+
+jobs:
+  close-issues:
+    if: github.event_name == 'push' || github.event.pull_request.merged
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const texts = pr
+              ? [pr.title, pr.body ?? '']
+              : (context.payload.commits ?? []).map(commit => commit.message);
+
+            // The same keywords as GitHub: "Closes #1", "fixed: #1", "Resolves owner/repo#1" or a link to the Issue
+            const keyword = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+(?:https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/|([\w.-]+\/[\w.-]+)?#)(\d+)\b/gi;
+            const numbers = new Set();
+            for (const text of texts) {
+              // Comments and code in a description are not meant as keywords
+              const visible = text.replace(/<!--[\s\S]*?-->|```[\s\S]*?```|`[^`\n]*`/g, ' ');
+              for (const [, linkRepo, namedRepo, number] of visible.matchAll(keyword)) {
+                const target = linkRepo ?? namedRepo ?? `${owner}/${repo}`;
+                if (target.toLowerCase() === `${owner}/${repo}`.toLowerCase()) numbers.add(Number(number));
+              }
+            }
+
+            for (const issue_number of numbers) {
+              try {
+                const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number });
+                if (issue.pull_request || issue.state === 'closed') continue;
+                await github.rest.issues.update({ owner, repo, issue_number, state: 'closed', state_reason: 'completed' });
+                core.info(`Closed #${issue_number}`);
+              } catch (error) {
+                // One wrong number should not keep the other Issues open
+                core.warning(`Could not close #${issue_number}: ${error.message}`);
+              }
+            }

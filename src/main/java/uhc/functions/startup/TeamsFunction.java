@@ -7,7 +7,6 @@ import uhc.components.functions.FunctionPath;
 import uhc.functions.GeneratedFunction;
 import uhc.game.player.PlayerData;
 import uhc.game.team.TeamRegistry;
-import uhc.team.GeneratedTeam;
 
 import java.util.List;
 
@@ -16,9 +15,9 @@ import java.util.List;
  */
 public class TeamsFunction extends GeneratedFunction {
 
-    private final List<GeneratedTeam> teams;
+    private final List<List<PlayerData>> teams;
 
-    public TeamsFunction(List<GeneratedTeam> teams) {
+    public TeamsFunction(List<List<PlayerData>> teams) {
         super(FunctionPath.TEAMS, "Startup: Generated Teams");
         this.teams = teams;
     }
@@ -29,7 +28,7 @@ public class TeamsFunction extends GeneratedFunction {
             throw new IllegalStateException("There are " + teams.size() + " teams, but only " + TeamRegistry.ALL.size() + " colors.");
         }
         for (int i = 0; i < teams.size(); i++) {
-            for (PlayerData player : teams.get(i).getPlayers()) {
+            for (PlayerData player : teams.get(i)) {
                 function.addLine(TeamCommand.join(TeamRegistry.ALL.get(i)).members(Entity.ofName(player.getName())));
             }
         }

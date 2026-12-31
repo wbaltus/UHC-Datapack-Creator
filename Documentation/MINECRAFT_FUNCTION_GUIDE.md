@@ -153,7 +153,7 @@ The comment at the top of each `.mcfunction` file shows which Java class made it
 - Location: `uhc:startup/developer/developer_potion_control`
 - Execution: Repeats every second
 - Parents: `timer_developer_20`
-- Children: `developer_mode`, `into_calls`, `predictions`, `spread_players`, `start_game`, `survival_mode`
+- Children: `developer_mode`, `into_calls`, `predictions`, `spread_players`, `start_game`, `survival_mode`, `teams`
 
 ### disable_respawn
 - Disable automatic respawn mechanic.
@@ -170,7 +170,7 @@ The comment at the top of each `.mcfunction` file shows which Java class made it
 - Children: -
 
 ### display_rank
-- Displays player rankings in sidebar.
+- Sets the rank of each player and shows the ranks in the sidebar.
 - Location: `uhc:display/display_rank`
 - Execution: Runs once when it is called
 - Parents: `developer_mode`
@@ -318,14 +318,14 @@ The comment at the top of each `.mcfunction` file shows which Java class made it
 - Children: -
 
 ### protect_beacon_i
-- Keeps the beam of the beacon visible.
+- Replaces blocks above Control Point `i` with glass, so that they do not block the beacon beam.
 - Location: `uhc:control_point/visuals/protect_beacon_i`
 - Execution: Repeats every second
 - Parents: `control_point_visuals_i`
 - Children: -
 
 ### random_teams_i
-- Random team assignment logic for teams of 1-8.
+- Randomly assigns players without a team to teams of `i` players (1-8).
 - Location: `uhc:startup/teams/random_teams_i`
 - Execution: Runs once when it is called
 - Parents: -
@@ -391,7 +391,7 @@ The comment at the top of each `.mcfunction` file shows which Java class made it
 - Puts players on the teams of the team generator. Only exists after you generate teams in the menu.
 - Location: `uhc:startup/teams/teams`
 - Execution: Runs once when it is called
-- Parents: -
+- Parents: `developer_potion_control`
 - Children: -
 
 ### teams_alive_check

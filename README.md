@@ -84,12 +84,11 @@ also saved in `playerConnections.txt`.
    ```
    /function uhc:init/initialize
    /function uhc:startup/developer/developer_mode
-   /function uhc:startup/teams/teams
    ```
 
    - `initialize` is only needed once per world. It makes the scoreboards, teams and starting area.
    - `developer_mode` places the Control Points and gives you the start potions.
-   - `teams` assigns the generated teams. Repeat it after each use of Developer Mode, which empties the teams.
+   - Developer Mode also empties the teams, so assign them again each time you use it.
 
 ### Starting the game
 
@@ -98,28 +97,53 @@ Throw the splash potions on yourself, while in creative mode, to go through the 
 | Potion | Function in `uhc:startup` | Effect |
 |---|---|---|
 | Developer Mode | `developer/developer_mode` | Resets everything to the state before the game |
-| Assign Teams | - | Does not work yet. Use the commands below |
+| Assign Teams | `teams/teams` | Assigns the generated teams. Does nothing if you have not generated teams |
 | Predictions | `predictions` | Drops all players into the void; the last team alive is the predicted winner |
 | Into Calls | `into_calls` | Gathers all players at the starting point |
 | Spread players | `spread_players` | Spreads the teams across the map |
 | Survival Mode | `survival_mode` | Sets the game rules for the game |
 | Start Game | `start_game` | Starts the game and all timers |
 
-To assign teams, use `/function uhc:startup/teams/teams` for the generated teams. For random teams of 1 to 8 players, use
-`/function uhc:startup/teams/random_teams_1` to `random_teams_8`.
+For random teams of 1 to 8 players, use `/function uhc:startup/teams/random_teams_1` to `random_teams_8` instead of the Assign
+Teams potion.
 
 ### After the season
 
 1. Add the season to `Files\DIORITE\seasonData.txt`.
-2. Update the ranks and the last traitor season in `players.txt`.
-3. Add the teams to `playerConnections.txt`, if that was not done when creating them.
+2. Calculate the new ranks, see [Ranks and statistics](#ranks-and-statistics).
+3. Update the ranks and the last traitor season in `players.txt`.
+4. Add the teams to `playerConnections.txt`, if that was not done when creating them.
 
 The formats are described in [Data files](Documentation/DATA_FILES.md).
 
 ## Creating teams
 
-The program combines the participants in `players.txt` into teams with a similar total rank, while avoiding players who often
-played together. The team size follows from the number of players without a pre-assigned team:
+Use `t` in the menu to divide the participants in `players.txt` into balanced teams of players who have not played together
+often. The program uses `TeamSelectorV2`, with the ranks and results in the latest [statistics](#ranks-and-statistics).
+
+1. **Choose the team size.** Press Enter to use the suggestion. Only sizes that are possible are shown: each team has that many
+   players or one more, and there are 2 to 13 teams.
+2. **Follow the live view.** A window shows the players, with lines between teammates. It changes each time better teams are
+   found. The window stays in front until you have answered all questions, and you can keep typing in the menu.
+3. **Choose the teams:**
+   - `1`, no constraints: only based on the scores of the players.
+   - `2`, team up constraint: also avoids players who were in a team together more than twice, if possible.
+4. **Choose whether to update the official player connections.** With `y` they are saved in `playerConnections.txt`, otherwise in
+   `playerConnections_copy.txt`.
+
+The teams are written to the datapack. If the server is running, use `/minecraft:reload` before you assign them.
+
+```
+Team  Yellow: Snodog627 {5}, Bredark {1}, Mr9Madness {5} Team score: 75 (+2)
+```
+
+This team has an average score of 75, which is 2 above the average of all players. The number behind a name is the most times
+that player has been in a team with one of the teammates.
+
+The score of a player is their rank with a random deviation. This deviation is larger for players who played less in the last four
+years, because their rank is less certain. The teams are therefore different each time.
+
+With program arguments, the suggested size and the second option are used, without a window. The suggested size is:
 
 | Condition, the first match counts | Team size |
 |---|---|
@@ -130,17 +154,34 @@ played together. The team size follows from the number of players without a pre-
 | Remainder of 1 after dividing by 3 | 3 |
 | Otherwise | 2 |
 
-Players that are left over are added to the teams with the lowest rank. In the menu you can choose from six compositions:
+If that size is not possible, the smallest possible size is used. Players in a pre-assigned team are not counted.
 
-```
-[135] -3 Snodog627{2}, Kalazniq{2}
-```
+The live view downloads the heads of the players from [mc-heads.net](https://mc-heads.net/), which receives their usernames.
+Without internet, only the names are shown.
 
-This team has a total rank of 135, which is 3 below the average. The number behind a name is the most times that player has
-been in a team with one of the teammates.
+## Ranks and statistics
 
-The chosen teams are written to the datapack. You are then asked whether to update the official player connections. With `y`
-they are saved in `playerConnections.txt`, otherwise in `playerConnections_copy.txt`.
+The package `uhc.statistics` contains the Java versions of the MATLAB scripts. Each class in this table is a separate program.
+Run it in IntelliJ with the project folder as working directory.
+
+| Class | Result |
+|---|---|
+| `AddRank` | Adds the results of a season and calculates the new ranks |
+| `Rankings` | Text with the rankings for Reddit |
+| `RankDisplay` | Graph of the ranks over time |
+| `ScoreStatistics` | Box plot of the ranks of each active player |
+| `PlayersPerSeason` | Graph of the number of players per season |
+| `PlayerConnections` | Diagram of the players that were in a team together |
+| `ExportPlayerData`, `ExportSeasonData`, `ExportPlayerConnectivityData` | Text files with the statistics |
+| `TeamSelectorV2` | Creates teams of 7 players without the menu. Normally, use [`t` in the menu](#creating-teams) |
+| `TeamSelector` | The first version, for teams of 2 or 3 players |
+
+After a season, fill in the results in `AddRank.main`, together with the file of the previous season, and run it. Choose `2`
+to save the data as `Data<season>.txt` (`1` saves it as `Data.txt`), and then change `StatData.LATEST` to the new file. The other programs use that file, unless you give another name as program argument, such as
+`DataS61`. The menu always uses the file in `StatData.LATEST` to create teams.
+
+Text files are written to `Files\DIORITE\Statistics\Output`, which is not in git. The team selectors write
+`random_teams.mcfunction` there. To use those teams, copy the contents to `startup\teams\teams.mcfunction` in the datapack.
 
 ## Options
 
@@ -179,7 +220,7 @@ For other changes, such as times, teams or loot, see [Common changes](Documentat
 | `plugins` | Server plugins, with their settings |
 | `libs` | Jackson, the library that is used for JSON |
 | `Server` | Paper server. Only the `.jar` files and `eula.txt` are in git |
-| `MATLAB` | Rank calculation, statistics and another team selector |
+| `MATLAB` | The original scripts of the statistics, which are now in Java |
 | `Documentation` | The guides |
 
 Changes in `generated`, `worldgen` and `tags` are copied each time you run the program.
@@ -188,7 +229,6 @@ Changes in `generated`, `worldgen` and `tags` are copied each time you run the p
 
 - Only DIORITE works. URE and KINJIN show an error, because their data files are not complete.
   [#133](https://github.com/wbaltus/UHC-Datapack-Creator/issues/133)
-- The Assign Teams potion does nothing. [#132](https://github.com/wbaltus/UHC-Datapack-Creator/issues/132)
 - Each run deletes the data that plugins saved in `Server\plugins`.
   [#134](https://github.com/wbaltus/UHC-Datapack-Creator/issues/134)
 

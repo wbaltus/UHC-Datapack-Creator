@@ -8,13 +8,14 @@ import uhc.game.CommunityMode;
 import uhc.game.GameOptions;
 import uhc.game.GameSession;
 import uhc.game.control_points.ControlPointRegistry;
+import uhc.game.player.PlayerData;
 import uhc.game.player.PlayerRegistry;
 import uhc.game.world.WorldData;
 import uhc.menu.Menu;
 import uhc.server.Plugin;
 import uhc.server.PluginInstaller;
 import uhc.server.ServerFiles;
-import uhc.team.GeneratedTeam;
+import uhc.statistics.LiveTeamView;
 import uhc.team.TeamGenerator;
 
 import java.io.IOException;
@@ -32,6 +33,8 @@ public class Application implements Menu.Actions {
 
     private final ServerFiles serverFiles = new ServerFiles();
     private CommunityMode mode = CommunityMode.DIORITE;
+    /** The window that shows how the last teams were created. */
+    private LiveTeamView teamView;
 
     /**
      * Makes the datapack, and then shows the menu or generates teams.
@@ -43,6 +46,7 @@ public class Application implements Menu.Actions {
         generate(mode);
         if (args.length == 0) {
             new Menu(this).run();
+            closeTeamView();
         } else {
             writeTeams(new TeamGenerator(GameSession.current()).runAutomatic(args[0].equals("-y")));
         }
@@ -73,7 +77,20 @@ public class Application implements Menu.Actions {
 
     @Override
     public void generateTeams(Scanner scanner) throws IOException {
-        writeTeams(new TeamGenerator(GameSession.current()).runInteractive(scanner));
+        final TeamGenerator generator = new TeamGenerator(GameSession.current());
+        closeTeamView();
+        teamView = new LiveTeamView();
+        try {
+            writeTeams(generator.runInteractive(scanner, teamView));
+        } finally {
+            teamView.releaseForeground();
+        }
+    }
+
+    private void closeTeamView() {
+        if (teamView != null) {
+            teamView.close();
+        }
     }
 
     private GameSession loadData(CommunityMode newMode) throws IOException {
@@ -85,7 +102,7 @@ public class Application implements Menu.Actions {
     }
 
     /** Adds the function that puts the players on their teams to the datapack. */
-    private void writeTeams(List<GeneratedTeam> teams) throws IOException {
+    private void writeTeams(List<List<PlayerData>> teams) throws IOException {
         final Datapack datapack = new Datapack();
         final Namespace namespace = datapack.getOrCreateNamespace(DatapackConfig.CUSTOM_NAMESPACE);
         new TeamsFunction(teams).register(datapack, namespace);

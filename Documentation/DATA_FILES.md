@@ -12,18 +12,20 @@ file.
 | File | Used for | Read by |
 |---|---|---|
 | [`uhc_data.txt`](#uhc_datatxt) | Settings of the season | Datapack |
-| [`players.txt`](#playerstxt) | Players, ranks and participation | Datapack, teams, MATLAB |
+| [`players.txt`](#playerstxt) | Players, ranks and participation | Datapack, teams, statistics |
 | [`controlPoints.txt`](#controlpointstxt) | Possible Control Point locations | Datapack |
 | [`quotes.txt`](#quotestxt) | Quotes that are shown during the game | Datapack |
 | [`seasonData.txt`](#seasondatatxt) | All seasons | Datapack |
-| [`preAssignedTeams.txt`](#preassignedteamstxt) | Fixed teams | Teams, MATLAB |
-| [`playerConnections.txt`](#playerconnectionstxt) | Who was in a team together | Teams |
+| [`preAssignedTeams.txt`](#preassignedteamstxt) | Fixed teams | Teams, statistics |
+| [`playerConnections.txt`](#playerconnectionstxt) | Who was in a team together | Updated by teams |
 | [`playerData.txt`](#playerdatatxt) | Results per player | Nothing |
+| [`Statistics/`](#statistics) | Results and ranks of all seasons | Teams, statistics |
 | `Reddit/` | Texts of the Reddit posts | Nothing |
 
-`nicknames.txt` and `playerConnections_copy.txt` are generated, and ignored by git.
+`nicknames.txt`, `playerConnections_copy.txt` and `Statistics/Output/` are generated, and ignored by git.
 
-The Java code that reads these files is in `uhc.data.files.CommunityFiles`.
+The Java code that reads these files is in `uhc.data.files.CommunityFiles`. The statistics have their own code in
+`uhc.statistics.StatData`.
 
 ## uhc_data.txt
 
@@ -48,7 +50,8 @@ The last two are only needed if `GameOptions.TRAITOR_FACTION` is on.
 ```
 
 - **Name:** the exact Minecraft username.
-- **Rank:** a whole number, calculated with the MATLAB scripts. For a new player this is an estimate.
+- **Rank:** a whole number, calculated with the [statistics](../README.md#ranks-and-statistics). For a new player this is an estimate.
+  The team generator only uses this rank for players who are not in the statistics yet.
 - **Last traitor season:** `0` if the player has never been a traitor.
 - **Participating:** `true` if the player takes part in the coming season.
 
@@ -125,3 +128,19 @@ Each array has one value per season. The position is `NaN` for seasons in which 
 
 The program does not use this file, and it is not up to date: it has 54 values per player, while `seasonData.txt` has more
 seasons.
+
+## Statistics
+
+`Statistics/Data<season>.txt` contains the statistics of all seasons up to and including that season. These files replace the
+`.mat` files of the MATLAB scripts. `uhc.statistics.AddRank` makes a new one, so you do not have to edit them by hand.
+
+| Section | One line per | Contents |
+|---|---|---|
+| `[seasons]` | Season | Name, number of players, date and number of members in the winning team |
+| `[players]` | Player, followed by their results | Identifier, name, active, rank and survival rate. Each result has one value per season |
+| `[connections]` | Pair of players | Identifiers and the number of times they were in a team together |
+
+`NaN` means that there is no value for that season.
+
+The team generator uses the ranks, participation and connections in the latest file, so the connections in
+`playerConnections.txt` do not affect the teams.

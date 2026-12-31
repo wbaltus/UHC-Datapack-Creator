@@ -1,16 +1,14 @@
-# UHC Datapack Creator
+# The Diorite Experts UHC
 
-Java program that generates the Minecraft datapack and server setup for **The Diorite Experts UltraHardCore (UHC)**: a
-survival competition for teams, in which health does not regenerate naturally. It also creates balanced teams and keeps
-track of who played together.
+A [Paper](https://papermc.io/) plugin that runs **The Diorite Experts UltraHardCore (UHC)**: a survival competition for teams, in
+which health does not regenerate naturally. It comes with tools that create balanced teams and calculate the ranks.
 
-The datapack is made for **Minecraft 1.21.11** on a [Paper](https://papermc.io/) server.
+The plugin is made for **Minecraft 1.21.11**.
 
 | Document | Read it to |
 |---|---|
-| This page | Install the program and run a season |
+| This page | Start the server and run a season |
 | [How the code works](Documentation/CODE_GUIDE.md) | Understand or change the code |
-| [Function list](Documentation/MINECRAFT_FUNCTION_GUIDE.md) | Look up what a Minecraft function does and what calls it |
 | [Data files](Documentation/DATA_FILES.md) | Fill in players, seasons and settings |
 
 ## What happens during a season
@@ -19,220 +17,181 @@ The datapack is made for **Minecraft 1.21.11** on a [Paper](https://papermc.io/)
 |---|---|
 | 0 min | Players start with resistance, which lasts 20 minutes |
 | 5 min | Chat message that PvP is not allowed until day 2 |
-| 20 min | Care Packages with loot drop from the sky, and eternal day begins |
+| 20 min | Care Packages with loot appear, and eternal day begins |
 | 30 min | The first Control Point opens. The second one follows once a team has enough points |
 | 40 min | The traitors are chosen: the Traitor Faction |
 
-A team wins by being the last one alive, or by capturing the Control Point. The Traitor Faction wins if only traitors
-are left. The final death match starts three minutes after a victory.
+A team wins by being the last one alive, or by capturing the Control Point. The Traitor Faction wins if only traitors are left. The
+final death match starts three minutes after a victory.
 
-Most events can be switched off, see [Options](#options).
+Players who die come back, until the first kill after 20 minutes. Traitors never come back.
 
 ## Requirements
 
-- Windows. The scripts that start the server and the bots are batch files.
-- JDK 21, for the program and the Paper server.
-- IntelliJ IDEA. There is no build script; the project is an IntelliJ module (`UHC-Datapack-Creator.iml`).
-- 8 GB of free memory for the server, see `src\start_server.bat`.
+- JDK 21 or newer. Gradle downloads JDK 21 itself if you have another version.
+- 8 GB of free memory for the server.
+
+Everything works on Windows, macOS and Linux. On Windows, use `gradlew` instead of `./gradlew`. You can open the folder in IntelliJ
+IDEA as a Gradle project.
 
 ## Getting started
 
-1. Clone the repository and open the folder in IntelliJ.
-2. In **Project Structure**, choose JDK 21. If IntelliJ cannot find Jackson, add the `.jar` files in `libs` as a library; the
-   library settings are not in git.
-3. Run `uhc.Main` with the project folder as working directory. This creates:
-   - `Server\server.properties`
-   - `Server\world\datapacks\uhc-datapack-<season>v<version>`, the datapack
-   - `Server\world\generated`, the structures
-   - `Server\plugins`, the plugins
-4. Start the server with `src\start_server.bat`. Run it from the `src` folder.
-5. Give yourself operator rights with `op <name>` in the server console.
-
-> **Warning:** each run of the program empties `Server\plugins`, including the settings and data that plugins saved there. It
-> also overwrites `server.properties`. Change plugin settings in `plugins`, and server settings in `uhc.server.ServerFiles`.
-
-If the server is already running, use `/minecraft:reload` in the game after generating the datapack.
-
-### Menu
-
-The datapack is generated right away, followed by a menu:
-
-| Input | Action |
+| Command | Result |
 |---|---|
-| `r` | Read the data files again and regenerate the datapack |
-| `t` | Generate teams, see [Creating teams](#creating-teams) |
-| `c0`, `c1`, `c2` | Switch to the community DIORITE, URE or KINJIN |
-| `exit` | Stop the program |
+| `./gradlew runServer` | Starts a Paper server in `run`, with the plugin and all other plugins. The first time, everything is downloaded |
+| `./gradlew build` | Runs all tests, and makes the plugin in `uhc-plugin/build/libs` |
+| `./gradlew -q :uhc-tools:run --args="teams"` | Creates teams. See [Creating teams](#creating-teams) |
 
-With program arguments, the datapack and teams are generated without questions. If the first argument is `-y`, the teams are
-also saved in `playerConnections.txt`.
+`runServer` starts the server with the Minecraft EULA accepted. It uses the data in `Files/DIORITE`, and the settings in
+`uhc-plugin/server`. Those settings are copied to `run` once, so you can change them there. Give yourself operator rights with
+`op <name>` in the server console.
 
-`autorun.bat` does this with the `.jar` that IntelliJ builds as an artifact. The main class of the artifact has to be
-`uhc.Main`.
+### On another server
+
+1. Put the `.jar` from `uhc-plugin/build/libs` in `plugins`, and start the server once.
+2. Copy the files in `Files/DIORITE` to `plugins/UHC/community`, or change `community-folder` in `plugins/UHC/config.yml`.
+3. Use `level-seed=-526304471`. The Control Points in `controlPoints.txt` belong to that world.
+4. Start the server with a new world. Ores only change in parts of the world that are generated with the plugin.
 
 ## Running a season
 
 ### Before the season
 
-1. Set `uhcNumber` in `Files\DIORITE\uhc_data.txt` to the new season.
-2. In `Files\DIORITE\players.txt`, add new players and set the last column to `true` for everyone who participates.
-3. Optionally, add fixed teams to `Files\DIORITE\preAssignedTeams.txt`.
-4. Remove the datapacks of older seasons from `Server\world\datapacks`. Minecraft would load them too.
-5. Run `uhc.Main`, and use `t` to create the teams.
-6. Start the server and run these commands in the game:
-
-   ```
-   /function uhc:init/initialize
-   /function uhc:startup/developer/developer_mode
-   ```
-
-   - `initialize` is only needed once per world. It makes the scoreboards, teams and starting area.
-   - `developer_mode` places the Control Points and gives you the start potions.
-   - Developer Mode also empties the teams, so assign them again each time you use it.
+1. Set `uhcNumber` in `Files/DIORITE/uhc_data.txt` to the new season.
+2. In `Files/DIORITE/players.txt`, add new players and set the last column to `true` for everyone who participates.
+3. Optionally, add fixed teams to `Files/DIORITE/preAssignedTeams.txt`.
+4. [Create the teams](#creating-teams).
+5. Start the server, and use `/uhc setup`. It resets everything, builds the Control Points and gives you the start potions.
 
 ### Starting the game
 
-Throw the splash potions on yourself, while in creative mode, to go through the start of the game:
+Go through these steps with a command, or by throwing the start potions while you are an operator in creative mode:
 
-| Potion | Function in `uhc:startup` | Effect |
+| Potion | Command | Effect |
 |---|---|---|
-| Developer Mode | `developer/developer_mode` | Resets everything to the state before the game |
-| Assign Teams | `teams/teams` | Assigns the generated teams. Does nothing if you have not generated teams |
-| Predictions | `predictions` | Drops all players into the void; the last team alive is the predicted winner |
-| Into Calls | `into_calls` | Gathers all players at the starting point |
-| Spread players | `spread_players` | Spreads the teams across the map |
-| Survival Mode | `survival_mode` | Sets the game rules for the game |
-| Start Game | `start_game` | Starts the game and all timers |
+| Developer Mode | `/uhc setup` | Resets everything to the state before the game, also the teams |
+| Assign Teams | `/uhc teams` | Assigns the generated teams |
+| Predictions | `/uhc predictions` | Drops all players into the void; the last team alive is the predicted winner |
+| Into Calls | `/uhc calls` | Gathers all players at the starting point |
+| Spread players | `/uhc spread` | Spreads the teams across the map |
+| Survival Mode | `/uhc survival` | Sets the game rules for the game |
+| Start Game | `/uhc start` | Starts the game |
 
-For random teams of 1 to 8 players, use `/function uhc:startup/teams/random_teams_1` to `random_teams_8` instead of the Assign
-Teams potion.
+Everybody who does not play has to be a spectator (`/gamemode spectator`) when the game has started. Otherwise they count as alive.
+
+### Other commands
+
+| Command | Effect |
+|---|---|
+| `/uhc status` | Shows the time, the teams, their points and how many players are alive |
+| `/uhc random <size>` | Makes random teams of 1 to 8 players |
+| `/uhc reload` | Reads the data files again |
+| `/uhc stop` | Stops the match. This cannot be undone |
+| `/uhc fun battle_royale`, `god_mode` or `equip_gear` | Not used during a season |
+
+All commands need the permission `uhc.admin`, which operators have.
+
+### If something goes wrong
+
+- **The server stops.** Start it again. The match continues as soon as somebody joins. After a crash, the clock and the points are at
+  most 10 seconds older, and the inventories and positions of players at most a minute. Buildings and mined blocks can be some
+  minutes older, because Minecraft saves those less often.
+- **Somebody loses the connection.** They count as alive for 5 minutes, and can continue when they join again.
 
 ### After the season
 
-1. Add the season to `Files\DIORITE\seasonData.txt`.
-2. Calculate the new ranks, see [Ranks and statistics](#ranks-and-statistics).
-3. Update the ranks and the last traitor season in `players.txt`.
+1. [Calculate the new ranks](#ranks-and-statistics), and copy them to `players.txt`.
+2. Update the last traitor season in `players.txt`.
+3. Add the season to `Files/DIORITE/seasonData.txt`.
 4. Add the teams to `playerConnections.txt`, if that was not done when creating them.
-
-The formats are described in [Data files](Documentation/DATA_FILES.md).
 
 ## Creating teams
 
-Use `t` in the menu to divide the participants in `players.txt` into balanced teams of players who have not played together
-often. The program uses `TeamSelectorV2`, with the ranks and results in the latest [statistics](#ranks-and-statistics).
+```
+./gradlew -q :uhc-tools:run --args="teams"
+```
 
-1. **Choose the team size.** Press Enter to use the suggestion. Only sizes that are possible are shown: each team has that many
-   players or one more, and there are 2 to 13 teams.
-2. **Follow the live view.** A window shows the players, with lines between teammates. It changes each time better teams are
-   found. The window stays in front until you have answered all questions, and you can keep typing in the menu.
+This divides the participants in `players.txt` into balanced teams of players who have not played together often. It uses the ranks
+and results in the latest [statistics](#ranks-and-statistics).
+
+1. **Choose the team size.** Press Enter to use the suggestion. Each team has that many players or one more, and there are 2 to 13
+   teams.
+2. **Follow the live view.** A window shows the players, with lines between teammates. It changes each time better teams are found.
 3. **Choose the teams:**
    - `1`, no constraints: only based on the scores of the players.
    - `2`, team up constraint: also avoids players who were in a team together more than twice, if possible.
 4. **Choose whether to update the official player connections.** With `y` they are saved in `playerConnections.txt`, otherwise in
    `playerConnections_copy.txt`.
 
-The teams are written to the datapack. If the server is running, use `/minecraft:reload` before you assign them.
+The teams are saved in `teams.txt`, which `/uhc teams` reads. You can change that file by hand: it has one team per line, with the
+names of the players.
 
 ```
 Team  Yellow: Snodog627 {5}, Bredark {1}, Mr9Madness {5} Team score: 75 (+2)
 ```
 
-This team has an average score of 75, which is 2 above the average of all players. The number behind a name is the most times
-that player has been in a team with one of the teammates.
+This team has an average score of 75, which is 2 above the average of all players. The number behind a name is the most times that
+player has been in a team with one of the teammates. The score of a player is their rank with a random deviation, which is larger for
+players who played less in the last four years. The teams are therefore different each time.
 
-The score of a player is their rank with a random deviation. This deviation is larger for players who played less in the last four
-years, because their rank is less certain. The teams are therefore different each time.
-
-With program arguments, the suggested size and the second option are used, without a window. The suggested size is:
-
-| Condition, the first match counts | Team size |
-|---|---|
-| There are pre-assigned teams | 2 |
-| At least 16 players and divisible by 4 | 4 |
-| Divisible by 3 | 3 |
-| Divisible by 2 | 2 |
-| Remainder of 1 after dividing by 3 | 3 |
-| Otherwise | 2 |
-
-If that size is not possible, the smallest possible size is used. Players in a pre-assigned team are not counted.
+`--args="teams auto"` uses the suggested size and the second option without questions. Add `save` to update the official connections.
 
 The live view downloads the heads of the players from [mc-heads.net](https://mc-heads.net/), which receives their usernames.
-Without internet, only the names are shown.
 
 ## Ranks and statistics
 
-The package `uhc.statistics` contains the Java versions of the MATLAB scripts. Each class in this table is a separate program.
-Run it in IntelliJ with the project folder as working directory.
+After a season, write the results in a text file, such as `S63.txt`. The format is in
+[Data files](Documentation/DATA_FILES.md#results-of-a-season). Then use:
 
-| Class | Result |
+```
+./gradlew -q :uhc-tools:run --args="add-rank S63.txt"
+```
+
+This makes `Files/DIORITE/Statistics/DataS63.txt`, and shows the new ranks. The other commands use the latest season, unless you add
+the name of another file, such as `DataS61`:
+
+| `--args` | Result |
 |---|---|
-| `AddRank` | Adds the results of a season and calculates the new ranks |
-| `Rankings` | Text with the rankings for Reddit |
-| `RankDisplay` | Graph of the ranks over time |
-| `ScoreStatistics` | Box plot of the ranks of each active player |
-| `PlayersPerSeason` | Graph of the number of players per season |
-| `PlayerConnections` | Diagram of the players that were in a team together |
-| `ExportPlayerData`, `ExportSeasonData`, `ExportPlayerConnectivityData` | Text files with the statistics |
-| `TeamSelectorV2` | Creates teams of 7 players without the menu. Normally, use [`t` in the menu](#creating-teams) |
-| `TeamSelector` | The first version, for teams of 2 or 3 players |
+| `rankings` | Text with the rankings for Reddit |
+| `export` | Text files with the statistics |
+| `chart ranks` | Graph of the ranks over time |
+| `chart scores` | Box plot of the ranks of each active player |
+| `chart players` | Graph of the number of players per season |
+| `chart connections` | Diagram of the players that were in a team together |
 
-After a season, fill in the results in `AddRank.main`, together with the file of the previous season, and run it. Choose `2`
-to save the data as `Data<season>.txt` (`1` saves it as `Data.txt`), and then change `StatData.LATEST` to the new file. The other programs use that file, unless you give another name as program argument, such as
-`DataS61`. The menu always uses the file in `StatData.LATEST` to create teams.
-
-Text files are written to `Files\DIORITE\Statistics\Output`, which is not in git. The team selectors write
-`random_teams.mcfunction` there. To use those teams, copy the contents to `startup\teams\teams.mcfunction` in the datapack.
+Text files are written to `Files/DIORITE/Statistics/Output`, which is not in git.
 
 ## Options
 
-Settings that change per season are in the [data files](Documentation/DATA_FILES.md). The options below are in
-`uhc.game.GameOptions`. Run the program again after changing one.
-
-| Option | Effect |
-|---|---|
-| `OTHER_VERSIONS` | Install ViaVersion and ViaBackwards, so players can join with other Minecraft versions |
-| `DEBUG` | Install spark (performance) and Chunky (world generation) |
-| `BOTS` | Turn off `online-mode`, so that bots can join. Never use this on a public server |
-| `PROXIMITY_CHAT` | Install Simple Voice Chat |
-| `CARE_PACKAGES`, `CONTROL_POINTS`, `TRAITOR_FACTION`, `ETERNAL_DAY` | Include the event |
-| `TRAITOR_MODE` | How the traitors are chosen: `TWO_TRAITORS`, `THREE_TRAITORS`, or `FIRST_TWO_TEAMS`, which adds a traitor in the first two teams |
-| `TEAM_CREATION_IN_GAME` | Players start alone and form teams during the game |
-| `RESPAWN_BEFORE_KILLS` | Players respawn until the first kill after 20 minutes. If off, respawning always stops after 20 minutes. Traitors never respawn |
-
-For other changes, such as times, teams or loot, see [Common changes](Documentation/CODE_GUIDE.md#common-changes).
+The options are in `plugins/UHC/config.yml` on the server. For the server of `runServer`, that is `run/plugins/UHC/config.yml`.
+Restart the server after a change. The file contains all times, the way in which traitors are chosen, and the points for the
+Control Points and perks.
 
 ### Testing with bots
 
-1. Set `GameOptions.BOTS` to `true`, run the program and start the server.
-2. Run `src\connect_bots.bat` from the `src` folder. A bot joins for each participant in `players.txt`.
-3. Set the option back to `false` afterwards, and run the program again.
+1. Set `online-mode=false` in `run/server.properties`. Never do this on a public server.
+2. Start the server, and run `bots/connect_bots.sh`. On Windows, run `connect_bots.bat` in the folder `bots`. A bot joins for each participant in `players.txt`.
+3. Shorten the times in `config.yml`, so that you do not have to wait 40 minutes.
 
 ## Folders
 
 | Folder | Contents |
 |---|---|
-| `src\main\java\uhc` | Source code, see [How the code works](Documentation/CODE_GUIDE.md) |
-| `src\main\resources` | The icon of the datapack (`pack.png`) |
-| `src` | Scripts to start the server and the bots |
-| `Files` | Data per community |
-| `generated` | Structures, such as the Control Points |
-| `worldgen` | Changed ore generation |
-| `tags` | Block tags |
-| `plugins` | Server plugins, with their settings |
-| `libs` | Jackson, the library that is used for JSON |
-| `Server` | Paper server. Only the `.jar` files and `eula.txt` are in git |
-| `MATLAB` | The original scripts of the statistics, which are now in Java |
+| `uhc-core` | The rules of the game, without Minecraft |
+| `uhc-plugin` | The plugin, with its datapack for ores, loot and structures |
+| `uhc-tools` | Teams, ranks and statistics |
+| `Files/DIORITE` | The data of the community |
 | `Documentation` | The guides |
+| `bots` | A program that joins the server with test players |
 
-Changes in `generated`, `worldgen` and `tags` are copied each time you run the program.
+## The old datapack generator
 
-## Known problems
+Until season 62, a Java program generated a datapack for the game, and older statistics were made with MATLAB. Both are in the history
+of this repository. This makes a folder next to this one with the last version:
 
-- Only DIORITE works. URE and KINJIN show an error, because their data files are not complete.
-  [#133](https://github.com/wbaltus/UHC-Datapack-Creator/issues/133)
-- Each run deletes the data that plugins saved in `Server\plugins`.
-  [#134](https://github.com/wbaltus/UHC-Datapack-Creator/issues/134)
+```
+git worktree add ../uhc-datapack d533abb
+```
 
-See the [issues](https://github.com/wbaltus/UHC-Datapack-Creator/issues) for the complete list.
-
-Older documentation: [UHC documentation](MATLAB/Documents/190608UHC_Documentation.pdf) from June 2019.
+The [code guide](Documentation/CODE_GUIDE.md#from-function-to-class) shows where each function of the datapack is in the plugin. Never
+use the datapack and the plugin in the same world.

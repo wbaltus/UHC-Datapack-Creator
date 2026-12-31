@@ -1,0 +1,10 @@
+name: UHC
+version: "${version}"
+main: uhc.plugin.UhcPlugin
+bootstrapper: uhc.plugin.UhcBootstrap
+description: The Diorite Experts UltraHardCore
+api-version: "1.21.11"
+permissions:
+  uhc.admin:
+    description: Use /uhc and the start potions.
+    default: op

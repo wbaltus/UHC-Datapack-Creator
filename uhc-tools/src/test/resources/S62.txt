@@ -1,0 +1,18 @@
+season:S62
+date:2026-02-28
+new:AmericanHawk23
+// name,team,kills,position,won
+Snodog627,Yellow,0,3,false
+Mr9Madness,Yellow,2,7,true
+Kalazniq,Yellow,0,13,true
+Vladik71,Blue,0,9,false
+PerfidyIsKey,Blue,1,5,false
+viccietors,Blue,0,8,false
+AurqSnqtcher,Yellow,2,4,true
+Vogelfan,Yellow,3,1,true
+sanswithagun,Blue,0,10,false
+YeetFrog,Blue,0,14,false
+Em0tic0n1212,Blue,1,6,false
+SunshineWasTaken,Blue,3,2,false
+Bredark,Yellow,0,12,true
+AmericanHawk23,Yellow,0,11,false

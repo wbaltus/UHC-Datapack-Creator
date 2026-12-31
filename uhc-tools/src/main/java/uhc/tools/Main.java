@@ -1,0 +1,108 @@
+package uhc.tools;
+
+import uhc.core.data.CommunityFiles;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Scanner;
+
+/** Everything that is done between seasons: creating teams, and calculating ranks and statistics. */
+public final class Main {
+
+    private static final String HELP = """
+            Use one of these commands:
+              teams                Create teams, and answer a few questions
+              teams auto [save]    Create teams with the suggested size. With save, playerConnections.txt is updated
+              add-rank <file>      Add the results of a season, and calculate the new ranks
+              rankings [data]      Write the rankings for Reddit
+              export [data]        Write the statistics to text files
+              chart <name> [data]  Show a chart: ranks, scores, players or connections
+            [data] is the name of a file in Statistics, such as DataS61. Without it, the latest season is used.""";
+
+    private Main() {}
+
+    public static void main(String[] arguments) {
+        try {
+            run(arguments);
+        } catch (IOException | IllegalArgumentException | IllegalStateException e) {
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
+    }
+
+    static void run(String... arguments) throws IOException {
+        final List<String> rest = Arrays.asList(arguments).subList(Math.min(1, arguments.length), arguments.length);
+        switch (arguments.length == 0 ? "" : arguments[0]) {
+            case "teams" -> createTeams(rest);
+            case "add-rank" -> addRank(rest);
+            case "rankings" -> {
+                final StatData data = load(rest, 0);
+                StatData.writeOutput("RedditRankings" + data.seasons.getLast().name() + ".txt", RedditText.redditText(data), " \n\n");
+            }
+            case "export" -> {
+                final StatData data = load(rest, 0);
+                StatData.writeOutput("playerData.txt", ExportPlayerData.lines(data), " \n");
+                StatData.writeOutput("seasonData.txt", ExportSeasonData.lines(data), " \n");
+                StatData.writeOutput("playerConnections.txt", ExportPlayerConnectivityData.lines(data), " \n");
+            }
+            case "chart" -> showChart(rest);
+            default -> System.out.println(HELP);
+        }
+    }
+
+    private static StatData load(List<String> arguments, int index) throws IOException {
+        return arguments.size() > index ? StatData.load(arguments.get(index)) : StatData.loadLatest();
+    }
+
+    private static void createTeams(List<String> arguments) throws IOException {
+        final CommunityFiles files = new CommunityFiles(StatData.COMMUNITY_FOLDER);
+        final TeamGenerator generator = new TeamGenerator(files, StatData.loadLatest());
+        if (arguments.contains("auto")) {
+            generator.runAutomatic(arguments.contains("save"));
+        } else {
+            final LiveTeamView view = new LiveTeamView();
+            try {
+                generator.runInteractive(new Scanner(System.in), view);
+                view.releaseForeground();
+            } catch (IOException | RuntimeException e) {
+                view.close();
+                throw e;
+            }
+        }
+        System.out.println("The teams are saved in " + files.folder().resolve("teams.txt") + ". Use /uhc teams in the game.");
+    }
+
+    private static void addRank(List<String> arguments) throws IOException {
+        if (arguments.isEmpty()) {
+            throw new IllegalArgumentException("Use add-rank <file>, with the results of the season.");
+        }
+        final SeasonResults results = SeasonResults.read(Path.of(arguments.getFirst()));
+        final Path target = StatData.DATA_FOLDER.resolve("Data" + results.season() + ".txt");
+        if (Files.exists(target)) {
+            throw new IOException(target + " already exists. Remove it first to calculate the season again.");
+        }
+        final StatData data = StatData.loadLatest();
+        results.addTo(data);
+        data.save(target);
+        System.out.println("Saved " + target + ". The new ranks for players.txt:");
+        data.players.stream().filter(player -> player.active && !Double.isNaN(player.rank))
+                .sorted(Comparator.comparingDouble((StatPlayer player) -> player.rank).reversed())
+                .forEach(player -> System.out.println(player.name + ": " + Math.round(player.rank)));
+    }
+
+    private static void showChart(List<String> arguments) throws IOException {
+        final String name = arguments.isEmpty() ? "" : arguments.getFirst();
+        final StatData data = load(arguments, 1);
+        switch (name) {
+            case "ranks" -> RankDisplay.create(data).show("Rank history");
+            case "scores" -> ScoreStatistics.create(data).show("Score statistics");
+            case "players" -> PlayersPerSeason.create(data).show("Players per season");
+            case "connections" -> PlayerConnections.create(data).show("Player connections");
+            default -> throw new IllegalArgumentException("Use chart with ranks, scores, players or connections.");
+        }
+    }
+}

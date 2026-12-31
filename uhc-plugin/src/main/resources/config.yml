@@ -1,0 +1,27 @@
+# The folder with players.txt, uhc_data.txt and the other files of the community.
+# A relative path starts in the folder of the server.
+community-folder: plugins/UHC/community
+
+# All times are in seconds.
+times:
+  pvp-message: 300
+  eternal-day: 1200
+  respawn: 1200
+  care-packages: 1200
+  control-point: 1800
+  traitors: 2400
+  quotes: 420
+  death-match: 180
+  # Somebody who loses the connection counts as alive for this long.
+  offline: 300
+
+# If this is off, respawning always stops at the time above. Otherwise it stops with the first kill after that time.
+respawn-before-kills: true
+
+# TWO_TRAITORS, THREE_TRAITORS or FIRST_TWO_TEAMS.
+traitor-mode: FIRST_TWO_TEAMS
+
+control-points:
+  second-opens-at: 720
+  win-at: 2400
+  perks: [360, 720, 1440, 1800]

@@ -19,13 +19,10 @@ out/production/
 out/production/UHC-Datapack-Creator
 out/production/UHC-Datapack-Creator/
 
-# Server folders
-# Ignore everything in Server
-Server/**
-
-# But don't ignore these files
-!Server/eula.txt
-!Server/paper-*.jar
+# Jars are downloaded or built. Only these belong in git
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!bots/*.jar
 
 # Copy files
 playerConnections_copy.txt
@@ -33,3 +30,13 @@ nicknames.txt
 
 # Generated statistics
 Files/*/Statistics/Output/
+
+# Gradle
+.gradle/
+build/
+
+# Test server, made by "gradlew runServer"
+run/
+
+# Teams for the plugin, made by the team generator
+Files/*/teams.txt

@@ -1,0 +1,519 @@
+{
+  "type" : "minecraft:chest",
+  "pools" : [ {
+    "rolls" : {
+      "type" : "minecraft:uniform",
+      "min" : 3,
+      "max" : 5
+    },
+    "bonus_rolls" : 2,
+    "entries" : [ {
+      "type" : "minecraft:item",
+      "weight" : 17,
+      "name" : "minecraft:egg"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 17,
+      "name" : "minecraft:ladder",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 10
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 15,
+      "name" : "minecraft:stick",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 8
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 15,
+      "name" : "minecraft:diorite",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 16
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 15,
+      "name" : "minecraft:amethyst_block",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 16
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 15,
+      "name" : "minecraft:iron_ingot",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 8
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 14,
+      "name" : "minecraft:arrow",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 10
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 11,
+      "name" : "minecraft:bone",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 3,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.4
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 10,
+      "name" : "minecraft:copper_block",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 16
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 10,
+      "name" : "minecraft:bread",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 5
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 10,
+      "name" : "minecraft:cobweb",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 2,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.4
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 8,
+      "name" : "minecraft:fishing_rod",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "enchantments" : {
+            "minecraft:lure" : 3
+          }
+        }
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 8,
+      "name" : "minecraft:obsidian",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 4
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 7,
+      "name" : "minecraft:glass",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 3
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 7,
+      "name" : "minecraft:melon_slice",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 3,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.4
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 5,
+      "name" : "minecraft:tnt",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 4
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 5,
+      "name" : "minecraft:experience_bottle",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 3,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.2
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 5,
+      "name" : "minecraft:book"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 5,
+      "name" : "minecraft:redstone",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 16
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 5,
+      "name" : "minecraft:gunpowder",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 16
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 5,
+      "name" : "minecraft:gold_ingot",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 4,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.3
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 5,
+      "name" : "minecraft:lapis_lazuli",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 10
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 4,
+      "name" : "minecraft:lava_bucket"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 4,
+      "name" : "minecraft:apple",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 2,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.3
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:diamond",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 2,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.3
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 10,
+      "name" : "minecraft:saddle"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 3,
+      "name" : "minecraft:spectral_arrow",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 10
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:horse_spawn_egg",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "entity_data" : {
+            "id" : "minecraft:horse",
+            "Health" : "60.0f",
+            "Tame" : 1,
+            "Variant" : 5,
+            "CustomName" : "Driftwood",
+            "attributes" : [ {
+              "id" : "minecraft:jump_strength",
+              "base" : 1.0
+            }, {
+              "id" : "minecraft:movement_speed",
+              "base" : 0.2
+            } ]
+          }
+        }
+      }, {
+        "function" : "minecraft:set_name",
+        "name" : [ {
+          "text" : "Driftwood's return"
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 3,
+      "name" : "minecraft:glowstone_dust",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 6
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 3,
+      "name" : "minecraft:ender_pearl",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 2,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.5
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:nether_wart",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 5
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:blaze_rod",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 2,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.1
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:golden_apple"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:anvil"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 4,
+      "name" : "minecraft:spyglass"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:wolf_spawn_egg",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 2,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.01
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:diamond_horse_armor"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:netherite_hoe"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:trident",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "enchantments" : {
+            "minecraft:loyalty" : 3
+          }
+        }
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:netherite_upgrade_smithing_template"
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:netherite_scrap",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 4,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.001
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:splash_potion",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "potion_contents" : {
+            "custom_color" : 5882118,
+            "custom_effects" : [ {
+              "id" : "minecraft:luck",
+              "amplifier" : 0,
+              "duration" : 12000,
+              "ambient" : true,
+              "show_particles" : false,
+              "show_icon" : true
+            } ]
+          }
+        }
+      }, {
+        "function" : "minecraft:set_name",
+        "name" : [ {
+          "text" : "Potion of Care Package luck"
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:splash_potion",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "potion_contents" : {
+            "custom_color" : 5149489,
+            "custom_effects" : [ {
+              "id" : "minecraft:poison",
+              "amplifier" : 0,
+              "duration" : 100,
+              "ambient" : false,
+              "show_particles" : true,
+              "show_icon" : true
+            } ]
+          }
+        }
+      }, {
+        "function" : "minecraft:set_name",
+        "name" : [ {
+          "text" : "Potion of Poison"
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:splash_potion",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "max_stack_size" : 64,
+          "potion_contents" : {
+            "custom_color" : 2039587,
+            "custom_effects" : [ {
+              "id" : "minecraft:blindness",
+              "amplifier" : 0,
+              "duration" : 200,
+              "ambient" : false,
+              "show_particles" : true,
+              "show_icon" : true
+            } ]
+          }
+        }
+      }, {
+        "function" : "minecraft:set_name",
+        "name" : [ {
+          "text" : "Potion of Blindness"
+        } ]
+      }, {
+        "function" : "minecraft:set_count",
+        "count" : 5,
+        "conditions" : [ {
+          "condition" : "minecraft:random_chance",
+          "chance" : 0.3
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 12,
+      "name" : "minecraft:horse_spawn_egg",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "entity_data" : {
+            "id" : "minecraft:horse",
+            "Health" : "5.0f",
+            "Tame" : 1,
+            "Variant" : 4,
+            "CustomName" : "Scuderia",
+            "attributes" : [ {
+              "id" : "minecraft:jump_strength",
+              "base" : 0.7
+            }, {
+              "id" : "minecraft:movement_speed",
+              "base" : 0.34
+            } ]
+          }
+        }
+      }, {
+        "function" : "minecraft:set_name",
+        "name" : [ {
+          "text" : "Grazie Ragazzi"
+        } ]
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:written_book",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "written_book_content" : {
+            "title" : "Terraria [Ep1]",
+            "author" : "Mr9Madness",
+            "pages" : [ "[{\"text\":\"Alright, guys, welcome to a new Let's Play!\\n\\nWe're starting a new Terraria playthrough with a fresh character—of course, blue hair and blue eyes, because why not? Naming him \"},{\"text\":\"Mr9Madness.\",\"italic\":true}]", "[{\"text\":\"Creating a new large world... let’s call it \"},{\"text\":\"YouTube\",\"italic\":true},{\"text\":\". The game is generating everything—placing dirt, caves, dungeons, and, yes, a big jungle.\"}]", "{\"text\":\"And we’re in!\\n\\nTerraria is all about surviving, like Minecraft, but 2D. First things first: gathering resources. I see a bunny... well, first blood goes to the bunny, as always.\"}", "{\"text\":\"Snodog627, I'm not saying your name!\\n\\nYeah, someone I know doesn’t want me to play this game because he hates it. Too bad, I love it.\"}", "{\"text\":\"Exploring underground...\\n\\nFound silver, platinum—wait, normally platinum replaces silver? Whatever, I’ll take it. Died over here earlier, but let’s just jump down again, probably a smart move, right?\\n\"}", "{\"text\":\"Oh, a hook!\\n\\nThat’s rare! And a cloud in a bottle? First episode luck! Now I can double-jump. Also got a Suspicious Looking Eye—first boss summon ready.\\n\"}", "{\"text\":\"Building my first house.\\n\\nIt's going underground, don't ask why. Also, fireflies are in the game now—no idea what they do, but cool. Need more wood for a hammer, so time to chop trees.\\n\"}", "[{\"text\":\"Exploring further…\\n\\nFound a boomerang! Oh, and... \"},{\"text\":\"corruption\",\"italic\":true},{\"text\":\". Yeah, nope. \"},{\"text\":\"Get banned!\",\"italic\":true},{\"text\":\" Not dealing with that right now.\\n\\nThat’s it for the first episode! See you next time!\"}]" ]
+          }
+        }
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 1,
+      "name" : "minecraft:written_book",
+      "functions" : [ {
+        "function" : "minecraft:set_components",
+        "components" : {
+          "written_book_content" : {
+            "title" : "The Diorite Experts UHC S01",
+            "author" : "Snodog627",
+            "pages" : [ "{\"text\":\"Alright, welcome everyone to The Diorite Experts UltraHardCore (UHC) Season 1!\\n\\nWe’ve got random teams of three competing in this season.\"}", "{\"text\":\"Here are the teams:\\nTeam Red: Snodog627 and PR0BA.\\nTeam Lime: Tiba101 and WarriorJeroen (a.k.a. SGT_Prostidude).\\nTeam Blue: BananaKid99 (a.k.a. Mr9Madness) and S3R91.\"}", "{\"text\":\"Now, let’s go over the rules as usual:\\nRegeneration potions are banned.\\nNo strip mining allowed.\\nIf you’re near (0,0), you have to stay there—escape is only allowed through the Nether.\"}", "{\"text\":\"Everyone clear on that? Good.\\n\\nAlright, let's talk predictions for this UHC! Who do you think is going to win?\\n\\nOh, we’re making predictions already? Okay!\"}", "{\"text\":\"Wait, does everyone have their starting positions? Is everyone set?\\n\\nYeah, I think we're good to go!\\n\\nAlright then—let’s get started! Good luck, everyone!\"}" ]
+          }
+        }
+      } ]
+    }, {
+      "type" : "minecraft:item",
+      "weight" : 2,
+      "name" : "minecraft:wind_charge",
+      "functions" : [ {
+        "function" : "minecraft:set_count",
+        "count" : 5
+      } ]
+    } ]
+  } ]
+}

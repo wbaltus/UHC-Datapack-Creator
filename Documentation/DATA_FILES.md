@@ -1,31 +1,30 @@
 # Data files
 
-Each community has its own folder in `Files`: `DIORITE`, `URE` and `KINJIN`. The files are plain text without a header, with
+The files of the community are in `Files/DIORITE`. They are plain text without a header, with
 one entry per line and values separated by commas. Do not add spaces around the values.
 
 Players are identified by a number that never changes. Seasons are numbers too; seasons that were played in parts have a
 decimal, such as `45.1` and `45.2`.
 
-The program reads the files at the start, and again when you use `r` in the menu. If a line is wrong, it shows the line and the
-file.
+The plugin reads the files when the server starts, and again after `/uhc reload`. If a line is wrong, it shows the line and the file.
 
 | File | Used for | Read by |
 |---|---|---|
-| [`uhc_data.txt`](#uhc_datatxt) | Settings of the season | Datapack |
-| [`players.txt`](#playerstxt) | Players, ranks and participation | Datapack, teams, statistics |
-| [`controlPoints.txt`](#controlpointstxt) | Possible Control Point locations | Datapack |
-| [`quotes.txt`](#quotestxt) | Quotes that are shown during the game | Datapack |
-| [`seasonData.txt`](#seasondatatxt) | All seasons | Datapack |
-| [`preAssignedTeams.txt`](#preassignedteamstxt) | Fixed teams | Teams, statistics |
+| [`uhc_data.txt`](#uhc_datatxt) | Settings of the season | Plugin |
+| [`players.txt`](#playerstxt) | Players, ranks and participation | Plugin, teams |
+| [`controlPoints.txt`](#controlpointstxt) | Possible Control Point locations | Plugin |
+| [`quotes.txt`](#quotestxt) | Quotes that are shown during the game | Plugin |
+| [`seasonData.txt`](#seasondatatxt) | All seasons | Plugin |
+| [`preAssignedTeams.txt`](#preassignedteamstxt) | Fixed teams | Teams |
 | [`playerConnections.txt`](#playerconnectionstxt) | Who was in a team together | Updated by teams |
+| [`teams.txt`](#teamstxt) | The generated teams | Plugin |
 | [`playerData.txt`](#playerdatatxt) | Results per player | Nothing |
 | [`Statistics/`](#statistics) | Results and ranks of all seasons | Teams, statistics |
 | `Reddit/` | Texts of the Reddit posts | Nothing |
 
-`nicknames.txt`, `playerConnections_copy.txt` and `Statistics/Output/` are generated, and ignored by git.
+`teams.txt`, `nicknames.txt`, `playerConnections_copy.txt` and `Statistics/Output/` are generated, and ignored by git.
 
-The Java code that reads these files is in `uhc.data.files.CommunityFiles`. The statistics have their own code in
-`uhc.statistics.StatData`.
+The code that reads these files is in `uhc.core.data.CommunityFiles`. The statistics have their own code in `uhc.tools.StatData`.
 
 ## uhc_data.txt
 
@@ -33,13 +32,11 @@ One setting per line, as `name:value`. Other lines, such as `teamMode`, are igno
 
 | Setting | Example | Description |
 |---|---|---|
-| `uhcNumber` | `62` | Season, used in the name of the datapack and server. Has to be a number to generate teams |
-| `communityName` | `THE DIORITE EXPERTS` | Shown in chat messages and the server list |
+| `uhcNumber` | `62` | Season, used in messages. Has to be a number to generate teams |
+| `communityName` | `THE DIORITE EXPERTS` | Shown in chat messages |
 | `startCoordinate` | `0,66,0` | Location to which players are teleported by Into Calls |
-| `minTraitorRank` | `40` | Minimum rank of the first two traitors. Extra traitors, see `GameOptions.TRAITOR_MODE`, can have any rank |
+| `minTraitorRank` | `40` | Minimum rank of the first two traitors. Extra traitors, see `traitor-mode` in `config.yml`, can have any rank |
 | `traitorWaitTime` | `2` | Players who were a traitor in the last seasons of `seasonData.txt` have to wait. This is the number of seasons. `0` turns this off |
-
-The last two are only needed if `GameOptions.TRAITOR_FACTION` is on.
 
 ## players.txt
 
@@ -71,11 +68,10 @@ The number of participants also determines the size of the world and the number 
 -42,70,328,jungle
 ```
 
-All locations get a structure, and two random ones are used in the game. They are chosen again each time the datapack is
-generated.
+All locations get a structure, and two random ones are used in the game. They are chosen again each time you use `/uhc setup`.
 
-The biome determines the structure, see `ControlPointStructure`. It has to be a name in `uhc.resource.world.BiomeId`. The
-locations belong to the world seed in `uhc.server.ServerFiles`.
+The biome determines the structure, see `uhc.core.data.Building`. The locations belong to the world
+seed in `uhc-plugin/server/server.properties`.
 
 ## quotes.txt
 
@@ -93,7 +89,7 @@ One quote per line, as it should appear in the chat. A random quote is shown eve
 62,14,2026,02,28
 ```
 
-The program uses this to determine who was a traitor recently.
+The plugin uses this to determine who was a traitor recently.
 
 ## preAssignedTeams.txt
 
@@ -116,6 +112,16 @@ participating in `players.txt`.
 Lists the seasons in which two players were in a team together. Each pair has one line. The team generator can update this
 file, see [Creating teams](../README.md#creating-teams).
 
+## teams.txt
+
+The names of the players on each team, with one team per line. The first line is Yellow, the second Blue, and so on, in the order of
+`uhc.core.rules.Team`. The team generator makes this file, and `/uhc teams` reads it.
+
+```
+Snodog627,Bredark,Mr9Madness
+Vogelfan,YeetFrog
+```
+
 ## playerData.txt
 
 `identifier,[participation],[kills],[position],[winner]`
@@ -132,7 +138,7 @@ seasons.
 ## Statistics
 
 `Statistics/Data<season>.txt` contains the statistics of all seasons up to and including that season. These files replace the
-`.mat` files of the MATLAB scripts. `uhc.statistics.AddRank` makes a new one, so you do not have to edit them by hand.
+`.mat` files of the MATLAB scripts. The command `add-rank` makes a new one, so you do not have to edit them by hand.
 
 | Section | One line per | Contents |
 |---|---|---|
@@ -144,3 +150,24 @@ seasons.
 
 The team generator uses the ranks, participation and connections in the latest file, so the connections in
 `playerConnections.txt` do not affect the teams.
+
+## Results of a season
+
+The command `add-rank` reads the results of a season from a text file that you make. It can be in any folder.
+
+```
+season:S62
+date:2026-02-28
+new:AmericanHawk23
+// name,team,kills,position,won
+Vogelfan,Yellow,3,1,true
+SunshineWasTaken,Blue,3,2,false
+AmericanHawk23,Yellow,0,11,false
+```
+
+- **new:** one line for each player who plays for the first time. They get the next identifiers, so use the same order as in
+  `players.txt`.
+- **team:** any name. Players with the same team count as playing together, also the traitors.
+- **won:** `true` for everybody who won. A traitor on the winning team has `false`, unless the traitors won.
+
+The complete results of S62 are in `uhc-tools/src/test/resources/S62.txt`.

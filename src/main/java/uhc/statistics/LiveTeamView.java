@@ -5,6 +5,7 @@ import javax.swing.SwingUtilities;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.Arrays;
 import java.util.Random;
@@ -44,7 +45,10 @@ public final class LiveTeamView implements TeamProgress {
             frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             frame.add(chart);
             frame.pack();
-            frame.setLocationRelativeTo(null);
+            moveToRight(frame);
+            // Stays in front of the other windows, but the keyboard keeps working in the menu
+            frame.setFocusableWindowState(false);
+            frame.setAlwaysOnTop(true);
             frame.setVisible(true);
         });
         // The heads appear when they are downloaded, so that the selector does not have to wait
@@ -56,6 +60,13 @@ public final class LiveTeamView implements TeamProgress {
                         chart.repaint();
                     }, SwingUtilities::invokeLater);
         }
+    }
+
+    /** Places the window at the right side of the screen, so that it covers the menu as little as possible. */
+    private static void moveToRight(JFrame frame) {
+        Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        frame.setLocation(Math.max(screen.x, screen.x + screen.width - frame.getWidth()),
+                Math.max(screen.y, screen.y + (screen.height - frame.getHeight()) / 2));
     }
 
     /** Makes the drawing without opening a window. */
@@ -83,6 +94,16 @@ public final class LiveTeamView implements TeamProgress {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    /** Allows other windows in front of this one again. */
+    public void releaseForeground() {
+        if (GraphicsEnvironment.isHeadless()) return;
+        SwingUtilities.invokeLater(() -> {
+            if (frame == null) return;
+            frame.setAlwaysOnTop(false);
+            frame.setFocusableWindowState(true);
+        });
     }
 
     /** Closes the window, if it is open. Java keeps running as long as there is a window. */

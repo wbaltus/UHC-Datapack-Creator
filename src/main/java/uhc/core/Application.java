@@ -80,7 +80,11 @@ public class Application implements Menu.Actions {
         final TeamGenerator generator = new TeamGenerator(GameSession.current());
         closeTeamView();
         teamView = new LiveTeamView();
-        writeTeams(generator.runInteractive(scanner, teamView));
+        try {
+            writeTeams(generator.runInteractive(scanner, teamView));
+        } finally {
+            teamView.releaseForeground();
+        }
     }
 
     private void closeTeamView() {

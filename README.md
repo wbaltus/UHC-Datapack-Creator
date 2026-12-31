@@ -124,7 +124,7 @@ often. The program uses `TeamSelectorV2`, with the ranks and results in the late
 1. **Choose the team size.** Press Enter to use the suggestion. Only sizes that are possible are shown: each team has that many
    players or one more, and there are 2 to 13 teams.
 2. **Follow the live view.** A window shows the players, with lines between teammates. It changes each time better teams are
-   found.
+   found. The window stays in front until you have answered all questions, and you can keep typing in the menu.
 3. **Choose the teams:**
    - `1`, no constraints: only based on the scores of the players.
    - `2`, team up constraint: also avoids players who were in a team together more than twice, if possible.

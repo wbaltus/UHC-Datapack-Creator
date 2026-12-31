@@ -38,6 +38,6 @@ public class PerksCheckFunction extends GeneratedFunction {
     }
 
     private SelectorArgumentsBuilder alive(TeamData team) {
-        return args().gamemode(GameModeId.SPECTATOR, true).team(team.name());
+        return args().gamemode(GameModeId.SPECTATOR, true).team(team);
     }
 }

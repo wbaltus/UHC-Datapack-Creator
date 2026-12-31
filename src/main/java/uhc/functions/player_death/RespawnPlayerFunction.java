@@ -57,7 +57,7 @@ public class RespawnPlayerFunction extends GeneratedFunction {
     protected void build(Function function) {
         returnToTeam(function);
         if (GameOptions.TEAM_CREATION_IN_GAME) {
-            final Entity withoutTeam = self(args().team(false));
+            final Entity withoutTeam = self(args().withoutTeam());
             function.addLine(ExecuteCommand.create().as(respawning)
                     .run(SpreadPlayersCommand.create(WorldData.CENTER, WorldData.getSpreadDistance(), WorldData.getRespawnRange(), false, withoutTeam)));
             function.addLine(ExecuteCommand.create().as(respawning).run(GiveCommand.create(withoutTeam, Items.teamHorn())));
@@ -73,7 +73,7 @@ public class RespawnPlayerFunction extends GeneratedFunction {
 
         for (TeamData team : TeamRegistry.ALL) {
             function.addLine(ExecuteCommand.create().as(respawning)
-                    .run(GiveCommand.create(self(args().team(team.name())), Items.teamBundle(team))));
+                    .run(GiveCommand.create(self(args().team(team)), Items.teamBundle(team))));
         }
         restoreHealth(function);
         function.addLine(ExecuteCommand.create().as(respawning).run(GameModeCommand.of(GameModeId.SURVIVAL, self())));
@@ -83,13 +83,13 @@ public class RespawnPlayerFunction extends GeneratedFunction {
     private void returnToTeam(Function function) {
         function.addComment("Teleport to a teammate, or to a random place if there is none");
         for (TeamData team : TeamRegistry.ALL) {
-            final Entity member = self(args().team(team.name()));
+            final Entity member = self(args().team(team));
             function.addLine(ExecuteCommand.create().as(respawning)
                     .run(TeleportCommand.create()
                             .targets(member)
-                            .destination(randomPlayer(args().gamemode(GameModeId.SPECTATOR, true).team(team.name())))));
+                            .destination(randomPlayer(args().gamemode(GameModeId.SPECTATOR, true).team(team)))));
             function.addLine(ExecuteCommand.create().at(respawning).as(respawning)
-                    .unlessEntity(player(args().team(team.name()).tag(EntityTag.RESPAWN, true)))
+                    .unlessEntity(player(args().team(team).tag(EntityTag.RESPAWN, true)))
                     .run(SpreadPlayersCommand.create(WorldData.CENTER, WorldData.getSpreadDistance(), WorldData.getRespawnRange(), false, member)));
         }
     }

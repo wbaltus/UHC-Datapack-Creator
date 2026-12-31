@@ -48,7 +48,7 @@ public class TeamsHighscoreCheckFunction extends GeneratedFunction {
     }
 
     private SelectorArgumentsBuilder alive(TeamData team) {
-        return args().team(team.name()).gamemode(GameModeId.SPECTATOR, true);
+        return args().team(team).gamemode(GameModeId.SPECTATOR, true);
     }
 
     private ExecuteCommand captured(TeamData team) {
@@ -74,7 +74,7 @@ public class TeamsHighscoreCheckFunction extends GeneratedFunction {
     }
 
     private SelectorArgumentsBuilder capturedAlone(int controlPoint) {
-        return args().team(false).gamemode(GameModeId.SPECTATOR, true)
+        return args().withoutTeam().gamemode(GameModeId.SPECTATOR, true)
                 .score(ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.CONTROL_POINT, controlPoint), Range.min(ControlPointConfig.MAX_SCORE));
     }
 }

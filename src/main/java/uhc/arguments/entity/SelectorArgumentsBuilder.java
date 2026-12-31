@@ -1,5 +1,9 @@
 package uhc.arguments.entity;
 
+import uhc.arguments.block.BlockPos;
+import uhc.arguments.coordinate.AbsoluteCoordinate;
+import uhc.arguments.coordinate.Coordinate;
+import uhc.game.team.TeamData;
 import uhc.score.Range;
 import uhc.data.nbt.BuildableNBT;
 import uhc.data.nbt.tags.CompoundTag;
@@ -38,7 +42,7 @@ public class SelectorArgumentsBuilder {
     private final List<String> arguments = new ArrayList<>();
 
     /** All scores together, because Minecraft allows the {@code scores} argument only once. */
-    private final Map<ScoreboardObjectiveId, Object> requiredScores = new LinkedHashMap<>();
+    private final Map<ScoreboardObjectiveId, Range> requiredScores = new LinkedHashMap<>();
 
     // --- 🏗️ Constructors & Factories ---
 
@@ -103,16 +107,25 @@ public class SelectorArgumentsBuilder {
     }
 
     /**
-     * Filters entities by distance using a raw range string (e.g., "5..10").
-     * @param range The range expression.
+     * Filters entities by distance.
+     * @param range The allowed distances; must not be null.
      * @return This builder instance for chaining.
-     * @throws IllegalArgumentException if range is null or blank.
      */
-    public SelectorArgumentsBuilder distance(String range) {
-        if (range == null || range.isBlank()) {
-            throw new IllegalArgumentException("Selector Error: Distance range string cannot be null or empty.");
+    public SelectorArgumentsBuilder distance(Range range) {
+        return range("distance", range);
+    }
+
+    /**
+     * Sets a minimum distance. A small value excludes the entity that runs the command.
+     * @param minimum The minimum distance in blocks. Must be positive.
+     * @return This builder instance for chaining.
+     * @throws IllegalArgumentException if the distance is not a positive number.
+     */
+    public SelectorArgumentsBuilder minDistance(double minimum) {
+        if (!(minimum > 0) || Double.isInfinite(minimum)) {
+            throw new IllegalArgumentException("Selector Error: The minimum distance must be positive (received: " + minimum + ").");
         }
-        this.arguments.add("distance=" + range.trim());
+        this.arguments.add("distance=" + minimum + "..");
         return this;
     }
 
@@ -131,48 +144,38 @@ public class SelectorArgumentsBuilder {
     }
 
     /**
-     * Filters players by their experience level range.
-     * @param range Level range expression (e.g., "10..20").
+     * Filters players by their experience level.
+     * @param range The allowed levels; must not be null.
      * @return This builder instance for chaining.
-     * @throws IllegalArgumentException if range is blank.
      */
-    public SelectorArgumentsBuilder level(String range) {
-        if (range == null || range.isBlank()) {
-            throw new IllegalArgumentException("Selector Error: Experience level range cannot be blank.");
-        }
-        this.arguments.add("level=" + range.trim());
+    public SelectorArgumentsBuilder level(Range range) {
+        return range("level", range);
+    }
+
+    private SelectorArgumentsBuilder range(String argument, Range range) {
+        Objects.requireNonNull(range, "Selector Error: The range of '" + argument + "' cannot be null.");
+        this.arguments.add(argument + "=" + range);
         return this;
     }
 
     // --- 📍 Spatial & Volume Arguments ---
 
-    /** * Sets the X-coordinate origin for the selection.
-     * @param x Coordinate string (absolute or relative).
+    /**
+     * Sets the corner where the selection box starts.
+     * @param corner The position. Selectors do not accept relative coordinates like {@code ~5}.
      * @return This builder instance for chaining.
+     * @throws IllegalArgumentException if a coordinate is not absolute.
      */
-    public SelectorArgumentsBuilder x(String x) {
-        if (x == null || x.isBlank()) throw new IllegalArgumentException("Selector Error: X origin cannot be blank.");
-        this.arguments.add("x=" + x.trim());
-        return this;
+    public SelectorArgumentsBuilder origin(BlockPos corner) {
+        Objects.requireNonNull(corner, "Selector Error: The origin cannot be null.");
+        return coordinate("x", corner.getX()).coordinate("y", corner.getY()).coordinate("z", corner.getZ());
     }
 
-    /** * Sets the Y-coordinate origin for the selection.
-     * @param y Coordinate string (absolute or relative).
-     * @return This builder instance for chaining.
-     */
-    public SelectorArgumentsBuilder y(String y) {
-        if (y == null || y.isBlank()) throw new IllegalArgumentException("Selector Error: Y origin cannot be blank.");
-        this.arguments.add("y=" + y.trim());
-        return this;
-    }
-
-    /** * Sets the Z-coordinate origin for the selection.
-     * @param z Coordinate string (absolute or relative).
-     * @return This builder instance for chaining.
-     */
-    public SelectorArgumentsBuilder z(String z) {
-        if (z == null || z.isBlank()) throw new IllegalArgumentException("Selector Error: Z origin cannot be blank.");
-        this.arguments.add("z=" + z.trim());
+    private SelectorArgumentsBuilder coordinate(String axis, Coordinate coordinate) {
+        if (!(coordinate instanceof AbsoluteCoordinate)) {
+            throw new IllegalArgumentException("Selector Error: '" + axis + "' needs an absolute coordinate (received: " + coordinate + ").");
+        }
+        this.arguments.add(axis + "=" + coordinate.format());
         return this;
     }
 
@@ -194,18 +197,14 @@ public class SelectorArgumentsBuilder {
         return this;
     }
 
-    /** Filters entities by yaw (horizontal rotation) range. */
-    public SelectorArgumentsBuilder xRotation(String range) {
-        if (range == null || range.isBlank()) throw new IllegalArgumentException("Selector Error: Yaw range cannot be blank.");
-        this.arguments.add("x_rotation=" + range.trim());
-        return this;
+    /** Filters entities by how far they look up or down, from -90 (up) to 90 (down). */
+    public SelectorArgumentsBuilder xRotation(Range range) {
+        return range("x_rotation", range);
     }
 
-    /** Filters entities by pitch (vertical rotation) range. */
-    public SelectorArgumentsBuilder yRotation(String range) {
-        if (range == null || range.isBlank()) throw new IllegalArgumentException("Selector Error: Pitch range cannot be blank.");
-        this.arguments.add("y_rotation=" + range.trim());
-        return this;
+    /** Filters entities by the direction in which they look, from -180 to 180 (north). */
+    public SelectorArgumentsBuilder yRotation(Range range) {
+        return range("y_rotation", range);
     }
 
     // --- 🏷️ Registry & Identity Arguments ---
@@ -263,39 +262,44 @@ public class SelectorArgumentsBuilder {
 
     // --- 👥 Team & Score Arguments ---
 
-    /** * Filters entities based on team membership.
-     * @param not If true, selects players NOT on a team. If false, selects players ON a team.
-     */
-    public SelectorArgumentsBuilder team(Boolean not) {
-        String value = (not != null && not) ? "!" : "";
-        arguments.add("team=" + value);
+    /** Matches players and entities that are not on a team. */
+    public SelectorArgumentsBuilder withoutTeam() {
+        this.arguments.add("team=");
+        return this;
+    }
+
+    /** Matches players and entities that are on a team, no matter which one. */
+    public SelectorArgumentsBuilder withTeam() {
+        this.arguments.add("team=!");
         return this;
     }
 
     /** Filters for a specific team. */
-    public SelectorArgumentsBuilder team(String team) {
+    public SelectorArgumentsBuilder team(TeamData team) {
         return team(team, false);
     }
 
-    /** * Filters or excludes entities from a specific team.
-     * @param team The team name.
+    /**
+     * Filters or excludes entities from a specific team.
+     * @param team The team; must not be null.
      * @param not  True to exclude the team.
      */
-    public SelectorArgumentsBuilder team(String team, boolean not) {
-        if (team == null || team.isBlank()) throw new IllegalArgumentException("Selector Error: Team name cannot be blank.");
-        String prefix = not ? "!" : "";
-        arguments.add("team=" + prefix + team.trim());
+    public SelectorArgumentsBuilder team(TeamData team, boolean not) {
+        Objects.requireNonNull(team, "Selector Error: The team cannot be null.");
+        this.arguments.add("team=" + (not ? "!" : "") + team.name());
         return this;
     }
 
-    /** * Constructs the 'scores' block from a map of objectives and target values.
-     * @param scores Map of Objective IDs to values/ranges.
-     */
-    public SelectorArgumentsBuilder scores(Map<ScoreboardObjectiveId, Object> scores) {
-        if (scores == null || scores.isEmpty()) {
-            throw new IllegalArgumentException("Selector Error: Scores map cannot be null or empty.");
-        }
-        requiredScores.putAll(scores);
+    /** Matches one score with an exact value. */
+    public SelectorArgumentsBuilder score(ScoreboardObjectiveId objective, int value) {
+        return score(objective, Range.exact(value));
+    }
+
+    /** Matches one score with a range of values. Can be used more than once. */
+    public SelectorArgumentsBuilder score(ScoreboardObjectiveId objective, Range range) {
+        Objects.requireNonNull(objective, "Selector Error: The objective cannot be null.");
+        Objects.requireNonNull(range, "Selector Error: The range of a score cannot be null.");
+        requiredScores.put(objective, range);
         arguments.removeIf(argument -> argument.startsWith("scores={"));
         arguments.add(requiredScores.entrySet().stream()
                 .map(entry -> entry.getKey() + "=" + entry.getValue())
@@ -337,16 +341,6 @@ public class SelectorArgumentsBuilder {
     public String build() {
         if (arguments.isEmpty()) return "";
         return "[" + String.join(",", arguments) + "]";
-    }
-
-    /** Matches one score with an exact value. */
-    public SelectorArgumentsBuilder score(ScoreboardObjectiveId objective, int value) {
-        return score(objective, Range.exact(value));
-    }
-
-    /** Matches one score with a range of values. */
-    public SelectorArgumentsBuilder score(ScoreboardObjectiveId objective, Range range) {
-        return scores(Map.of(objective, range));
     }
 
     /** Sets the order in which entities are picked when a limit is used. */

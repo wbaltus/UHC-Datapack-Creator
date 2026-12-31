@@ -49,6 +49,7 @@ import uhc.resource.gameplay.GameRuleId;
 import uhc.resource.item.ItemId;
 import uhc.resource.tag.EntityTag;
 import uhc.resource.world.DimensionId;
+import uhc.score.ScoreHolder;
 import uhc.score.ScoreboardObjectiveId;
 import uhc.text.TextComponent;
 
@@ -78,7 +79,7 @@ public class DeveloperModeFunction extends GeneratedFunction {
         startPreparation(function);
         if (GameOptions.CARE_PACKAGES) {
             function.addComment("Care packages");
-            setSidebarTime(function, "CarePackages", GameRules.CARE_PACKAGE_MINUTES);
+            setSidebarTime(function, ScoreHolder.CARE_PACKAGES, GameRules.CARE_PACKAGE_MINUTES);
             function.addLine(TagCommand.remove(admin, EntityTag.CARE_PACKAGES_DROPPED));
         }
         if (GameOptions.CONTROL_POINTS) {
@@ -86,7 +87,7 @@ public class DeveloperModeFunction extends GeneratedFunction {
         }
         if (GameOptions.TRAITOR_FACTION) {
             function.addComment("Traitors");
-            setSidebarTime(function, "TraitorFaction", GameRules.TRAITOR_MINUTES);
+            setSidebarTime(function, ScoreHolder.TRAITOR_FACTION, GameRules.TRAITOR_MINUTES);
             function.addLine(TagCommand.remove(everyone(), EntityTag.TRAITOR));
             function.addLine(TagCommand.remove(everyone(), EntityTag.DONT_MAKE_TRAITOR));
             function.addLine(TagCommand.remove(admin, EntityTag.TRAITORS_ASSIGNED));
@@ -138,7 +139,7 @@ public class DeveloperModeFunction extends GeneratedFunction {
                     .run(DataCommand.get(self(), DataPath.createWithIndex(DataPathId.UUID, i))));
         }
         function.addLine(call(FunctionPath.DISPLAY_RANK));
-        setSidebarTime(function, "NightTime", NIGHT_MINUTES);
+        setSidebarTime(function, ScoreHolder.NIGHT_TIME, NIGHT_MINUTES);
 
         function.addComment("Tags");
         function.addLine(TagCommand.remove(everyone(), EntityTag.IRON_MAN_CANDIDATE));
@@ -182,16 +183,16 @@ public class DeveloperModeFunction extends GeneratedFunction {
         function.addLine(TagCommand.remove(admin, EntityTag.CONTROL_POINT_CAPTURED));
 
         function.addComment("Control point scores in the sidebar, in the color of the team");
-        function.addLine(ScoreboardCommand.reset(Entity.ofName("Solo"), ScoreboardObjectiveId.CP_SCORE));
+        function.addLine(ScoreboardCommand.reset(ScoreHolder.SOLO.entity(), ScoreboardObjectiveId.CP_SCORE));
         for (TeamData team : TeamRegistry.ALL) {
             function.addLine(ScoreboardCommand.reset(team.entity(), ScoreboardObjectiveId.CP_SCORE));
             function.addLine(TeamCommand.join(team).members(team.entity()));
         }
         for (Perk perk : Perk.ALL) {
-            function.addLine(ScoreboardCommand.setScore(Entity.ofName("Perk" + perk.id()), ScoreboardObjectiveId.CP_SCORE, perk.score()));
+            function.addLine(ScoreboardCommand.setScore(ScoreHolder.of(perk).entity(), ScoreboardObjectiveId.CP_SCORE, perk.score()));
         }
-        function.addLine(ScoreboardCommand.setScore(Entity.ofName("TimeVictory"), ScoreboardObjectiveId.CP_SCORE, ControlPointConfig.MAX_SCORE));
-        setSidebarTime(function, "ControlPoints", GameRules.CONTROL_POINT_MINUTES);
+        function.addLine(ScoreboardCommand.setScore(ScoreHolder.TIME_VICTORY.entity(), ScoreboardObjectiveId.CP_SCORE, ControlPointConfig.MAX_SCORE));
+        setSidebarTime(function, ScoreHolder.CONTROL_POINTS, GameRules.CONTROL_POINT_MINUTES);
 
         function.addComment("Control point buildings and bossbars");
         function.addLine(call(FunctionPath.SPAWN_CONTROL_POINTS));
@@ -207,7 +208,7 @@ public class DeveloperModeFunction extends GeneratedFunction {
     }
 
     /** Shows in the sidebar at which time something happens. */
-    private void setSidebarTime(Function function, String name, int minutes) {
-        function.addLine(ScoreboardCommand.setScore(Entity.ofName(name), ScoreboardObjectiveId.REAL_TIME, minutesToSeconds(minutes)));
+    private void setSidebarTime(Function function, ScoreHolder name, int minutes) {
+        function.addLine(ScoreboardCommand.setScore(name.entity(), ScoreboardObjectiveId.REAL_TIME, minutesToSeconds(minutes)));
     }
 }

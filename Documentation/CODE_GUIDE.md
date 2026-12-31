@@ -149,10 +149,15 @@ function that does not load in Minecraft.
 | `function uhc:display/victory/victory` | `call(FunctionPath.VICTORY)` |
 | `schedule function uhc:game_end/death_match 180s` | `callAfterSeconds(FunctionPath.DEATH_MATCH, 180)` |
 | `@a[gamemode=!spectator]` | `everyone(args().gamemode(GameModeId.SPECTATOR, true))` |
+| `@a[team=Team0]`, `@a[team=!Team0]` | `everyone(args().team(team))`, `everyone(args().team(team, true))` |
+| `@a[team=]`, `@a[team=!]` | `everyone(args().withoutTeam())`, `everyone(args().withTeam())` |
 | `tag @a remove Traitor` | `TagCommand.remove(everyone(), EntityTag.TRAITOR)` |
 | `execute if entity ... run ...` | `ExecuteCommand.create().ifEntity(...).run(...)` |
 
 In a selector, `true` as the second value means **not**.
+
+Use `ScoreHolder` for a name on the scoreboard that is not a player, such as `CurrentTime`. `Entity.ofName` is for player names, and
+gives an error for a selector like `@a`.
 
 The classes in `functions.support` keep functions short. Import their methods with `import static`:
 

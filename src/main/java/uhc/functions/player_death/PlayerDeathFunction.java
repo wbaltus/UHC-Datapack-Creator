@@ -96,8 +96,8 @@ public class PlayerDeathFunction extends GeneratedFunction {
     /** A player without a team that kills another one can no longer form a team. */
     private void markKiller(Function function) {
         function.addComment("Remember who killed a player without a team");
-        final Entity killer = player(args().team(false).score(ScoreboardObjectiveId.TEMP_KILLS, 1));
-        final Entity victim = player(dead().team(false));
+        final Entity killer = player(args().withoutTeam().score(ScoreboardObjectiveId.TEMP_KILLS, 1));
+        final Entity victim = player(dead().withoutTeam());
         function.addLine(ExecuteCommand.create().ifEntity(killer).ifEntity(victim)
                 .unlessScore(killer, ScoreboardObjectiveId.IS_KILLER, Range.exact(1))
                 .run(TellrawCommand.create(killer, text("Looks like you do not want a teammate.", TextColor.RED).bold(true))));

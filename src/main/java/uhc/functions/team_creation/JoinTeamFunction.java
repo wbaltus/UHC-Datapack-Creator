@@ -37,7 +37,7 @@ public class JoinTeamFunction extends GeneratedFunction {
     @Override
     protected void build(Function function) {
         final Entity searchingPlayer = player(args().tag(EntityTag.LOOKING_FOR_TEAM_MATE));
-        final Entity newTeammates = player(args().limit(2).team(false).gamemode(GameModeId.SPECTATOR, true));
+        final Entity newTeammates = player(args().limit(2).withoutTeam().gamemode(GameModeId.SPECTATOR, true));
         final Entity bothPlayers = player(args().limit(2).gamemode(GameModeId.SPECTATOR, true));
 
         for (TeamData team : TeamRegistry.ALL.subList(0, TeamRegistry.ALL.size() - 1)) {
@@ -55,7 +55,7 @@ public class JoinTeamFunction extends GeneratedFunction {
         for (TeamData team : TeamRegistry.ALL) {
             function.addLine(ExecuteCommand.create()
                     .at(searchingPlayer)
-                    .ifEntity(player(args().tag(EntityTag.LOOKING_FOR_TEAM_MATE).team(team.name())))
+                    .ifEntity(player(args().tag(EntityTag.LOOKING_FOR_TEAM_MATE).team(team)))
                     .run(GiveCommand.create(bothPlayers, Items.teamBundle(team))));
         }
     }
@@ -63,7 +63,7 @@ public class JoinTeamFunction extends GeneratedFunction {
     /** The last condition makes sure that players do not join more than one team. */
     private ExecuteCommand ifTeamIsEmpty(TeamData team) {
         return ExecuteCommand.create()
-                .unlessEntity(player(args().team(team.name())))
-                .ifEntity(player(args().tag(EntityTag.LOOKING_FOR_TEAM_MATE).team(false)));
+                .unlessEntity(player(args().team(team)))
+                .ifEntity(player(args().tag(EntityTag.LOOKING_FOR_TEAM_MATE).withoutTeam()));
     }
 }

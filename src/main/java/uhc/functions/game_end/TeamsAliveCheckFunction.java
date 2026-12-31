@@ -30,12 +30,12 @@ public class TeamsAliveCheckFunction extends GeneratedFunction {
     protected void build(Function function) {
         for (TeamData team : TeamRegistry.ALL) {
             function.addLine(ExecuteCommand.create()
-                    .unlessEntity(everyone(args().limit(1).team(team.name(), true).gamemode(GameModeId.SPECTATOR, true)))
+                    .unlessEntity(everyone(args().limit(1).team(team, true).gamemode(GameModeId.SPECTATOR, true)))
                     .run(call(FunctionPath.indexed(FunctionPath.VICTORY_MESSAGE, team.getId()))));
         }
         if (GameOptions.TEAM_CREATION_IN_GAME) {
             final Entity candidate = player(args().tag(EntityTag.AM_I_WINNING));
-            function.addLine(TagCommand.add(randomPlayer(args().team(false).gamemode(GameModeId.SPECTATOR, true)), EntityTag.AM_I_WINNING));
+            function.addLine(TagCommand.add(randomPlayer(args().withoutTeam().gamemode(GameModeId.SPECTATOR, true)), EntityTag.AM_I_WINNING));
             function.addLine(ExecuteCommand.create()
                     .unlessEntity(player(args().tag(EntityTag.AM_I_WINNING, true).gamemode(GameModeId.SPECTATOR, true)))
                     .as(candidate)

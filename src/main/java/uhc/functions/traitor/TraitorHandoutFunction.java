@@ -52,10 +52,10 @@ public class TraitorHandoutFunction extends GeneratedFunction {
         function.addLine(TagCommand.add(experiencedPlayer, EntityTag.TRAITOR));
         for (TeamData team : TeamRegistry.ALL) {
             function.addLine(ExecuteCommand.create()
-                    .ifEntity(player(args().tag(EntityTag.TRAITOR).team(team.name())))
+                    .ifEntity(player(args().tag(EntityTag.TRAITOR).team(team)))
                     .run(TagCommand.add(team(team), EntityTag.DONT_MAKE_TRAITOR)));
         }
-        function.addLine(TagCommand.add(everyone(args().tag(EntityTag.TRAITOR).team(true)), EntityTag.DONT_MAKE_TRAITOR));
+        function.addLine(TagCommand.add(everyone(args().tag(EntityTag.TRAITOR).withTeam()), EntityTag.DONT_MAKE_TRAITOR));
         function.addLine(TagCommand.add(experiencedPlayer, EntityTag.TRAITOR));
 
         switch (GameOptions.TRAITOR_MODE) {
@@ -107,7 +107,7 @@ public class TraitorHandoutFunction extends GeneratedFunction {
         function.addComment("One more traitor in each of the first two teams");
         function.addLine(TagCommand.remove(everyone(args().tag(EntityTag.TRAITOR, true)), EntityTag.DONT_MAKE_TRAITOR));
         for (TeamData team : TeamRegistry.ALL.subList(0, 2)) {
-            function.addLine(TagCommand.add(randomPlayer(candidate().team(team.name())), EntityTag.TRAITOR));
+            function.addLine(TagCommand.add(randomPlayer(candidate().team(team)), EntityTag.TRAITOR));
         }
     }
 }

@@ -28,7 +28,7 @@ public class RandomTeamsFunction extends GeneratedFunction {
     @Override
     protected void build(Function function) {
         for (TeamData team : TeamRegistry.ALL) {
-            function.addLine(TeamCommand.join(team).members(randomPlayer(args().limit(teamSize).team(false))));
+            function.addLine(TeamCommand.join(team).members(randomPlayer(args().limit(teamSize).withoutTeam())));
         }
     }
 }

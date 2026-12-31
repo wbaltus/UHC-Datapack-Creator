@@ -6,6 +6,7 @@ import uhc.arguments.entity.Entity;
 import uhc.command.MinecraftCommand;
 
 import java.util.Objects;
+import uhc.resource.data.StoragePath;
 
 /**
  * 💾 **Data Command Builder (DataCommand)**
@@ -113,15 +114,15 @@ public class DataCommand implements MinecraftCommand {
 
     /**
      * Retrieves NBT data from a named storage container.
-     * @param storage The storage namespace/ID; must not be null.
+     * @param storage The {@link StoragePath}; must not be null.
      * @param path    The {@link DataPath} to query.
      * @param scale   The numeric multiplier for the retrieved value.
      * @return A new {@link DataCommand} instance.
      * @throws NullPointerException if {@code storage} is null.
      */
-    public static DataCommand get(String storage, DataPath path, Double scale) {
+    public static DataCommand get(StoragePath storage, DataPath path, Double scale) {
         Objects.requireNonNull(storage, "Data Get Error: Storage namespace cannot be null.");
-        return new DataCommand(formatGet("storage " + storage, path, scale));
+        return new DataCommand(formatGet("storage " + storage.getIdentifier(), path, scale));
     }
 
     // --- 🛠️ Static Entry Points: MODIFY (SET VALUE) ---
@@ -153,14 +154,14 @@ public class DataCommand implements MinecraftCommand {
 
     /**
      * Modifies a storage container's NBT by setting a specific path to a new value.
-     * @param storage    The storage namespace/ID; must not be null.
+     * @param storage    The {@link StoragePath}; must not be null.
      * @param targetPath The {@link DataPath} to overwrite; must not be null.
      * @param value      The value to insert; must not be null.
      * @return A new {@link DataCommand} instance.
      */
-    public static DataCommand setStorageValue(String storage, DataPath targetPath, Object value) {
+    public static DataCommand setStorageValue(StoragePath storage, DataPath targetPath, Object value) {
         Objects.requireNonNull(storage, "Data Modify Error: Storage namespace cannot be null.");
-        return createModifyValue("storage " + storage, targetPath, value);
+        return createModifyValue("storage " + storage.getIdentifier(), targetPath, value);
     }
 
     // --- ⚙️ Internal Logic & Helpers ---

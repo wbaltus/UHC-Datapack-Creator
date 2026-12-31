@@ -1,5 +1,7 @@
 package uhc.arguments.entity;
 
+import java.util.UUID;
+
 /**
  * Represents the {@code <targets>} argument in Minecraft commands.
  * <p>
@@ -29,21 +31,25 @@ public class Entity {
     /**
      * Creates an Entity argument using a player's **name**.
      *
-     * @param name The target player's name (e.g., "Notch").
+     * @param name The target player's name (e.g., "Notch"), or the name of a score holder that is not a player.
      * @return A new Entity instance.
+     * @throws IllegalArgumentException if the name contains a space or is a selector like {@code @a}.
      */
     public static Entity ofName(String name) {
+        if (name != null && (name.startsWith("@") || name.chars().anyMatch(Character::isWhitespace))) {
+            throw new IllegalArgumentException("Entity Error: \"" + name + "\" is not a name. Use Entity.ofSelector for a selector.");
+        }
         return new Entity(name);
     }
 
     /**
      * Creates an Entity argument using an entity's **UUID**.
      *
-     * @param uuid The target entity's UUID string.
+     * @param uuid The target entity's UUID.
      * @return A new Entity instance.
      */
-    public static Entity ofUuid(String uuid) {
-        return new Entity(uuid);
+    public static Entity ofUuid(UUID uuid) {
+        return new Entity(uuid.toString());
     }
 
     // --- Factory Methods for Target Selectors ---

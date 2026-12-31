@@ -6,6 +6,10 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import uhc.arguments.entity.Entity;
+import uhc.command.MinecraftCommand;
+import uhc.command.commands.TeamCommand;
+import uhc.game.team.TeamRegistry;
 
 import static uhc.statistics.StatMath.fixed;
 import static uhc.statistics.StatMath.signed;
@@ -186,5 +190,16 @@ public final class TeamFunctions {
             }
         }
         return teams;
+    }
+
+    /**
+     * @param team the number of the team, from 1.
+     * @return the command that adds a player to the team in the datapack.
+     */
+    static MinecraftCommand joinCommand(int team, String player) {
+        if (team > TeamRegistry.ALL.size()) {
+            throw new IllegalArgumentException("There are more teams than the " + TeamRegistry.ALL.size() + " of the datapack. Use larger teams.");
+        }
+        return TeamCommand.join(TeamRegistry.ALL.get(team - 1)).members(Entity.ofName(player));
     }
 }

@@ -55,7 +55,8 @@ flowchart TD
    - `ControlPointRegistry`: the Control Points, in a random order. The first two are used in the game
    - `GameSession`: everything else, such as the season number, quotes and traitor settings
 2. **Prepare the server.** `ServerFiles` writes `server.properties` and copies the structures from `generated` to the world.
-   `PluginInstaller` empties `Server\plugins` and copies the active plugins.
+   `PluginInstaller` copies the active plugins, and removes plugins that are turned off and old versions. It keeps the data that
+   plugins saved, and plugins that are not in `server.Plugin`.
 3. **Build the datapack.** `DatapackFactory` asks `FunctionModules` for all active functions, and adds the recipe, the loot
    table, the `tags` folder and the `worldgen` folder. Nothing is written yet.
 4. **Write the files.** `Generator` writes only the files that changed, and deletes files that no longer belong in the datapack.
@@ -398,4 +399,4 @@ GitHub only does this for `master`. For `Acceptance`, it is done by the workflow
 | `Generator Error: Two parts of the datapack use the file ...` | A function was added to `FunctionModules` twice, or two classes use the same path |
 | `Function Error: Failed to build ...` | A command in `build` got a wrong value. The rest of the message explains which one |
 | `This plugin is listed in Plugin.java, but the file does not exist.` | The name in `server.Plugin` is different from the file in `plugins` |
-| `Plugin ... is in use and has not been replaced.` | The server is running. Stop it first if you changed the plugins |
+| `Plugin ... is in use and has not been replaced.` (or `removed`) | The server is running. Stop it first if you changed the plugins |

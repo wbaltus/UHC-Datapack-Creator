@@ -40,3 +40,7 @@ run/
 
 # Teams for the plugin, made by the team generator
 Files/*/teams.txt
+
+# Left over from the old datapack generator. The / is needed: without it, uhc-plugin/server is ignored on Windows
+/Server/
+/MATLAB/

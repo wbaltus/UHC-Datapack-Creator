@@ -71,4 +71,4 @@ These were the same before the rewrite, and stay until the community decides:
 
 If everybody dies at the same moment, nobody wins, and the match runs until `/uhc stop`. This is new: the datapack let all teams win.
 
-The old datapack generator is in commit `d533abb`. The end of the code guide shows where each function went.
+The old datapack generator is in commit `59a7f29`. The end of the code guide shows where each function went.

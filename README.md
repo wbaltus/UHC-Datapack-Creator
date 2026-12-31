@@ -305,7 +305,7 @@ Until season 62, a Java program generated a datapack for the game, and older sta
 of this repository. This makes a folder next to this one with the last version:
 
 ```
-git worktree add ../uhc-datapack d533abb
+git worktree add ../uhc-datapack 59a7f29
 ```
 
 The [code guide](Documentation/CODE_GUIDE.md#from-function-to-class) shows where each function of the datapack is in the plugin. Never

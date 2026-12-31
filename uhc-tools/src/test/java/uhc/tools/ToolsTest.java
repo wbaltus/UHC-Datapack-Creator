@@ -56,7 +56,7 @@ class ToolsTest {
     @Test
     void refusesUnknownPlayersAndDoubleSeasons() throws IOException {
         final Path file = folder.resolve("results.txt");
-        Files.writeString(file, Files.readString(RESULTS).replace("new:AmericanHawk23\n", ""));
+        Files.writeString(file, Files.readString(RESULTS).replaceAll("new:AmericanHawk23\\R", ""));
         final SeasonResults typo = SeasonResults.read(file);
         final StatData s61 = StatData.load(STATISTICS.resolve("DataS61.txt"));
         assertTrue(assertThrows(IllegalArgumentException.class, () -> typo.addTo(s61)).getMessage().contains("AmericanHawk23"));

@@ -177,10 +177,41 @@ All commands need the permission `uhc.admin`, which operators have.
 
 ### After the season
 
-1. [Calculate the new ranks](#ranks-and-statistics), and copy them to `players.txt`.
-2. Update the last traitor season in `players.txt`.
-3. Add the season to `Files/DIORITE/seasonData.txt`.
-4. Add the teams to `playerConnections.txt`, if that was not done when creating them.
+The plugin writes the teams, deaths, traitors, iron man and victory to the server log. The tools make the results from it:
+
+1. Read the log. This makes a file such as `Files/DIORITE/Seasons/S63.txt`, and shows the results:
+
+   ```
+   ./gradlew -q :uhc-tools:run --args="read-log"
+   ```
+
+   This uses the logs in `run/logs`. If the server was on a VPS, copy its logs first, and add the folder:
+
+   ```bash
+   rsync -av uhc@<address>:uhc/run/logs/ run/season-logs
+   ./gradlew -q :uhc-tools:run --args="read-log run/season-logs"
+   ```
+
+2. **Check the file, and correct it.** The kills, positions and winners are calculated from the teams and deaths in it. Lines with
+   `Check this` need attention, for example if Minecraft gave a kill to the wrong player. The format is in
+   [Data files](Documentation/DATA_FILES.md#seasons).
+3. Add the season to all files. This shows the results again, with warnings, and asks before it saves:
+
+   ```
+   ./gradlew -q :uhc-tools:run --args="add-season Files/DIORITE/Seasons/S63.txt"
+   ```
+
+   It makes the new [statistics](#ranks-and-statistics), and updates `players.txt` with the ranks and traitors, `seasonData.txt`,
+   `playerConnections.txt`, and both posts in `Reddit`.
+4. Look at the changes in git before you commit them.
+
+`read-log` skips matches on a server with `online-mode=false`, because those are tests with bots. If the logs have more than one real
+match, it uses the last one with a victory. Add a folder and a season to choose another: `read-log run/logs 62`.
+
+**Never add server logs to git.** They contain the IP addresses and chat messages of players. The folder `run` is not in git.
+
+The traitors are only written to the log when the match is decided, so somebody who plays and also sees the console does not find out
+who they are.
 
 ## Creating teams
 
@@ -217,14 +248,14 @@ The live view downloads the heads of the players from [mc-heads.net](https://mc-
 
 ## Ranks and statistics
 
-After a season, write the results in a text file, such as `S63.txt`. The format is in
-[Data files](Documentation/DATA_FILES.md#results-of-a-season). Then use:
+[After a season](#after-the-season), `add-season` calculates the new ranks. Without a server log, write the results in a text file
+yourself. The format is in [Data files](Documentation/DATA_FILES.md#results-of-a-season). Then use:
 
 ```
 ./gradlew -q :uhc-tools:run --args="add-rank S63.txt"
 ```
 
-This makes `Files/DIORITE/Statistics/DataS63.txt`, and shows the new ranks. The other commands use the latest season, unless you add
+This only makes `Files/DIORITE/Statistics/DataS63.txt`, and shows the new ranks. The other files do not change. The other commands use the latest season, unless you add
 the name of another file, such as `DataS61`:
 
 | `--args` | Result |

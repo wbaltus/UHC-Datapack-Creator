@@ -122,6 +122,10 @@ public class StatData {
     }
 
     public void save(Path file) throws IOException {
+        writeLines(file, lines(), "\n");
+    }
+
+    List<String> lines() {
         List<String> lines = new ArrayList<>();
         lines.add("// Format: name, number of players, date, members in winning team");
         lines.add("[seasons]");
@@ -146,7 +150,7 @@ public class StatData {
         for (int[] connection : connections) {
             lines.add(connection[0] + "," + connection[1] + "," + connection[2]);
         }
-        writeLines(file, lines, "\n");
+        return lines;
     }
 
     private static String row(String name, double[] values) {

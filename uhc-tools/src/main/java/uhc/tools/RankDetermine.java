@@ -22,7 +22,7 @@ public final class RankDetermine {
         double[] weight = new double[seasonAmount];
         double[] seasonKills = new double[seasonAmount];
         for (int i = 0; i < seasonAmount; i++) {
-            weight[i] = Math.max((EXPIRATION_MONTHS - monthsBetween(data.seasons.get(i).date(), lastDate)) / EXPIRATION_MONTHS, 0);
+            weight[i] = weight(data.seasons.get(i).date(), lastDate);
             for (StatPlayer player : data.players) seasonKills[i] += player.kills[i];
         }
 
@@ -53,6 +53,11 @@ public final class RankDetermine {
             player.rankPosition[last] = Double.isNaN(player.rank) ? Double.NaN
                     : 1 + Arrays.stream(ranks).filter(rank -> rank > player.rank).count();
         }
+    }
+
+    /** @return how much a season counts, from 1 for a new season to 0 after four years. */
+    static double weight(LocalDate season, LocalDate last) {
+        return Math.max((EXPIRATION_MONTHS - monthsBetween(season, last)) / EXPIRATION_MONTHS, 0);
     }
 
     /** Whole months between two dates, rounded up if more than 15 days remain. */

@@ -74,7 +74,21 @@ Each class in `uhc.plugin.feature` has one subject:
 | `Fun` | Commands that are not part of a season |
 
 The other classes in `uhc.plugin`: `UhcPlugin` starts everything, `UhcCommand` is `/uhc`, `StartPotion` has the start potions,
-`TeamStyle` the colors of the teams, `Messages` the texts in the same style, and `UhcBootstrap` loads the bundled datapack.
+`TeamStyle` the colors of the teams, `Messages` the texts in the same style, `MatchLog` writes the server log for the tools, and
+`UhcBootstrap` loads the bundled datapack.
+
+### From the server log to the results
+
+| Step | Class |
+|---|---|
+| Write a line for each event | `MatchLog` in the plugin, with the format of `LogEvent` in `uhc-core` |
+| Make a report from the log: `read-log` | `MatchLogReader` |
+| Calculate kills, positions and winners | `SeasonReport` |
+| Change the files: `add-season` | `SeasonUpdate`, with `RankDetermine` for the ranks, and `StatsPost` and `RedditText` for Reddit |
+
+If you change an event in `MatchLog`, also change `MatchLogReader` and the
+[list of events](DATA_FILES.md#lines-in-the-server-log). Do not write the traitors to the log before the match is decided, because the
+person at the console can be a player.
 
 ## Common changes
 
@@ -96,6 +110,7 @@ The other classes in `uhc.plugin`: `UhcPlugin` starts everything, `UhcCommand` i
 | World seed and server settings | `uhc-plugin/server/server.properties` |
 | Other plugins on the test server | `uhc-plugin/build.gradle.kts` |
 | Season, players and quotes | The [data files](DATA_FILES.md) |
+| Names of causes of death on Reddit | `MatchLogReader` |
 
 ### Updating to a new Minecraft version
 
@@ -131,7 +146,7 @@ This adds `/uhc fun heal`, which heals everybody.
 ## Checking a change
 
 1. **Run the tests** with `./gradlew build`. `uhc-core` tests the rules. `GameTest` in `uhc-plugin` plays short matches on a simulated
-   server, and `ToolsTest` calculates the ranks of S62 again.
+   server, and `ToolsTest` calculates the ranks of S62 again. `SeasonTest` calculates S51 again, and writes S52 in the Reddit post.
 2. **Try it** with `./gradlew runServer`. You can shorten the times in `config.yml` and
    [use bots](../README.md#testing-with-bots). The simulated server cannot check structures, loot or Minecraft commands.
 

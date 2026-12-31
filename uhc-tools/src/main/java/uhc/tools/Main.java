@@ -17,7 +17,10 @@ public final class Main {
             Use one of these commands:
               teams                Create teams, and answer a few questions
               teams auto [save]    Create teams with the suggested size. With save, playerConnections.txt is updated
-              add-rank <file>      Add the results of a season, and calculate the new ranks
+              read-log [folder] [season]
+                                   Make the results of a season from the server log. Without a folder, run/logs is used
+              add-season <file>    Add these results to all files, after you checked them
+              add-rank <file>      Add the results of a season, and calculate the new ranks. Only changes the statistics
               rankings [data]      Write the rankings for Reddit
               export [data]        Write the statistics to text files
               chart <name> [data]  Show a chart: ranks, scores, players or connections
@@ -38,10 +41,12 @@ public final class Main {
         final List<String> rest = Arrays.asList(arguments).subList(Math.min(1, arguments.length), arguments.length);
         switch (arguments.length == 0 ? "" : arguments[0]) {
             case "teams" -> createTeams(rest);
+            case "read-log" -> readLog(rest);
+            case "add-season" -> addSeason(rest, new Scanner(System.in));
             case "add-rank" -> addRank(rest);
             case "rankings" -> {
                 final StatData data = load(rest, 0);
-                StatData.writeOutput("RedditRankings" + data.seasons.getLast().name() + ".txt", RedditText.redditText(data), " \n\n");
+                StatData.writeOutput("RedditRankings" + data.seasons.getLast().name() + ".txt", RedditText.post(data), " \n\n");
             }
             case "export" -> {
                 final StatData data = load(rest, 0);
@@ -74,6 +79,56 @@ public final class Main {
             }
         }
         System.out.println("The teams are saved in " + files.folder().resolve("teams.txt") + ". Use /uhc teams in the game.");
+    }
+
+    /** Writes a file with everything that is known about a season, so that somebody can correct it. */
+    private static void readLog(List<String> arguments) throws IOException {
+        final Path folder = Path.of(arguments.isEmpty() ? "run/logs" : arguments.getFirst());
+        final String season = arguments.size() > 1 ? "S" + arguments.get(1).replaceFirst("^S", "") : null;
+        final List<MatchLogReader.Match> all = MatchLogReader.read(folder);
+        final MatchLogReader.Match match = MatchLogReader.choose(all, season);
+        final Path target = StatData.COMMUNITY_FOLDER.resolve("Seasons").resolve(match.report().season + ".txt");
+        if (Files.exists(target)) {
+            throw new IOException(target + " already exists. Remove it first if you want to lose your corrections.");
+        }
+        MatchLogReader.findNewPlayers(match.report(), StatData.loadLatest(), new CommunityFiles(StatData.COMMUNITY_FOLDER).readPlayers());
+        StatData.writeLines(target, match.report().toLines(match.notes()), "\n");
+
+        System.out.println("The logs contain " + all.size() + " match(es). This is the one of " + match.report().date + ":");
+        printResults(match.report());
+        match.notes().values().forEach(System.out::println);
+        if (!match.decided()) System.out.println("Check this: the log has no victory. Change victory:none if somebody won.");
+        System.out.println("Check and correct " + target + ". Then use add-season " + target.toString().replace('\\', '/'));
+    }
+
+    static void printResults(SeasonReport report) {
+        System.out.println("Winner: " + (report.winner == null ? "nobody" : report.winner + (report.captured ? ", with the Control Point" : "")));
+        System.out.println("Traitors: " + (report.traitors.isEmpty() ? "none" : String.join(", ", report.traitors)));
+        System.out.println("Iron man: " + (report.ironMen.isEmpty() ? "unknown" : String.join(", ", report.ironMen)));
+        if (!report.newPlayers.isEmpty()) System.out.println("New players: " + String.join(", ", report.newPlayers));
+        report.toResults().results().stream().sorted(Comparator.comparingInt(SeasonResults.Result::position)).forEach(result ->
+                System.out.printf("%3d %-17s %-10s %d kill(s)%s%n", result.position(), result.name(), result.team(), result.kills(),
+                        result.won() ? ", won" : ""));
+    }
+
+    static void addSeason(List<String> arguments, Scanner answers) throws IOException {
+        if (arguments.isEmpty()) {
+            throw new IllegalArgumentException("Use add-season <file>, with a file that was made with read-log.");
+        }
+        final SeasonReport report = SeasonReport.read(Path.of(arguments.getFirst()));
+        final SeasonUpdate update = new SeasonUpdate(StatData.COMMUNITY_FOLDER, StatData.loadLatest(), report);
+        System.out.println("Results of " + report.season + ", " + report.date + ":");
+        printResults(report);
+        update.warnings().forEach(warning -> System.out.println("Warning: " + warning));
+        System.out.println("These files will change:");
+        update.files().forEach(file -> System.out.println("  " + file));
+        System.out.println("Save the changes? (y/n)");
+        if (!answers.hasNextLine() || !answers.nextLine().trim().equalsIgnoreCase("y")) {
+            System.out.println("Nothing is changed.");
+            return;
+        }
+        update.save();
+        System.out.println("The season is added.");
     }
 
     private static void addRank(List<String> arguments) throws IOException {

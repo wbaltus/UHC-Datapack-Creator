@@ -52,9 +52,9 @@ public final class GameListener implements Listener {
         if (game.state().match.phase() == Phase.PREDICTIONS) {
             game.startup().predictLoser(player);
         } else if (game.isStarted() && player.getGameMode() != GameMode.SPECTATOR) {
-            final boolean killed = player.getKiller() != null && player.getKiller() != player;
+            final MatchLog.Cause cause = MatchLog.Cause.of(event);
             final Location place = player.getLocation();
-            Bukkit.getScheduler().runTask(game.plugin(), () -> game.deaths().died(player, killed, place));
+            Bukkit.getScheduler().runTask(game.plugin(), () -> game.deaths().died(player, cause, place));
         }
     }
 

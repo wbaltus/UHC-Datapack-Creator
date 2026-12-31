@@ -189,7 +189,8 @@ public final class ControlPointFeature {
             case Event.Captured ignored -> {
                 Messages.banner(game.community(), "THE CONTROL POINT HAS BEEN CAPTURED!");
                 Messages.title("The Control Point", "has been captured!");
-                VictoryRules.captured(game.state().controlPoints.winners(game.settings().game()), game.living()).ifPresent(game::win);
+                VictoryRules.captured(game.state().controlPoints.winners(game.settings().game()), game.living())
+                        .ifPresent(winner -> game.win(winner, true));
             }
         }
         game.save();

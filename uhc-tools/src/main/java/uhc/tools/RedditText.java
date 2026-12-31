@@ -24,6 +24,27 @@ public final class RedditText {
     private RedditText() {
     }
 
+    /** @return the complete post, with the introduction and the players who no longer have a rank. */
+    public static List<String> post(StatData data) {
+        int last = data.seasons.size() - 1;
+        List<String> text = new ArrayList<>();
+        data.seasons.stream().filter(season -> RankDetermine.weight(season.date(), data.seasons.get(last).date()) == 0)
+                .reduce((first, second) -> second)
+                .ifPresent(season -> text.add("*Note: Results from Season 1-" + season.name().substring(1)
+                        + " are not considered anymore as they are more than four years old.*"));
+        text.addAll(redditText(data));
+        String unranked = data.players.stream().filter(player -> Double.isNaN(player.rankPosition[last]) && lastPlayed(player) >= 0)
+                .sorted(Comparator.comparingInt(player -> lastPlayed(player)))
+                .map(player -> player.name.replace("_", "\\_")).collect(Collectors.joining(", "));
+        if (!unranked.isEmpty()) text.add("**No longer classified: " + unranked + "**");
+        return text;
+    }
+
+    private static int lastPlayed(StatPlayer player) {
+        List<Integer> played = indicesOf(player.participation, 1);
+        return played.isEmpty() ? -1 : played.getLast();
+    }
+
     public static List<String> redditText(StatData data) {
         int last = data.seasons.size() - 1;
         List<StatPlayer> ranked = data.players.stream()

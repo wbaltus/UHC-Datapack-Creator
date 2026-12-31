@@ -1,0 +1,24 @@
+// The deaths as they are on Reddit, in the order of the positions in the statistics. The teams of the losers are not known.
+season:S51
+date:2023-10-28
+new:JOPONOS,mrminebase
+team:Yellow,AurqSnqtcher,Kalazniq,Mr9Madness
+team:Blue,NekoBotUwU
+team:Red,ICEturbo
+team:Purple,JOPONOS
+team:Green,Snodog627
+team:Pink,viccietors
+team:Black,PerfidyIsKey
+team:Orange,Vladik71
+team:Gray,mrminebase
+death:mrminebase,JOPONOS
+death:Vladik71,AurqSnqtcher
+death:PerfidyIsKey,Kalazniq
+death:viccietors,AurqSnqtcher
+death:Snodog627,JOPONOS
+death:JOPONOS,NekoBotUwU
+victory:control_point,Yellow
+death:AurqSnqtcher,Gravity
+death:NekoBotUwU,Mr9Madness
+death:Mr9Madness,ICEturbo
+death:Kalazniq,ICEturbo

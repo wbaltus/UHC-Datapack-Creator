@@ -61,6 +61,7 @@ public final class Startup {
         for (World world : Bukkit.getWorlds()) {
             world.setGameRule(GameRules.NATURAL_HEALTH_REGENERATION, false);
             world.setGameRule(GameRules.IMMEDIATE_RESPAWN, true);
+            world.setGameRule(GameRules.SHOW_DEATH_MESSAGES, true);
             world.setGameRule(GameRules.SPAWN_PATROLS, false);
             world.setGameRule(GameRules.SPAWN_MOBS, false);
             world.setGameRule(GameRules.ADVANCE_WEATHER, false);
@@ -246,6 +247,7 @@ public final class Startup {
         }
         Messages.longTitle("Game Starting Now!", Component.text("World size: ±" + worldSize().radius() + " blocks", NamedTextColor.LIGHT_PURPLE));
         Bukkit.savePlayers();
+        game.log().started();
         game.save();
     }
 

@@ -20,7 +20,8 @@ The plugin reads the files when the server starts, and again after `/uhc reload`
 | [`teams.txt`](#teamstxt) | The generated teams | Plugin |
 | [`playerData.txt`](#playerdatatxt) | Results per player | Nothing |
 | [`Statistics/`](#statistics) | Results and ranks of all seasons | Teams, statistics |
-| `Reddit/` | Texts of the Reddit posts | Nothing |
+| [`Seasons/`](#seasons) | What happened in a season | Statistics |
+| `Reddit/` | Texts of the Reddit posts | Updated by `add-season` |
 
 `teams.txt`, `nicknames.txt`, `playerConnections_copy.txt` and `Statistics/Output/` are generated, and ignored by git.
 
@@ -138,7 +139,7 @@ seasons.
 ## Statistics
 
 `Statistics/Data<season>.txt` contains the statistics of all seasons up to and including that season. These files replace the
-`.mat` files of the MATLAB scripts. The command `add-rank` makes a new one, so you do not have to edit them by hand.
+`.mat` files of the MATLAB scripts. The commands `add-season` and `add-rank` make a new one, so you do not have to edit them by hand.
 
 | Section | One line per | Contents |
 |---|---|---|
@@ -151,9 +152,60 @@ seasons.
 The team generator uses the ranks, participation and connections in the latest file, so the connections in
 `playerConnections.txt` do not affect the teams.
 
+## Seasons
+
+`Seasons/S<season>.txt` contains what happened in a season. The command `read-log` makes it from the server log. Correct it by hand
+before you use `add-season`, see [After the season](../README.md#after-the-season).
+
+```
+season:S63
+date:2026-05-30
+new:Newcomer
+team:Yellow,Snodog627,Newcomer
+team:Blue,Vogelfan,YeetFrog
+traitor:Snodog627
+iron:Newcomer
+death:YeetFrog,Snodog627's Wolf
+death:Vogelfan,Newcomer
+victory:last_alive,Yellow
+death:Newcomer,World Border
+```
+
+| Line | Contents |
+|---|---|
+| `new` | A player who plays for the first time. They get the next identifiers, in the order of `players.txt` |
+| `team` | The name of the team, and its players |
+| `traitor`, `iron` | A traitor, and an iron man. Use one line per player |
+| `death` | A player who did not come back, and the cause: a player, the wolf of a player, or something else such as `Gravity`. The order is important. Use `Retirement` for somebody who left |
+| `victory` | `last_alive` or `control_point`, with the team or `Traitors`. Use `victory:none` if nobody won. **Deaths below this line are after the victory** |
+
+These rules are the same as in the results of earlier seasons:
+
+- **Position:** living winners are first. The other living players share the last position of the living. The dead follow, and the first
+  death has the last position.
+- **Kills:** a kill on a teammate only counts if one of the two is a traitor. Kills after the victory do not count for the ranks, but
+  they do on Reddit, with a note.
+- **Winners:** the whole team without its traitors, or all traitors.
+
+### Lines in the server log
+
+`[UHC] event=death season=63 time=1500 player=YeetFrog killer=Snodog627 cause=wolf final=true`
+
+| Event | Values |
+|---|---|
+| `start` | `date`, and `test`: whether the server has `online-mode=false` |
+| `join`, `leave` | `player`, and `team` for `join`. Everybody on a team gets a `join` at the start |
+| `death` | `player`, `killer`, `cause`, and `final`: whether the player does not come back |
+| `iron_man` | `player` |
+| `traitors` | `players`. This is written when the match is decided, or when it is stopped without a victory |
+| `victory` | `type`, `winner`, and the players who are `alive` |
+| `stop` | None |
+
+Each line also has the `season`, and the `time` in seconds since the start.
+
 ## Results of a season
 
-The command `add-rank` reads the results of a season from a text file that you make. It can be in any folder.
+Without a server log, you can write the results yourself. The command `add-rank` reads the results of a season from a text file that you make. It can be in any folder.
 
 ```
 season:S62

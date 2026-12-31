@@ -61,6 +61,7 @@ public final class Game {
     private final TeammateTracker tracker = new TeammateTracker(this);
     private final Animals animals = new Animals(this);
     private final BannedItems bannedItems = new BannedItems();
+    private final MatchLog log = new MatchLog(this);
 
     public Game(Plugin plugin, PluginSettings settings, Community community, Scores scores, GameState state) {
         this.plugin = plugin;
@@ -178,6 +179,9 @@ public final class Game {
         if (isStarted() && state.dead.contains(player.getUniqueId())) {
             player.setGameMode(GameMode.SPECTATOR);
         }
+        if (isStarted() && !state.dead.contains(player.getUniqueId())) {
+            log.joined(player);
+        }
         controlPoints.showBars(player);
     }
 
@@ -188,18 +192,21 @@ public final class Game {
     public void left(Player player) {
         if (isStarted() && isAlive(player) && !state.dead.contains(player.getUniqueId())) {
             state.offline.put(player.getUniqueId(), new GameState.Offline(player.getName(), state.match.ticks()));
+            log.left(player);
         }
     }
 
     // ---- State ----
 
-    public void win(VictoryRules.Winner winner) {
-        ending.win(winner);
+    /** @param captured whether the winner captured the Control Point. Otherwise, they are the last ones alive. */
+    public void win(VictoryRules.Winner winner, boolean captured) {
+        ending.win(winner, captured);
         save();
     }
 
     /** Stops the match, and forgets everything about it. */
     public void reset() {
+        log.stopped();
         controlPoints.close();
         heads.removeAll();
         state = new GameState();
@@ -261,6 +268,10 @@ public final class Game {
 
     public GameState state() {
         return state;
+    }
+
+    public MatchLog log() {
+        return log;
     }
 
     public Startup startup() {

@@ -11,6 +11,7 @@ import uhc.core.rules.RespawnRules;
 import uhc.core.rules.Team;
 import uhc.core.rules.WorldSize;
 import uhc.plugin.Game;
+import uhc.plugin.MatchLog.Cause;
 import uhc.plugin.Messages;
 
 import java.util.ArrayList;
@@ -29,15 +30,17 @@ public final class Deaths {
     }
 
     /** Handles a death, one tick after it happened. Minecraft has then counted the kill and dropped the items. */
-    public void died(Player player, boolean killed, Location place) {
+    public void died(Player player, Cause cause, Location place) {
         final int seconds = game.state().match.seconds();
         final boolean traitor = game.state().traitors.containsKey(player.getUniqueId());
-        final boolean anyKill = killed || Bukkit.getOnlinePlayers().stream().anyMatch(other -> game.scores().get("Kills", other.getName()) > 0);
+        final boolean anyKill = cause.killer() != null || Bukkit.getOnlinePlayers().stream().anyMatch(other -> game.scores().get("Kills", other.getName()) > 0);
         final boolean wasDisabled = game.state().respawn.isDisabled();
 
         Messages.sound("minecraft:entity.lightning_bolt.thunder");
         player.setGameMode(GameMode.SPECTATOR);
-        if (game.state().respawn.die(game.settings().game(), seconds, anyKill, traitor)) {
+        final boolean comesBack = game.state().respawn.die(game.settings().game(), seconds, anyKill, traitor);
+        game.log().died(player, cause, comesBack);
+        if (comesBack) {
             game.state().respawning.put(player.getUniqueId(), game.state().match.ticks() + RESPAWN_TICKS);
         } else {
             game.state().dead.add(player.getUniqueId());

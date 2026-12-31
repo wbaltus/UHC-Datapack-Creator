@@ -51,18 +51,20 @@ public final class Ending {
                 .append(Component.text(name, team == null ? NamedTextColor.WHITE : TeamStyle.of(team).text()))
                 .append(Component.text(" is S" + game.community().settings().season() + " iron man!", NamedTextColor.WHITE)));
         game.state().ironMan = name;
+        game.log().ironMan(name);
     }
 
     // ---- Victory ----
 
     public void checkLastAlive() {
         if (game.state().match.phase() == Phase.RUNNING) {
-            VictoryRules.lastAlive(game.living()).ifPresent(game::win);
+            VictoryRules.lastAlive(game.living()).ifPresent(winner -> game.win(winner, false));
         }
     }
 
-    public void win(Winner winner) {
+    public void win(Winner winner, boolean captured) {
         if (!game.state().match.win(game.settings().game(), game.survivors().size())) return;
+        game.log().won(winner, captured);
         if (winner.isTraitors()) {
             Messages.banner(game.community(), "TRAITOR VICTORY HAS BEEN ACHIEVED! " + deathMatchTime());
             Messages.title("Traitors Win", "ggez");

@@ -38,7 +38,7 @@ public class PerkFunction extends GeneratedFunction {
     @Override
     protected void build(Function function) {
         for (TeamData team : TeamRegistry.ALL) {
-            final Entity isOnTeam = self(args().team(team.name()));
+            final Entity isOnTeam = self(args().team(team));
             function.addLine(ExecuteCommand.create().ifEntity(isOnTeam).run(broadcast(
                     text("TEAM ", TextColor.LIGHT_PURPLE),
                     teamName(team),

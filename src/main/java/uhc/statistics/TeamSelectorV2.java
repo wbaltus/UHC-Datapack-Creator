@@ -1,5 +1,6 @@
 package uhc.statistics;
 
+import uhc.command.MinecraftCommand;
 import uhc.statistics.TeamFunctions.Participant;
 import uhc.statistics.TeamFunctions.Settings;
 
@@ -90,7 +91,8 @@ public class TeamSelectorV2 {
                     return !scanner.hasNextLine() || !scanner.nextLine().trim().equals("1");
                 }, TeamProgress.NONE);
 
-        StatData.writeOutput("random_teams.mcfunction", joinCommands(teams.teamArray(), teams.nameArray()), " \n");
+        List<String> commands = joinCommands(teams.teamArray(), teams.nameArray()).stream().map(MinecraftCommand::generate).toList();
+        StatData.writeOutput("random_teams.mcfunction", commands, " \n");
         if (PLOT_RESULTS) TeamConnectivityDiagram.show(teams.teamArray(), teams.nameArray());
     }
 
@@ -269,11 +271,11 @@ public class TeamSelectorV2 {
         return Arrays.stream(values, from, to).max().orElse(0);
     }
 
-    static List<String> joinCommands(int[] teams, String[] names) {
-        List<String> commands = new ArrayList<>();
+    static List<MinecraftCommand> joinCommands(int[] teams, String[] names) {
+        List<MinecraftCommand> commands = new ArrayList<>();
         for (int team = 1; team <= Arrays.stream(teams).max().orElse(0); team++) {
             for (int i = 0; i < teams.length; i++) {
-                if (teams[i] == team) commands.add("team join Team" + (team - 1) + " " + names[i]);
+                if (teams[i] == team) commands.add(TeamFunctions.joinCommand(team, names[i]));
             }
         }
         return commands;

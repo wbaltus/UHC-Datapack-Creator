@@ -42,11 +42,11 @@ public class UpdatePlayerDistanceFunction extends GeneratedFunction {
 
     @Override
     protected void build(Function function) {
-        final Entity caller = player(args().team(false).score(ScoreboardObjectiveId.TIMES_CALLED, Range.min(1)));
+        final Entity caller = player(args().withoutTeam().score(ScoreboardObjectiveId.TIMES_CALLED, Range.min(1)));
         function.addLine(TagCommand.add(caller, EntityTag.LOOKING_FOR_TEAM_MATE));
         calculateDistance(function, caller);
 
-        final Entity callerWithTeam = player(args().score(ScoreboardObjectiveId.TIMES_CALLED, Range.min(1)).team(true));
+        final Entity callerWithTeam = player(args().score(ScoreboardObjectiveId.TIMES_CALLED, Range.min(1)).withTeam());
         function.addLine(ExecuteCommand.create().ifEntity(callerWithTeam)
                 .run(warn(callerWithTeam, "You are already on a team! Don't be greedy!")));
 
@@ -54,14 +54,14 @@ public class UpdatePlayerDistanceFunction extends GeneratedFunction {
         final Entity callerInRange = player(searching()
                 .score(ScoreboardObjectiveId.DISTANCE, Range.max(MAX_SQUARE))
                 .score(ScoreboardObjectiveId.IS_KILLER, 0)
-                .team(false));
+                .withoutTeam());
         function.addLine(ExecuteCommand.create().ifEntity(callerInRange).at(callerInRange)
                 .unlessScore(otherPlayer, ScoreboardObjectiveId.IS_KILLER, Range.exact(1))
                 .run(call(FunctionPath.JOIN_TEAM)));
 
         final Entity callerTooFar = player(searching()
                 .score(ScoreboardObjectiveId.DISTANCE, Range.min(MAX_SQUARE))
-                .team(false)
+                .withoutTeam()
                 .gamemode(GameModeId.SPECTATOR, true));
         function.addLine(ExecuteCommand.create().ifEntity(callerTooFar)
                 .unlessScore(callerTooFar, ScoreboardObjectiveId.IS_KILLER, Range.exact(1))
@@ -89,11 +89,11 @@ public class UpdatePlayerDistanceFunction extends GeneratedFunction {
     /** Stores the square of the distance to the nearest player without a team: x² + y² + z². */
     private void calculateDistance(Function function, Entity caller) {
         function.addComment("Distance to the nearest player without a team");
-        final Entity candidate = player(args().tag(EntityTag.LOOKING_FOR_TEAM_MATE, true).team(false).gamemode(GameModeId.SPECTATOR, true));
+        final Entity candidate = player(args().tag(EntityTag.LOOKING_FOR_TEAM_MATE, true).withoutTeam().gamemode(GameModeId.SPECTATOR, true));
         for (ScoreboardObjectives.Axis axis : ScoreboardObjectives.Axis.values()) {
             final ScoreboardObjectiveId position = axis.getPosition();
             final ScoreboardObjectiveId square = axis.getSquare();
-            function.addLine(ExecuteCommand.create().as(everyone(args().team(false)))
+            function.addLine(ExecuteCommand.create().as(everyone(args().withoutTeam()))
                     .storeResultScore(self(), position)
                     .run(DataCommand.get(self(), DataPath.createWithIndex(DataPathId.POS, axis.ordinal()))));
             function.addLine(ExecuteCommand.create().as(caller).at(caller)

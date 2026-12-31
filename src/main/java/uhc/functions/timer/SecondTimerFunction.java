@@ -1,6 +1,5 @@
 package uhc.functions.timer;
 
-import uhc.arguments.entity.Entity;
 import uhc.command.commands.ExecuteCommand;
 import uhc.command.commands.ScoreboardCommand;
 import uhc.components.functions.Function;
@@ -8,6 +7,7 @@ import uhc.components.functions.FunctionPath;
 import uhc.functions.GeneratedFunction;
 import uhc.game.GameOptions;
 import uhc.resource.tag.EntityTag;
+import uhc.score.ScoreHolder;
 import uhc.score.ScoreboardObjectiveId;
 
 import static uhc.core.Constants.admin;
@@ -45,7 +45,7 @@ public class SecondTimerFunction extends GeneratedFunction {
         function.addComment("Show the time in the sidebar");
         function.addLine(ScoreboardCommand.addScore(admin, ScoreboardObjectiveId.ELAPSED_TIME, 1));
         function.addLine(ExecuteCommand.create()
-                .storeResultScore(Entity.ofName("CurrentTime"), ScoreboardObjectiveId.REAL_TIME)
+                .storeResultScore(ScoreHolder.CURRENT_TIME.entity(), ScoreboardObjectiveId.REAL_TIME)
                 .run(ScoreboardCommand.getScore(admin, ScoreboardObjectiveId.ELAPSED_TIME)));
         function.addLine(callAfterTicks(FunctionPath.TIMER_MAIN_20, 20));
     }

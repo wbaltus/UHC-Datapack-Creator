@@ -49,7 +49,7 @@ public class LocateTeammateFunction extends GeneratedFunction {
 
             for (int distance = 1; distance <= PARTICLES; distance++) {
                 function.addLine(ExecuteCommand.create()
-                        .as(everyone(args().team(team.name()).nbt(holdsBundle(team))))
+                        .as(everyone(args().team(team).nbt(holdsBundle(team))))
                         .at(self())
                         .ifEntity(teammate)
                         .facingEntity(randomTeammate, EntityAnchor.EYES)
@@ -68,7 +68,7 @@ public class LocateTeammateFunction extends GeneratedFunction {
 
     /** Every player on the team, except the one that is looking. */
     private SelectorArgumentsBuilder teammate(TeamData team) {
-        return args().team(team.name()).distance("0.1..").gamemode(GameModeId.SPECTATOR, true);
+        return args().team(team).minDistance(0.1).gamemode(GameModeId.SPECTATOR, true);
     }
 
     private BuildableNBT holdsBundle(TeamData team) {

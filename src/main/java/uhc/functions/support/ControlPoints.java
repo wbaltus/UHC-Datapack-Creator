@@ -11,6 +11,7 @@ import uhc.game.control_points.ControlPointData;
 import uhc.resource.block.BlockId;
 
 import java.util.List;
+import uhc.score.ScoreHolder;
 
 /**
  * Commands that are used in more than one function of the control points.
@@ -34,6 +35,6 @@ public final class ControlPoints {
 
     /** @return the name that has a score of 1 when more than one team is on the control point. */
     public static Entity contested(ControlPointData controlPoint) {
-        return Entity.ofName("ContestedCP" + controlPoint.getId());
+        return ScoreHolder.contested(controlPoint).entity();
     }
 }

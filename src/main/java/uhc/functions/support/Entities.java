@@ -69,6 +69,6 @@ public final class Entities {
 
     /** @return all players on a team. */
     public static Entity team(TeamData team) {
-        return everyone(args().team(team.name()));
+        return everyone(args().team(team));
     }
 }

@@ -36,9 +36,9 @@ public class DeathMatchFunction extends GeneratedFunction {
                 .run(TeleportCommand.create()
                         .targets(everyone(args().gamemode(GameModeId.SPECTATOR, true)))
                         .location(Vec3.absolute(3, 153, 3))));
-        function.addLine(spread(true, everyone(args().gamemode(GameModeId.SPECTATOR, true).team(true))));
+        function.addLine(spread(true, everyone(args().gamemode(GameModeId.SPECTATOR, true).withTeam())));
         if (GameOptions.TEAM_CREATION_IN_GAME) {
-            function.addLine(spread(false, everyone(args().gamemode(GameModeId.SPECTATOR, true).team(false))));
+            function.addLine(spread(false, everyone(args().gamemode(GameModeId.SPECTATOR, true).withoutTeam())));
         }
     }
 

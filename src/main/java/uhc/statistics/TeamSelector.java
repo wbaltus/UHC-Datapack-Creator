@@ -1,5 +1,6 @@
 package uhc.statistics;
 
+import uhc.command.MinecraftCommand;
 import uhc.statistics.TeamSelect.Candidate;
 import uhc.statistics.TeamSelect.SelectedTeam;
 import uhc.statistics.TeamSelect.Selection;
@@ -53,16 +54,16 @@ public class TeamSelector {
         List<SelectedTeam> teams = selectWithinTolerance(players, timesTogether, selection, meanScore, scoreTolerance);
 
         System.out.println("The mean score of all players is " + fixed(meanScore, 0) + ".");
-        List<String> commands = new ArrayList<>();
+        List<MinecraftCommand> commands = new ArrayList<>();
         for (int i = 0; i < teams.size(); i++) {
             SelectedTeam team = teams.get(i);
             List<String> names = team.players().stream().map(Candidate::name).toList();
             System.out.printf("Team %7s\tconsists of %s and %s. Their weighted team score is %s (%s)%n", TeamFunctions.teamColor(i + 1),
                     String.join(", ", names.subList(0, names.size() - 1)), names.get(names.size() - 1),
                     fixed(team.score(), 0), signed(team.score() - meanScore, 0));
-            for (String name : names) commands.add("team join Team" + i + " " + name);
+            for (String name : names) commands.add(TeamFunctions.joinCommand(i + 1, name));
         }
-        StatData.writeOutput("random_teams.mcfunction", commands, " \n");
+        StatData.writeOutput("random_teams.mcfunction", commands.stream().map(MinecraftCommand::generate).toList(), " \n");
     }
 
     private static List<SelectedTeam> selectWithinTolerance(List<Candidate> players, int[][] timesTogether, Selection selection,

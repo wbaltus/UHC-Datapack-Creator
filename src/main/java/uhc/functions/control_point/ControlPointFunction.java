@@ -15,6 +15,7 @@ import uhc.game.team.TeamRegistry;
 import uhc.resource.gameplay.GameModeId;
 import uhc.score.OperationType;
 import uhc.score.Range;
+import uhc.score.ScoreHolder;
 import uhc.score.ScoreboardObjectiveId;
 
 import java.util.List;
@@ -51,7 +52,7 @@ public class ControlPointFunction extends GeneratedFunction {
         }
 
         function.addComment("Nobody scores when there is more than one team");
-        final Entity totalTeams = Entity.ofName("TotalTeamsOnCP" + controlPoint.getId());
+        final Entity totalTeams = ScoreHolder.totalTeamsOn(controlPoint).entity();
         final Entity contested = ControlPoints.contested(controlPoint);
         function.addLine(ScoreboardCommand.setScore(totalTeams, onControlPoint, 0));
         for (TeamData team : TeamRegistry.ALL) {
@@ -79,9 +80,9 @@ public class ControlPointFunction extends GeneratedFunction {
         final BlockPos corner = controlPoint.getPos().getPosRelative(-ControlPointConfig.RADIUS, -1, -ControlPointConfig.RADIUS);
         final int size = 2 * ControlPointConfig.RADIUS;
         return everyone(args()
-                .x(corner.getX().format()).y(corner.getY().format()).z(corner.getZ().format())
+                .origin(corner)
                 .dx(size).dy(size).dz(size)
                 .gamemode(GameModeId.SPECTATOR, true)
-                .team(team.name()));
+                .team(team));
     }
 }

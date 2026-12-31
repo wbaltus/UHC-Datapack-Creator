@@ -11,6 +11,7 @@ import uhc.functions.GeneratedFunction;
 import uhc.game.world.WorldData;
 import uhc.resource.gameplay.GameModeId;
 import uhc.resource.world.DimensionId;
+import uhc.score.Range;
 
 import static uhc.functions.support.Entities.args;
 import static uhc.functions.support.Entities.everyone;
@@ -21,7 +22,7 @@ import static uhc.functions.support.Entities.everyone;
 public class BattleRoyaleFunction extends GeneratedFunction {
 
     /** The distance from the platform in which players join. */
-    private static final String PLATFORM = "..20";
+    private static final Range PLATFORM = Range.max(20);
 
     public BattleRoyaleFunction() {
         super(FunctionPath.BATTLE_ROYALE, "Fun: Battle Royale");

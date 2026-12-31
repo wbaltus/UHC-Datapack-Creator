@@ -53,11 +53,11 @@ public class WolfUpdatesFunction extends GeneratedFunction {
                     .run(DataCommand.get(self(), DataPath.createWithIndex(DataPathId.OWNER, i))));
         }
         for (TeamData team : TeamRegistry.ALL) {
-            function.addLine(ownedBy(wolves, randomPlayer(args().team(team.name())))
+            function.addLine(ownedBy(wolves, randomPlayer(args().team(team)))
                     .run(setCollar(team.getCollarColor())));
         }
         if (GameOptions.TEAM_CREATION_IN_GAME) {
-            function.addLine(TagCommand.add(everyone(args().team(false)), EntityTag.COLLAR_CHECK));
+            function.addLine(TagCommand.add(everyone(args().withoutTeam()), EntityTag.COLLAR_CHECK));
             function.addLine(ownedBy(wolves, player(args().tag(EntityTag.COLLAR_CHECK))).run(setCollar(0)));
             function.addLine(TagCommand.remove(everyone(args().tag(EntityTag.COLLAR_CHECK)), EntityTag.COLLAR_CHECK));
         }

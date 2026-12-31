@@ -8,6 +8,7 @@ import uhc.arguments.item.slot.SpecificItemSlot;
 import uhc.command.MinecraftCommand;
 
 import java.util.Objects;
+import uhc.resource.ResourceLocation;
 
 /**
  * 🔨 **Minecraft /item Command Factory**
@@ -52,12 +53,12 @@ public class ItemCommand implements MinecraftCommand {
      * @return A validated {@link ItemCommand} instance.
      * @throws NullPointerException if pos or slot is null.
      */
-    public static ItemCommand modifyBlock(BlockPos pos, SpecificItemSlot slot, String modifier) {
+    public static ItemCommand modifyBlock(BlockPos pos, SpecificItemSlot slot, ResourceLocation modifier) {
         validateModifier(modifier);
         return new ItemCommand(String.format("item modify block %s %s %s",
                 Objects.requireNonNull(pos, "Item Command Error: BlockPos cannot be null."),
                 Objects.requireNonNull(slot, "Item Command Error: Target slot cannot be null."),
-                modifier));
+                modifier.getResourceLocation()));
     }
 
     /**
@@ -69,12 +70,12 @@ public class ItemCommand implements MinecraftCommand {
      * @return A validated {@link ItemCommand} instance.
      * @throws NullPointerException if targets or slot is null.
      */
-    public static ItemCommand modifyEntity(Entity targets, SpecificItemSlot slot, String modifier) {
+    public static ItemCommand modifyEntity(Entity targets, SpecificItemSlot slot, ResourceLocation modifier) {
         validateModifier(modifier);
         return new ItemCommand(String.format("item modify entity %s %s %s",
                 Objects.requireNonNull(targets, "Item Command Error: Entity targets cannot be null."),
                 Objects.requireNonNull(slot, "Item Command Error: Target slot cannot be null."),
-                modifier));
+                modifier.getResourceLocation()));
     }
 
     // =================================================================================
@@ -141,7 +142,7 @@ public class ItemCommand implements MinecraftCommand {
         return replaceBlockFromBlock(targetPos, targetSlot, sourcePos, sourceSlot, null);
     }
 
-    public static ItemCommand replaceBlockFromBlock(BlockPos targetPos, SpecificItemSlot targetSlot, BlockPos sourcePos, ItemSlot sourceSlot, String modifier) {
+    public static ItemCommand replaceBlockFromBlock(BlockPos targetPos, SpecificItemSlot targetSlot, BlockPos sourcePos, ItemSlot sourceSlot, ResourceLocation modifier) {
         return new ItemCommand(assembleReplaceFrom("block", targetPos.toString(), targetSlot, "block", sourcePos.toString(), sourceSlot, modifier));
     }
 
@@ -149,7 +150,7 @@ public class ItemCommand implements MinecraftCommand {
         return replaceEntityFromBlock(targets, targetSlot, sourcePos, sourceSlot, null);
     }
 
-    public static ItemCommand replaceEntityFromBlock(Entity targets, SpecificItemSlot targetSlot, BlockPos sourcePos, ItemSlot sourceSlot, String modifier) {
+    public static ItemCommand replaceEntityFromBlock(Entity targets, SpecificItemSlot targetSlot, BlockPos sourcePos, ItemSlot sourceSlot, ResourceLocation modifier) {
         return new ItemCommand(assembleReplaceFrom("entity", targets.toString(), targetSlot, "block", sourcePos.toString(), sourceSlot, modifier));
     }
 
@@ -159,7 +160,7 @@ public class ItemCommand implements MinecraftCommand {
         return replaceBlockFromEntity(targetPos, targetSlot, sourceTarget, sourceSlot, null);
     }
 
-    public static ItemCommand replaceBlockFromEntity(BlockPos targetPos, SpecificItemSlot targetSlot, Entity sourceTarget, ItemSlot sourceSlot, String modifier) {
+    public static ItemCommand replaceBlockFromEntity(BlockPos targetPos, SpecificItemSlot targetSlot, Entity sourceTarget, ItemSlot sourceSlot, ResourceLocation modifier) {
         return new ItemCommand(assembleReplaceFrom("block", targetPos.toString(), targetSlot, "entity", sourceTarget.toString(), sourceSlot, modifier));
     }
 
@@ -167,7 +168,7 @@ public class ItemCommand implements MinecraftCommand {
         return replaceEntityFromEntity(targets, targetSlot, sourceTarget, sourceSlot, null);
     }
 
-    public static ItemCommand replaceEntityFromEntity(Entity targets, SpecificItemSlot targetSlot, Entity sourceTarget, ItemSlot sourceSlot, String modifier) {
+    public static ItemCommand replaceEntityFromEntity(Entity targets, SpecificItemSlot targetSlot, Entity sourceTarget, ItemSlot sourceSlot, ResourceLocation modifier) {
         return new ItemCommand(assembleReplaceFrom("entity", targets.toString(), targetSlot, "entity", sourceTarget.toString(), sourceSlot, modifier));
     }
 
@@ -198,7 +199,7 @@ public class ItemCommand implements MinecraftCommand {
     /**
      * Internal helper to assemble the 'replace from' variant of the command.
      */
-    private static String assembleReplaceFrom(String targetType, String target, SpecificItemSlot targetSlot, String sourceType, String source, ItemSlot sourceSlot, String modifier) {
+    private static String assembleReplaceFrom(String targetType, String target, SpecificItemSlot targetSlot, String sourceType, String source, ItemSlot sourceSlot, ResourceLocation modifier) {
         Objects.requireNonNull(targetSlot, "Item Command Error: Target slot cannot be null.");
         Objects.requireNonNull(sourceSlot, "Item Command Error: Source slot cannot be null.");
 
@@ -208,8 +209,8 @@ public class ItemCommand implements MinecraftCommand {
                 .append(sourceType).append(" ").append(source).append(" ")
                 .append(sourceSlot);
 
-        if (modifier != null && !modifier.isBlank()) {
-            sb.append(" ").append(modifier);
+        if (modifier != null) {
+            sb.append(" ").append(modifier.getResourceLocation());
         }
         return sb.toString();
     }
@@ -219,8 +220,8 @@ public class ItemCommand implements MinecraftCommand {
      * * @param modifier The string to validate.
      * @throws IllegalArgumentException if validation fails.
      */
-    private static void validateModifier(String modifier) {
-        if (modifier == null || modifier.isBlank()) {
+    private static void validateModifier(ResourceLocation modifier) {
+        if (modifier == null) {
             throw new IllegalArgumentException("Item Command Error: Modifier string cannot be null or blank.");
         }
     }

@@ -46,8 +46,8 @@ public class PredictionsLoopFunction extends GeneratedFunction {
 
     private void predictTeam(Function function) {
         for (TeamData team : TeamRegistry.ALL) {
-            final Entity member = player(args().team(team.name()).score(ScoreboardObjectiveId.DEATHS, 0));
-            final Entity opponent = player(args().team(team.name(), true).score(ScoreboardObjectiveId.DEATHS, 0));
+            final Entity member = player(args().team(team).score(ScoreboardObjectiveId.DEATHS, 0));
+            final Entity opponent = player(args().team(team, true).score(ScoreboardObjectiveId.DEATHS, 0));
             function.addLine(ExecuteCommand.create().ifEntity(member).unlessEntity(opponent)
                     .run(TagCommand.add(admin, EntityTag.PREDICTIONS_COMPLETED)));
             function.addLine(ExecuteCommand.create().ifEntity(member).unlessEntity(opponent)

@@ -1,5 +1,6 @@
 package uhc.command.commands;
 
+import uhc.arguments.data.DataPath;
 import uhc.arguments.coordinate.Rotation;
 import uhc.arguments.coordinate.Swizzle;
 import uhc.arguments.coordinate.Vec3;
@@ -370,5 +371,25 @@ public class ExecuteCommand implements MinecraftCommand {
     @Override
     public String toString() {
         return generate();
+    }
+
+    /**
+     * Rotates the execution towards another entity.
+     */
+    public ExecuteCommand facingEntity(Entity target, EntityAnchor anchor) {
+        Objects.requireNonNull(target, "Execute 'facing entity' failed: Target entity is null.");
+        Objects.requireNonNull(anchor, "Execute 'facing entity' failed: Anchor is null.");
+        command.append(" facing entity ").append(target).append(" ").append(anchor);
+        return this;
+    }
+
+    /**
+     * Continues only when the entity has data at the given path.
+     */
+    public ExecuteCommand ifEntityData(Entity target, DataPath path) {
+        Objects.requireNonNull(target, "Execute 'if data entity' failed: Target entity is null.");
+        Objects.requireNonNull(path, "Execute 'if data entity' failed: Data path is null.");
+        command.append(" if data entity ").append(target).append(" ").append(path);
+        return this;
     }
 }

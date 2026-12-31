@@ -124,6 +124,8 @@ public enum ItemId implements ItemResource {
 
     /** Spawns a horse entity when used. */
     HORSE_SPAWN_EGG,
+    DIAMOND_HORSE_ARMOR,
+    ENDER_EYE,
     /** Spawns a wolf entity when used. */
     WOLF_SPAWN_EGG,
 

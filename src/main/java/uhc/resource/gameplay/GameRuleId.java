@@ -1,14 +1,14 @@
 package uhc.resource.gameplay;
 
-import uhc.util.NameConversion;
+import java.util.Locale;
 import java.util.Objects;
 
 /**
  * 📜 **Game Rule Identifier Registry (GameRuleId)**
  * <p>
  * This registry contains the comprehensive list of Minecraft game rules used to modify world behavior.
- * Instead of hardcoding strings, this enum dynamically generates command identifiers from the
- * constant names using {@link NameConversion#sssToPascal(String)}, then converting to lowerCamelCase.
+ * Instead of hardcoding strings, this enum generates the command identifiers from the constant names,
+ * using the names of Minecraft 1.21.11 and later.
  * </p>
  */
 public enum GameRuleId {
@@ -16,7 +16,7 @@ public enum GameRuleId {
     // --- 📢 Announcement & Feedback Rules ---
 
     /** Whether advancements should be announced in chat. */
-    ANNOUNCE_ADVANCEMENTS(RuleType.BOOLEAN),
+    SHOW_ADVANCEMENT_MESSAGES(RuleType.BOOLEAN),
     /** Whether command blocks should notify admins when they perform a command. */
     COMMAND_BLOCK_OUTPUT(RuleType.BOOLEAN),
     /** Whether command feedback from players is shown in chat. */
@@ -29,15 +29,15 @@ public enum GameRuleId {
     // --- 🌍 World & Environment Rules ---
 
     /** Whether the daylight cycle progresses. */
-    DO_DAYLIGHT_CYCLE(RuleType.BOOLEAN),
+    ADVANCE_TIME(RuleType.BOOLEAN),
     /** Whether the weather cycle progresses. */
-    DO_WEATHER_CYCLE(RuleType.BOOLEAN),
-    /** Whether fire should spread and expire. */
-    DO_FIRE_TICK(RuleType.BOOLEAN),
+    ADVANCE_WEATHER(RuleType.BOOLEAN),
+    /** Radius around players in which fire spreads: -1 for everywhere, 0 for nowhere. */
+    FIRE_SPREAD_RADIUS_AROUND_PLAYER(RuleType.INTEGER),
     /** Whether vines can spread. */
-    DO_VINES_SPREAD(RuleType.BOOLEAN),
+    SPREAD_VINES(RuleType.BOOLEAN),
     /** The maximum height of snow accumulation. */
-    SNOW_ACCUMULATION_HEIGHT(RuleType.INTEGER),
+    MAX_SNOW_ACCUMULATION_HEIGHT(RuleType.INTEGER),
     /** Whether water source blocks can be created via conversion. */
     WATER_SOURCE_CONVERSION(RuleType.BOOLEAN),
     /** Whether lava source blocks can be created via conversion. */
@@ -48,7 +48,7 @@ public enum GameRuleId {
     // --- 🛡️ Player & Damage Rules ---
 
     /** Whether players naturally regenerate health. */
-    NATURAL_REGENERATION(RuleType.BOOLEAN),
+    NATURAL_HEALTH_REGENERATION(RuleType.BOOLEAN),
     /** Whether players keep inventory on death. */
     KEEP_INVENTORY(RuleType.BOOLEAN),
     /** Whether players take damage from drowning. */
@@ -60,39 +60,39 @@ public enum GameRuleId {
     /** Whether players take damage from freezing. */
     FREEZE_DAMAGE(RuleType.BOOLEAN),
     /** Whether players respawn immediately without a death screen. */
-    DO_IMMEDIATE_RESPAWN(RuleType.BOOLEAN),
+    IMMEDIATE_RESPAWN(RuleType.BOOLEAN),
     /** Whether players must know a recipe to craft. */
-    DO_LIMITED_CRAFTING(RuleType.BOOLEAN),
+    LIMITED_CRAFTING(RuleType.BOOLEAN),
     /** The radius in blocks around spawn for new players. */
-    SPAWN_RADIUS(RuleType.INTEGER),
+    RESPAWN_RADIUS(RuleType.INTEGER),
 
     // --- 👾 Mob & Spawning Rules ---
 
     /** Whether mobs should naturally spawn. */
-    DO_MOB_SPAWNING(RuleType.BOOLEAN),
+    SPAWN_MOBS(RuleType.BOOLEAN),
     /** Whether mobs should drop loot. */
-    DO_MOB_LOOT(RuleType.BOOLEAN),
+    MOB_DROPS(RuleType.BOOLEAN),
     /** Whether mobs can modify blocks (e.g. Endermen). */
     MOB_GRIEFING(RuleType.BOOLEAN),
     /** Whether Phantoms can spawn. */
-    DO_INSOMNIA(RuleType.BOOLEAN),
+    SPAWN_PHANTOMS(RuleType.BOOLEAN),
     /** Whether Pillager patrols can spawn. */
-    DO_PATROL_SPAWNING(RuleType.BOOLEAN),
+    SPAWN_PATROLS(RuleType.BOOLEAN),
     /** Whether Wandering Traders can spawn. */
-    DO_TRADER_SPAWNING(RuleType.BOOLEAN),
+    SPAWN_WANDERING_TRADERS(RuleType.BOOLEAN),
     /** Whether Wardens can spawn. */
-    DO_WARDEN_SPAWNING(RuleType.BOOLEAN),
-    /** Whether raids are disabled. */
-    DISABLE_RAIDS(RuleType.BOOLEAN),
+    SPAWN_WARDENS(RuleType.BOOLEAN),
+    /** Whether raids can start. */
+    RAIDS(RuleType.BOOLEAN),
     /** Max entities per block before cramming damage occurs. */
     MAX_ENTITY_CRAMMING(RuleType.INTEGER),
 
     // --- 📦 Drop & Explosion Rules ---
 
     /** Whether non-mob entities drop items. */
-    DO_ENTITY_DROPS(RuleType.BOOLEAN),
+    ENTITY_DROPS(RuleType.BOOLEAN),
     /** Whether blocks drop items when broken. */
-    DO_TILE_DROPS(RuleType.BOOLEAN),
+    BLOCK_DROPS(RuleType.BOOLEAN),
     /** Whether block explosion items decay. */
     BLOCK_EXPLOSION_DROP_DECAY(RuleType.BOOLEAN),
     /** Whether mob explosion items decay. */
@@ -103,11 +103,11 @@ public enum GameRuleId {
     // --- ⚙️ Technical & Performance Rules ---
 
     /** Max blocks a command can modify. */
-    COMMAND_MODIFICATION_BLOCK_LIMIT(RuleType.INTEGER),
+    MAX_BLOCK_MODIFICATIONS(RuleType.INTEGER),
     /** Max length of command block chains. */
-    MAX_COMMAND_CHAIN_LENGTH(RuleType.INTEGER),
-    /** Whether to disable the elytra movement speed check. */
-    DISABLE_ELYTRA_MOVEMENT_CHECK(RuleType.BOOLEAN),
+    MAX_COMMAND_SEQUENCE_LENGTH(RuleType.INTEGER),
+    /** Whether the elytra movement speed is checked. */
+    ELYTRA_MOVEMENT_CHECK(RuleType.BOOLEAN),
     /** Whether spectators can generate chunks. */
     SPECTATORS_GENERATE_CHUNKS(RuleType.BOOLEAN),
     /** Whether the debug screen is simplified. */
@@ -130,7 +130,7 @@ public enum GameRuleId {
 
     // --- 📄 Fields ---
 
-    /** The command-ready string (e.g., "doDaylightCycle"). */
+    /** The command-ready string (e.g., "advance_time"). */
     private final String commandName;
 
     /** The associated data type (BOOLEAN or INTEGER) for this rule. */
@@ -140,8 +140,8 @@ public enum GameRuleId {
 
     /**
      * Internal constructor for defining rules and their types.
-     * <p><b>Logic:</b> Transforms the constant name (SCREAMING_SNAKE) into lowerCamelCase
-     * using the conversion utility and a first-character transformation.</p>
+     * <p><b>Logic:</b> Transforms the constant name (SCREAMING_SNAKE) into the
+     * snake_case name that Minecraft 1.21.11 and later expect.</p>
      * @param type The non-null {@link RuleType}.
      * @throws NullPointerException if type is null.
      * @throws RuntimeException if the name transformation fails.
@@ -150,11 +150,8 @@ public enum GameRuleId {
         this.type = Objects.requireNonNull(type, "GameRule Construction Error: RuleType cannot be null.");
 
         try {
-            // Convert "DO_DAYLIGHT_CYCLE" to "DoDaylightCycle"
-            final String pascal = NameConversion.sssToPascal(this.name());
-
-            // Convert "DoDaylightCycle" to "doDaylightCycle"
-            this.commandName = Character.toLowerCase(pascal.charAt(0)) + pascal.substring(1);
+            // Since 1.21.11 a game rule is written in snake_case: "ADVANCE_TIME" -> "advance_time"
+            this.commandName = this.name().toLowerCase(Locale.ROOT);
 
             if (this.commandName.isBlank()) {
                 throw new IllegalStateException("Resulting command name is blank.");
@@ -168,7 +165,7 @@ public enum GameRuleId {
 
     /**
      * Looks up a GameRuleId from its Minecraft string representation.
-     * @param rawName The raw string (e.g. "keepInventory").
+     * @param rawName The raw string (e.g. "keep_inventory").
      * @return The matching ID, or null if not found.
      */
     public static GameRuleId fromString(String rawName) {
@@ -187,7 +184,7 @@ public enum GameRuleId {
 
     // --- 🛰️ Accessors & Overrides ---
 
-    /** @return The lowerCamelCase string used in Minecraft commands. */
+    /** @return The snake_case string used in Minecraft commands. */
     public String getCommandName() {
         return commandName;
     }

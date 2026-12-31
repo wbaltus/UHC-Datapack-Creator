@@ -65,7 +65,6 @@ public class UnbreakableComponent implements ItemComponent {
         CompoundTag tag = CompoundTag.create(getId().getResourceLocation());
 
         // Value is a byte (1 for true, 0 for false)
-        tag.put(new ByteTag("show_in_tooltip", (byte) (showInTooltip ? 1 : 0)));
 
         return tag;
     }

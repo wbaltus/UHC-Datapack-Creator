@@ -79,7 +79,7 @@ public enum ColorableBlock {
      * @return A fully qualified, specific {@link BlockIdentifier}.
      * @throws NullPointerException if the provided {@code color} is null.
      */
-    public BlockIdentifier withColor(DyeColor color) {
+    public DynamicBlock withColor(DyeColor color) {
         Objects.requireNonNull(color, "DyeColor cannot be null for a ColorableBlock.");
 
         // Convert enum constant name to lowercase path component

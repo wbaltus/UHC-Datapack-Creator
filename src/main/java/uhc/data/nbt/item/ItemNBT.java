@@ -65,6 +65,17 @@ public class ItemNBT implements BuildableNBT {
         return new ItemNBT(tag);
     }
 
+    /**
+     * Describes an item in a selector, without a count so that every stack size matches.
+     * @param id The type of item.
+     * @return A new builder instance.
+     */
+    public static ItemNBT matching(ItemResource id) {
+        final ItemNBT item = create(id);
+        item.root.remove("count");
+        return item;
+    }
+
     // --- Fluent API (Setters) ---
 
     /**

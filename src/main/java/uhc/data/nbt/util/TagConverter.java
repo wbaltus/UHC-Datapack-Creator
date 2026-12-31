@@ -14,6 +14,9 @@ public final class TagConverter {
     // (like "minecraft:potion_contents") fail the match and are correctly quoted.
     private static final Pattern SIMPLE_KEY = Pattern.compile("^[a-zA-Z0-9_]+$");
 
+    /** A complete quoted string, such as the output of a plain text component. */
+    private static final Pattern QUOTED_STRING = Pattern.compile("^\"([^\"\\\\]|\\\\.)*\"$");
+
     /**
      * Checks if a string starts and ends with brackets/braces, indicating it is raw JSON.
      * This is required for complex sign text components to avoid double-quoting.
@@ -22,7 +25,8 @@ public final class TagConverter {
         if (s == null || s.isEmpty()) return false;
         s = s.trim();
         // Check for compound {} or list [] structures
-        return (s.startsWith("{") && s.endsWith("}")) || (s.startsWith("[") && s.endsWith("]"));
+        return (s.startsWith("{") && s.endsWith("}")) || (s.startsWith("[") && s.endsWith("]"))
+                || QUOTED_STRING.matcher(s).matches();
     }
 
     /**
@@ -84,7 +88,7 @@ public final class TagConverter {
                     yield value;
                 } else {
                     // Standard strings must be double-quoted.
-                    yield String.format("\"%s\"", value.replace("\"", "\\\""));
+                    yield String.format("\"%s\"", value.replace("\\", "\\\\").replace("\"", "\\\""));
                 }
             }
             // --- Numeric Tags ---

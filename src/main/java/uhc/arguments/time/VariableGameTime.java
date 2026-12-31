@@ -94,8 +94,8 @@ public class VariableGameTime implements GameTime {
      */
     @Override
     public String getTime() {
-        // Uses Double.toString() which will format "24000.0" and TimeUnit.toString() which returns the suffix.
-        return time + unit.toString();
+        final String number = time == Math.rint(time) ? String.valueOf((long) time) : String.valueOf(time);
+        return number + unit;
     }
 
     /**

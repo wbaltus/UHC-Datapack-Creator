@@ -35,8 +35,7 @@ public abstract class TeamCommand implements MinecraftCommand {
                     modify(team).color(team.getTextColor())
             };
         } catch (Exception e) {
-            // Returns an empty array to prevent crashing, allowing logs to catch the error
-            return new MinecraftCommand[0];
+            throw new IllegalStateException("Team Error: Failed to build the setup commands. " + e.getMessage(), e);
         }
     }
 
@@ -203,12 +202,7 @@ public abstract class TeamCommand implements MinecraftCommand {
         }
 
         @Override public String generate() {
-            StringBuilder sb = new StringBuilder("team ").append(action).append(" ").append(team.name());
-            if (action.equals("add")) {
-                // Specified class TextComponent is not turned into a string here, but built.
-                sb.append(" ").append(team.getDisplayName().build());
-            }
-            return sb.toString();
+            return "team " + action + " " + team.name();
         }
     }
 

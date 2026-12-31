@@ -30,6 +30,8 @@ public interface ScoreboardObjectiveId {
 
     /** Technical objective used to drive sidebar timing animations and logic. */
     ScoreboardObjectiveId SIDEBAR_TIME = Internal.SIDEBAR_TIME;
+    /** Seconds since the start of the game, used to calculate {@link #REAL_TIME}. */
+    ScoreboardObjectiveId ELAPSED_TIME = Internal.ELAPSED_TIME;
 
     /** Standard health tracking for tab-list and nameplate displays. */
     ScoreboardObjectiveId HEARTS = Internal.HEARTS;
@@ -215,7 +217,7 @@ public interface ScoreboardObjectiveId {
      * Static registry of all core objectives used by the system.
      */
     enum Internal implements ScoreboardObjectiveId {
-        GAME_TIME, REAL_TIME, SIDEBAR_TIME, HEARTS, APPLES,
+        GAME_TIME, REAL_TIME, SIDEBAR_TIME, ELAPSED_TIME, HEARTS, APPLES,
         STONE, DIORITE, ANDESITE, GRANITE, DEEPSLATE, MINING,
         DEATHS, KILLS, TEMP_KILLS, IS_KILLER, RANK, MIN_HEALTH, DAMAGE_TAKEN,
         CP_SCORE, CP_HIGHSCORE, CONTROL_POINT, ON_CP, PREV_CP, DISPLAY_CP, COLOR_CP,

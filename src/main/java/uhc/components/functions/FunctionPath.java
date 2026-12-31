@@ -14,7 +14,7 @@ import java.util.Objects;
  * <b>Logic Branches:</b>
  * <ul>
  * <li><b>Static:</b> Standard functions (e.g., {@code init/load}).</li>
- * <li><b>Indexed:</b> Dynamically generated files (e.g., {@code startup/teams/team_random_1}).</li>
+ * <li><b>Indexed:</b> Dynamically generated files (e.g., {@code startup/teams/random_teams_1}).</li>
  * </ul>
  * </p>
  */
@@ -24,12 +24,6 @@ public interface FunctionPath extends FunctionName {
     // 1. CORE / MAIN GAME FLOW
     // =================================================================================
 
-    /** Logic for resetting all game values and scoreboards. */
-    FunctionPath RESET = Internal.RESET;
-    /** The 20-tick loop responsible for running main game logic. */
-    FunctionPath MAIN_LOOP = Internal.MAIN_LOOP;
-    /** A placeholder empty function for clearing schedule hooks. */
-    FunctionPath EMPTY = Internal.EMPTY;
 
     // =================================================================================
     // 2. INITIALIZATION ('init' folder)
@@ -39,8 +33,6 @@ public interface FunctionPath extends FunctionName {
     FunctionPath LOAD = Internal.LOAD;
     /** Standard initialization sequence for world settings. */
     FunctionPath INITIALIZE = Internal.INITIALIZE;
-    /** Setup logic for scoreboard objectives and global constants. */
-    FunctionPath INITIALIZATION = Internal.INITIALIZATION;
 
     // =================================================================================
     // 3. GAME STARTUP PROCEDURE ('startup' folder)
@@ -63,7 +55,9 @@ public interface FunctionPath extends FunctionName {
     /** Background logic for processing prediction results. */
     FunctionPath PREDICTIONS_LOOP = Internal.PREDICTIONS_LOOP;
     /** Base path for randomized team assignments. */
-    FunctionPath TEAM_RANDOM = Internal.TEAM_RANDOM;
+    FunctionPath RANDOM_TEAMS = Internal.RANDOM_TEAMS;
+    /** The teams that are made by the team generator. */
+    FunctionPath TEAMS = Internal.TEAMS;
 
     // Developer / Debug Tools
     /** Toggles developer-only administrative tools. */
@@ -227,6 +221,20 @@ public interface FunctionPath extends FunctionName {
     /** Logic for invincibility/God Mode. */
     FunctionPath GOD_MODE = Internal.GOD_MODE;
 
+    // Debug tools
+    /** Marks the player that runs it with the debug tag. */
+    FunctionPath DEBUG_GIVE = Internal.DEBUG_GIVE;
+    /** Removes the debug tag. */
+    FunctionPath DEBUG_REMOVE = Internal.DEBUG_REMOVE;
+
+    // Forming teams during the game
+    /** Puts two players on a new team. */
+    FunctionPath JOIN_TEAM = Internal.JOIN_TEAM;
+    /** Checks whether a player without a team is close enough to another one. */
+    FunctionPath UPDATE_PLAYER_DISTANCE = Internal.UPDATE_PLAYER_DISTANCE;
+    /** Announces that a player without a team has won. */
+    FunctionPath VICTORY_MESSAGE_SOLO = Internal.VICTORY_MESSAGE_SOLO;
+
     // --- ⚙️ Core Contract ---
 
     /**
@@ -245,7 +253,7 @@ public interface FunctionPath extends FunctionName {
 
     /**
      * Creates an indexed version of an existing FunctionPath.
-     * <p>Example: {@code indexed(TEAM_RANDOM, 1)} becomes {@code "startup/teams/team_random_1"}.</p>
+     * <p>Example: {@code indexed(RANDOM_TEAMS, 1)} becomes {@code "startup/teams/random_teams_1"}.</p>
      * @param base  The base function identifier; must not be null.
      * @param index The index number to append; must be non-negative.
      * @return A non-null {@link FunctionPath} representing the indexed file.
@@ -266,12 +274,11 @@ public interface FunctionPath extends FunctionName {
      * Internal enum containing the static definitions and their folder mapping.
      */
     enum Internal implements FunctionPath {
-        RESET, MAIN_LOOP, EMPTY,
-        LOAD("init"), INITIALIZE("init"), INITIALIZATION("init"),
+                LOAD("init"), INITIALIZE("init"),
         START_GAME("startup"), SPREAD_PLAYERS("startup"), GAME_STARTER("startup"),
         SURVIVAL_MODE("startup"), INTO_CALLS("startup"), START_POTIONS("startup"),
         PREDICTIONS("startup"), PREDICTIONS_LOOP("startup"),
-        TEAM_RANDOM("startup/teams"),
+        RANDOM_TEAMS("startup/teams"), TEAMS("startup/teams"),
         DEVELOPER_MODE("startup/developer"), DEVELOPER_POTION_CONTROL("startup/developer"), TIMER_DEVELOPER_20("startup/developer"),
         HANDLE_PLAYER_DEATH("death_handler"), RESPAWN_PLAYER("death_handler"), DISABLE_RESPAWN("death_handler"), DROP_PLAYER_HEADS("death_handler"),
         INITIATE_DEATHMATCH("game_end"), DEATH_MATCH("game_end"), TEAMS_ALIVE_CHECK("game_end"), TEAMS_HIGHSCORE_ALIVE_CHECK("game_end"),
@@ -289,7 +296,10 @@ public interface FunctionPath extends FunctionName {
         MESSAGES_PVP("display"), MESSAGES_ETERNAL_DAY("display"), MESSAGES_SCHEDULE_SINGLE("display"),
         VICTORY("display/victory"), VICTORY_MESSAGE_TRAITOR("display/victory"), VICTORY_MESSAGE("display/victory"),
         TIMER_MINUTE("display/timer"),
-        BATTLE_ROYALE("fun"), EQUIP_GEAR("fun"), GOD_MODE("fun");
+        BATTLE_ROYALE("fun"), EQUIP_GEAR("fun"), GOD_MODE("fun"),
+
+        DEBUG_GIVE("util/debug"), DEBUG_REMOVE("util/debug"),
+        JOIN_TEAM("team_creation"), UPDATE_PLAYER_DISTANCE("team_creation"), VICTORY_MESSAGE_SOLO("display/victory");
 
         /** * The pre-formatted folder path with a trailing slash. */
         private final String pathPrefix;

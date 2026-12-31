@@ -1,7 +1,7 @@
 package uhc.core;
 
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -18,7 +18,7 @@ public class Datapack {
      * Internal map storing all namespaces (e.g., "minecraft", "uhc_core_pack")
      * associated with this datapack, keyed by their string name.
      */
-    private final Map<String, Namespace> namespaces = new HashMap<>();
+    private final Map<String, Namespace> namespaces = new LinkedHashMap<>();
 
     /**
      * Constructs the main Datapack configuration container.
@@ -29,14 +29,6 @@ public class Datapack {
      */
     public Datapack() {
         // Initialization of the map is sufficient.
-    }
-
-    /**
-     * Retrieves the static pack format version number, as defined in {@code DatapackConfig}.
-     * * @return The required pack format version integer (e.g., 88).
-     */
-    public int getPackFormat() {
-        return DatapackConfig.PACK_FORMAT;
     }
 
     /**

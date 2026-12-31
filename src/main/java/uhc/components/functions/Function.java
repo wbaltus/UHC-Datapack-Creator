@@ -1,5 +1,6 @@
 package uhc.components.functions;
 
+import uhc.command.Comment;
 import uhc.command.MinecraftCommand;
 import uhc.core.DatapackComponent;
 import java.util.ArrayList;
@@ -134,6 +135,15 @@ public class Function implements DatapackComponent {
     }
 
     // --- ⚙️ Content Generation ---
+
+    /**
+     * Adds a line that Minecraft ignores.
+     *
+     * @param text the explanation for people that read the file.
+     */
+    public void addComment(String text) {
+        this.addLine(Comment.create(text));
+    }
 
     /**
      * Compiles all stored {@link MinecraftCommand} objects into a single string formatted for a {@code .mcfunction} file.

@@ -1,7 +1,7 @@
 package uhc.core;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Collections;
@@ -24,7 +24,7 @@ public class Namespace {
      * The value is a List because multiple files can belong to the same category
      * (e.g., many {@code .mcfunction} files all fall under the "function" category).
      */
-    private final Map<String, List<DatapackComponent>> componentsByCategory = new HashMap<>();
+    private final Map<String, List<DatapackComponent>> componentsByCategory = new LinkedHashMap<>();
 
     /**
      * Constructs a new namespace.

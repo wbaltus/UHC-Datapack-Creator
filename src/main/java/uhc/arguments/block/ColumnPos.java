@@ -69,6 +69,11 @@ public class ColumnPos {
         return new ColumnPos(relX, relZ);
     }
 
+    /** @return the column that contains a block. */
+    public static ColumnPos fromBlockPos(BlockPos pos) {
+        return new ColumnPos(pos.getX().format(), pos.getZ().format());
+    }
+
     /**
      * Validates a single coordinate string based on Minecraft command syntax rules for chunk coordinates.
      *

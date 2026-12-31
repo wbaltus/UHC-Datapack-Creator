@@ -2,93 +2,33 @@ package uhc.game.control_points;
 
 import uhc.core.Constants;
 
+import java.util.List;
+
 /**
- * ⚙️ **Control Point Configuration**
- * <p>
- * This static utility class serves as the central configuration hub for the
- * Control Point game mechanic. It defines the operational status, scoring
- * frequency, and the mathematical thresholds required for objective capture.
- * </p>
- * <p>
- * This class is designed to be immutable and non-instantiable, mirroring the
- * architecture of {@code DatapackConfig}.
- * </p>
+ * The rules of the control points.
  */
 public final class ControlPointConfig {
 
-    // --- 🟢 Status & Operational Mode ---
+    private ControlPointConfig() {}
 
-    /** * Global toggle for the Control Point system.
-     * <p>When set to {@code false}, all control point processing, HUD elements,
-     * and capture logic will be bypassed by the engine.</p>
-     */
-    public static final boolean ENABLED = true;
+    /** Points per second for a team on the first and second control point. Its size is the amount of control points. */
+    public static final List<Integer> ADD_RATES = List.of(2, 3);
 
-    /** * The specific logic mode currently active for control points.
-     * <ul>
-     * <li>{@code 0}: King of the Hill (Standard)</li>
-     * <li>{@code 1}: Conquest (Multiple occupancy)</li>
-     * </ul>
-     */
-    public static final int MODE = 0;
+    /** The amount of control points in a game. */
+    public static final int AMOUNT = ADD_RATES.size();
 
-    // --- 📊 Quantitative Parameters ---
+    /** Points for one minute on the first control point. */
+    public static final int SCORE_PER_MINUTE = Constants.minutesToSeconds(1) * ADD_RATES.get(0);
 
-    /** * The total number of active Control Points to be initialized and tracked
-     * during the game session.
-     */
-    public static final int AMOUNT = 2;
+    /** Score with which a team wins. */
+    public static final int MAX_SCORE = 20 * SCORE_PER_MINUTE;
 
-    /** * The standard progress score added per second to a Control Point when
-     * occupied by a valid player.
-     */
-    public static final int ADD_RATE = 2;
+    /** Score with which the second control point opens. */
+    public static final int SECOND_POINT_SCORE = 6 * SCORE_PER_MINUTE;
 
-    // --- 🎯 Capture Thresholds & Calculations ---
+    /** Distance from the beacon to the edge of a control point, in blocks. */
+    public static final int RADIUS = 6;
 
-    /** * The required duration, in minutes, for a player to achieve a 0% to 100%
-     * capture under standard conditions.
-     * <p>This field is private as it serves as a raw input for the
-     * {@link #MAX_SCORE} calculation.</p>
-     */
-    private static final int MINUTES_TO_CAPTURE = 20;
-
-    /** * The final score threshold required to successfully capture a Control Point.
-     * <p>Calculated dynamically using the engine's time constants:
-     * {@code minutesToSeconds(MINUTES_TO_CAPTURE) * ADD_RATE}.</p>
-     */
-    public static final int MAX_SCORE = calculateMaxScore();
-
-    // --- 🏗️ Constructor ---
-
-    /**
-     * Private constructor to prevent the instantiation of this utility class.
-     * <p>All configuration parameters must be accessed statically.</p>
-     * * @throws UnsupportedOperationException Always thrown to prevent instantiation.
-     */
-    private ControlPointConfig() {
-        try {
-            throw new UnsupportedOperationException("ControlPointConfig is a static utility class.");
-        } catch (Exception e) {
-            // Re-throwing as the required exception type for utility classes
-            throw new UnsupportedOperationException(e.getMessage());
-        }
-    }
-
-    // --- 🛠️ Internal Logic ---
-
-    /**
-     * Performs the initial calculation for the MAX_SCORE constant.
-     * <p>This method handles potential errors during the initialization of the
-     * static final field to ensure the class loads safely.</p>
-     * * @return The calculated maximum score or a safe default of 2400.
-     */
-    private static int calculateMaxScore() {
-        try {
-            return Constants.minutesToSeconds(MINUTES_TO_CAPTURE) * ADD_RATE;
-        } catch (Exception e) {
-            // Fallback value to prevent class loading failure (20 mins * 60s * 2 rate)
-            return 2400;
-        }
-    }
+    /** Highest block that is replaced by glass above a beacon. */
+    public static final int BEAM_HEIGHT = 257;
 }

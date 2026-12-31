@@ -145,12 +145,8 @@ public class PotionContentsComponent implements ItemComponent {
     public NBTTag toNbt() {
         String resKey = getId().getResourceLocation();
 
-        // Optimization: Mode A - Simple String (Standard vanilla-style potions)
-        if (potion != null && customColor == null && customName == null && customEffects.isEmpty()) {
-            return new StringTag(resKey, potion.getResourceLocation());
-        }
-
-        // Mode B - Detailed Compound (Custom brews or modified vanilla potions)
+        // Minecraft also accepts only the name of the potion, but always stores a compound.
+        // Selectors compare with what is stored, so the short form would never match.
         CompoundTag root = CompoundTag.create(resKey);
 
         if (potion != null) {

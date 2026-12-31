@@ -200,7 +200,7 @@ public class TextComponent {
     }
 
     public TextComponent append(TextComponent other) {
-        return append(other, false);
+        return append(other, true);
     }
 
     private void resetFormatting() {

@@ -92,17 +92,17 @@ public interface ClickEvent {
     // --- Implementations ---
 
     /** Implementation for opening URLs. */
-    record OpenUrl(@JsonProperty("value") String value) implements ClickEvent {
+    record OpenUrl(@JsonProperty("url") String value) implements ClickEvent {
         @Override public String getAction() { return "open_url"; }
     }
 
     /** Implementation for opening local files (Note: Restricted on most clients). */
-    record OpenFile(@JsonProperty("value") String value) implements ClickEvent {
+    record OpenFile(@JsonProperty("path") String value) implements ClickEvent {
         @Override public String getAction() { return "open_file"; }
     }
 
     /** Implementation for executing commands. */
-    record RunCommand(@JsonProperty("value") String value) implements ClickEvent {
+    record RunCommand(@JsonProperty("command") String value) implements ClickEvent {
         public RunCommand {
             Objects.requireNonNull(value, "Command string cannot be null.");
         }
@@ -110,7 +110,7 @@ public interface ClickEvent {
     }
 
     /** Implementation for suggesting commands in the chat bar. */
-    record SuggestCommand(@JsonProperty("value") String value) implements ClickEvent {
+    record SuggestCommand(@JsonProperty("command") String value) implements ClickEvent {
         public SuggestCommand {
             Objects.requireNonNull(value, "Suggestion string cannot be null.");
         }
@@ -118,7 +118,7 @@ public interface ClickEvent {
     }
 
     /** Implementation for book page navigation. */
-    record ChangePage(@JsonProperty("value") int value) implements ClickEvent {
+    record ChangePage(@JsonProperty("page") int value) implements ClickEvent {
         @Override public String getAction() { return "change_page"; }
     }
 
@@ -128,7 +128,7 @@ public interface ClickEvent {
     }
 
     /** Implementation for showing specific dialog identifiers. */
-    record ShowDialog(@JsonProperty("value") String value) implements ClickEvent {
+    record ShowDialog(@JsonProperty("dialog") String value) implements ClickEvent {
         @Override public String getAction() { return "show_dialog"; }
     }
 

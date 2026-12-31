@@ -69,7 +69,9 @@ public enum LootTableId {
 
         // Minecraft uses slashes for paths. We replace underscores in the enum name
         // to match the directory structure of loot tables.
-        String path = name().toLowerCase().replace("_", "/");
+        String path = name().toLowerCase();
+        // Vanilla tables are grouped in a folder: CHESTS_END_CITY_TREASURE -> chests/end_city_treasure
+        if (ns.equals(DatapackConfig.MINECRAFT_NAMESPACE)) path = path.replaceFirst("_", "/");
 
         return ns + ":" + path;
     }

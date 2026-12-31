@@ -54,6 +54,12 @@ public enum AttributeModifierId implements ResourceLocation {
     /** Base armor value provided by items or natural scaling. */
     BASE_ARMOR("base_armor"),
 
+    /** The armor bonus of an item that is made by this datapack. */
+    ARMOR("armor"),
+
+    /** The attack damage bonus of an item that is made by this datapack. */
+    ATTACK_DAMAGE("attack_damage"),
+
     /** Modifier for the body slot specifically (e.g., horse armor or custom gear). */
     ARMOR_BODY("armor.body"),
 

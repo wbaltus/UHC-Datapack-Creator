@@ -207,36 +207,4 @@ public class ScoreboardCommand implements MinecraftCommand {
     public String toString() {
         return generate();
     }
-
-    // --- 📦 Inner Utility ---
-
-    /**
-     * Static utility for bulk scoreboard operations.
-     */
-    public static final class Batch {
-
-        /**
-         * Compiles a list of initialization commands for all objectives in the registry.
-         * <p>This includes both 'add' commands and 'setdisplay' commands for sidebar objectives.</p>
-         * @return A non-null list of ScoreboardCommand instances.
-         * @throws RuntimeException if registration fails during the loop.
-         */
-        public static List<ScoreboardCommand> registerAll() {
-            final List<ScoreboardCommand> commands = new ArrayList<>();
-            try {
-                for (uhc.score.ScoreboardObjective obj : uhc.score.ScoreboardObjectives.ALL) {
-                    if (obj == null) continue;
-
-                    commands.add(ScoreboardCommand.addObjective(obj));
-
-                    if (obj.isDisplaySidebar()) {
-                        commands.add(ScoreboardCommand.setDisplay(DisplaySlot.SIDEBAR, obj.getId()));
-                    }
-                }
-            } catch (Exception e) {
-                throw new RuntimeException("CRITICAL: Failed to compile global objective registration batch.", e);
-            }
-            return commands;
-        }
-    }
 }

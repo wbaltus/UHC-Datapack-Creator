@@ -147,8 +147,7 @@ public class BossbarCommand implements MinecraftCommand {
             data.getStyle().ifPresent(s -> commands.add(BossbarCommand.set(barId).style(s)));
 
         } catch (Exception e) {
-            // Error Catching: Safety mechanism to return an empty sequence on data failure
-            return new ArrayList<>();
+            throw new IllegalStateException("Bossbar Error: Failed to build the setup commands. " + e.getMessage(), e);
         }
         return commands;
     }
@@ -251,8 +250,7 @@ public class BossbarCommand implements MinecraftCommand {
 
             return sb.toString().trim();
         } catch (Exception e) {
-            // Error Catching: Fallback to a safe command to prevent syntax errors
-            return "bossbar list";
+            throw new IllegalStateException("Bossbar Error: Failed to generate '" + action + "'. " + e.getMessage(), e);
         }
     }
 

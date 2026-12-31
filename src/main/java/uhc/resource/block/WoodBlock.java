@@ -100,7 +100,7 @@ public enum WoodBlock {
      * @return A fully qualified and validated {@link BlockIdentifier}.
      * @throws NullPointerException if the provided {@code type} is null.
      */
-    public BlockIdentifier withWoodType(WoodType type) {
+    public DynamicBlock withWoodType(WoodType type) {
         Objects.requireNonNull(type, "WoodType cannot be null for a WoodBlock template.");
 
         // Convert enum constant name (e.g., STRIPPED_LOG) to path part (stripped_log)

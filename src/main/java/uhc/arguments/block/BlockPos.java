@@ -179,6 +179,11 @@ public class BlockPos {
 
     // --- ⚙️ Calculation & Logic ---
 
+    /** @return a position in the same column, at another height. */
+    public BlockPos atHeight(int height) {
+        return BlockPos.create().x(x).y(AbsoluteCoordinate.create(height)).z(z);
+    }
+
     /**
      * Calculates a new Absolute BlockPos by adding integer offsets to existing absolute coordinates.
      * <p>

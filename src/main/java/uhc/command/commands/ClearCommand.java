@@ -15,7 +15,7 @@ import uhc.command.MinecraftCommand;
 public class ClearCommand implements MinecraftCommand {
     private Entity targets;
     private ItemPredicate item;
-    private int maxCount;
+    private Integer maxCount;
 
     private ClearCommand() {}
 
@@ -75,30 +75,20 @@ public class ClearCommand implements MinecraftCommand {
 
                 // Only append maxCount if it's explicitly set.
                 // Note: Minecraft accepts 0 as a valid count for querying.
-                if (maxCount >= 0 && hasSetMaxCount()) {
+                if (maxCount != null) {
                     sb.append(" ").append(maxCount);
                 }
-            } else if (maxCount > 0) {
+            } else if (maxCount != null) {
                 // Error Catching: Minecraft does not allow 'clear <target> <maxCount>'
                 // without an item predicate in between.
                 throw new IllegalStateException("Cannot specify maxCount without specifying an item predicate first.");
             }
-        } else if (item != null || maxCount > 0) {
+        } else if (item != null || maxCount != null) {
             // Error Catching: Cannot clear specific items without a target.
             throw new IllegalStateException("Targets must be specified if an item or maxCount is provided.");
         }
 
         return sb.toString();
-    }
-
-    /**
-     * Internal helper to determine if maxCount was actually intended to be used.
-     * Since 'int' defaults to 0, we distinguish between a default 0 and an intended 0.
-     */
-    private boolean hasSetMaxCount() {
-        // In a production environment, you might use an Integer object to check for null,
-        // but since names cannot change, we assume > 0 or specific logic.
-        return maxCount > 0 || (item != null && maxCount == 0);
     }
 
     @Override

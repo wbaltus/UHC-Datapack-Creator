@@ -48,7 +48,7 @@ public final class DynamicBlock implements BlockIdentifier, ItemResource {
      * @return A validated {@link BlockIdentifier} instance.
      * @throws NullPointerException if color or block template is null.
      */
-    public static BlockIdentifier color(DyeColor color, ColorableBlock block) {
+    public static DynamicBlock color(DyeColor color, ColorableBlock block) {
         Objects.requireNonNull(color, "DyeColor cannot be null.");
         Objects.requireNonNull(block, "ColorableBlock template cannot be null.");
 
@@ -65,7 +65,7 @@ public final class DynamicBlock implements BlockIdentifier, ItemResource {
      * @return A validated {@link BlockIdentifier} instance.
      * @throws NullPointerException if wood or block template is null.
      */
-    public static BlockIdentifier wood(WoodType wood, WoodBlock block) {
+    public static DynamicBlock wood(WoodType wood, WoodBlock block) {
         Objects.requireNonNull(wood, "WoodType cannot be null.");
         Objects.requireNonNull(block, "WoodBlock template cannot be null.");
 
@@ -83,7 +83,7 @@ public final class DynamicBlock implements BlockIdentifier, ItemResource {
      * @return A validated {@link BlockIdentifier} instance.
      * @throws NullPointerException if namespace or path is null.
      */
-    public static BlockIdentifier custom(String namespace, String path) {
+    public static DynamicBlock custom(String namespace, String path) {
         return new DynamicBlock(namespace, path);
     }
 

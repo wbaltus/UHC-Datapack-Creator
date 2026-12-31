@@ -33,6 +33,9 @@ public enum EnchantmentId implements ResourceLocation {
     /** Causes tridents to return to the thrower. Maps to {@code minecraft:loyalty}. */
     LOYALTY,
 
+    /** Shortens the time until something bites while fishing. */
+    LURE,
+
     /** Increases bow damage. Maps to {@code minecraft:power}. */
     POWER,
 

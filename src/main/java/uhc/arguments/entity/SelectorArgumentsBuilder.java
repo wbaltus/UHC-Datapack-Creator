@@ -1,5 +1,6 @@
 package uhc.arguments.entity;
 
+import uhc.score.Range;
 import uhc.data.nbt.BuildableNBT;
 import uhc.data.nbt.tags.CompoundTag;
 import uhc.data.nbt.util.TagConverter;
@@ -9,8 +10,10 @@ import uhc.resource.gameplay.GameModeId;
 import uhc.score.ScoreboardObjectiveId;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.Objects;
 
 /**
@@ -33,6 +36,9 @@ public class SelectorArgumentsBuilder {
      * Arguments are stored in the order they are added.
      */
     private final List<String> arguments = new ArrayList<>();
+
+    /** All scores together, because Minecraft allows the {@code scores} argument only once. */
+    private final Map<ScoreboardObjectiveId, Object> requiredScores = new LinkedHashMap<>();
 
     // --- 🏗️ Constructors & Factories ---
 
@@ -289,20 +295,12 @@ public class SelectorArgumentsBuilder {
         if (scores == null || scores.isEmpty()) {
             throw new IllegalArgumentException("Selector Error: Scores map cannot be null or empty.");
         }
-        try {
-            StringBuilder sb = new StringBuilder("scores={");
-            boolean first = true;
-            for (var entry : scores.entrySet()) {
-                if (!first) sb.append(",");
-                sb.append(entry.getKey()).append("=").append(entry.getValue());
-                first = false;
-            }
-            sb.append("}");
-            arguments.add(sb.toString());
-            return this;
-        } catch (Exception e) {
-            throw new RuntimeException("Selector Error: Failed to build score block.", e);
-        }
+        requiredScores.putAll(scores);
+        arguments.removeIf(argument -> argument.startsWith("scores={"));
+        arguments.add(requiredScores.entrySet().stream()
+                .map(entry -> entry.getKey() + "=" + entry.getValue())
+                .collect(Collectors.joining(",", "scores={", "}")));
+        return this;
     }
 
     // --- 📦 Technical Arguments ---
@@ -339,5 +337,22 @@ public class SelectorArgumentsBuilder {
     public String build() {
         if (arguments.isEmpty()) return "";
         return "[" + String.join(",", arguments) + "]";
+    }
+
+    /** Matches one score with an exact value. */
+    public SelectorArgumentsBuilder score(ScoreboardObjectiveId objective, int value) {
+        return score(objective, Range.exact(value));
+    }
+
+    /** Matches one score with a range of values. */
+    public SelectorArgumentsBuilder score(ScoreboardObjectiveId objective, Range range) {
+        return scores(Map.of(objective, range));
+    }
+
+    /** Sets the order in which entities are picked when a limit is used. */
+    public SelectorArgumentsBuilder sort(SortOrder order) {
+        Objects.requireNonNull(order, "Selector Error: SortOrder cannot be null.");
+        this.arguments.add("sort=" + order);
+        return this;
     }
 }

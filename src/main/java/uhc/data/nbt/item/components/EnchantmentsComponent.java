@@ -7,7 +7,7 @@ import uhc.data.nbt.tags.IntTag;
 import uhc.resource.enchantment.EnchantmentId;
 import uhc.resource.item.components.ComponentId;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
@@ -28,7 +28,7 @@ public class EnchantmentsComponent implements ItemComponent {
     // --- ⚙️ State & Fields ---
 
     /** * Internal map of enchantment resource locations and their integer levels. */
-    private final Map<String, Integer> enchantments = new HashMap<>();
+    private final Map<String, Integer> enchantments = new LinkedHashMap<>();
 
     /** * Determines if the enchantment list is rendered in the client's item tooltip.
      * Defaults to {@code true}.

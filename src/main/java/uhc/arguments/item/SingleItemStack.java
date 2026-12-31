@@ -160,12 +160,12 @@ public class SingleItemStack {
                 try {
                     var componentData = component.toNbt();
                     if (componentData != null) {
+                        componentData.setName(component.getId().getResourceLocation());
                         componentsMap.put(componentData);
                         addedAny = true;
                     }
                 } catch (Exception e) {
-                    // Critical Catch: Prevents one bad component implementation from
-                    // failing the whole stack serialization.
+                    throw new IllegalStateException("Item Error: Failed to add component " + component.getId() + ".", e);
                 }
             }
 

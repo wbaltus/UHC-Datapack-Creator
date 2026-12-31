@@ -1,32 +1,47 @@
 package uhc.functions.startup;
 
-import Enums.*;
-import HelperClasses.BossBar;
-import HelperClasses.Execute;
-import HelperClasses.Team;
-import controlpoints.ControlPoint;
 import uhc.arguments.block.Block;
 import uhc.arguments.data.DataPath;
 import uhc.arguments.entity.Entity;
-import uhc.arguments.entity.SelectorArgumentsBuilder;
 import uhc.arguments.entity.TargetSelector;
 import uhc.arguments.item.SingleItemStack;
 import uhc.arguments.time.VariableGameTime;
-import uhc.command.commands.*;
+import uhc.command.commands.AttributeCommand;
+import uhc.command.commands.BossbarCommand;
+import uhc.command.commands.DataCommand;
+import uhc.command.commands.EffectCommand;
+import uhc.command.commands.ExecuteCommand;
+import uhc.command.commands.ForceLoadCommand;
+import uhc.command.commands.GameModeCommand;
+import uhc.command.commands.GameRuleCommand;
+import uhc.command.commands.KillCommand;
+import uhc.command.commands.ScoreboardCommand;
+import uhc.command.commands.SetBlockCommand;
+import uhc.command.commands.SummonCommand;
+import uhc.command.commands.TagCommand;
+import uhc.command.commands.TeamCommand;
+import uhc.command.commands.TimeCommand;
+import uhc.command.commands.WorldBorderCommand;
 import uhc.components.functions.Function;
 import uhc.components.functions.FunctionPath;
-import uhc.core.Constants;
-import uhc.core.Datapack;
-import uhc.core.Namespace;
-import uhc.game.team.TeamData;
-import uhc.game.team.TeamRegistry;
-import uhc.game.world.WorldData;
 import uhc.data.nbt.blockentity.JukeboxNBT;
 import uhc.data.nbt.blockentity.state.HasRecordState;
 import uhc.data.nbt.entity.other.MarkerNBT;
-import uhc.functions.DatapackFunction;
+import uhc.functions.GeneratedFunction;
+import uhc.game.GameOptions;
+import uhc.game.GameRules;
+import uhc.game.GameSession;
+import uhc.game.bossbar.BossbarData;
+import uhc.game.control_points.ControlPointConfig;
+import uhc.game.control_points.ControlPointData;
+import uhc.game.control_points.ControlPointRegistry;
+import uhc.game.control_points.Perk;
+import uhc.game.team.TeamData;
+import uhc.game.team.TeamRegistry;
+import uhc.game.world.WorldData;
 import uhc.resource.attribute.AttributeId;
 import uhc.resource.block.BlockId;
+import uhc.resource.color.BossbarColor;
 import uhc.resource.data.DataPathId;
 import uhc.resource.entity.EntityId;
 import uhc.resource.gameplay.GameModeId;
@@ -37,285 +52,162 @@ import uhc.resource.world.DimensionId;
 import uhc.score.ScoreboardObjectiveId;
 import uhc.text.TextComponent;
 
-import java.util.Objects;
+import static uhc.core.Constants.admin;
+import static uhc.core.Constants.minutesToSeconds;
+import static uhc.functions.support.Entities.args;
+import static uhc.functions.support.Entities.entity;
+import static uhc.functions.support.Entities.everyone;
+import static uhc.functions.support.Entities.self;
 
 /**
- * 📄 **Empty Function Template**
- * <p>
- * A boilerplate implementation of the {@link DatapackFunction} contract.
- * This class serves as a blueprint for creating new functional modules
- * within the Minecraft Datapack.
- * </p>
- * <p>
- * <b>Usage:</b>
- * 1. Clone this class.
- * 2. Define a unique {@link FunctionPath}.
- * 3. Implement custom logic using {@code this.addSafeLine()}.
- * </p>
+ * Resets everything of a previous game, so that a new game can be prepared.
  */
-public class DeveloperModeFunction implements DatapackFunction {
+public class DeveloperModeFunction extends GeneratedFunction {
 
-    // --- 📄 Constant Fields ---
+    /** Minutes until the first night, shown in the sidebar. */
+    private static final int NIGHT_MINUTES = 10;
 
-    /** * The descriptive title utilized for generating the standardized header
-     * at the beginning of the {@code .mcfunction} file.
-     */
-    private static final String FUNCTION_TITLE = "Template Function Title";
+    public DeveloperModeFunction() {
+        super(FunctionPath.DEVELOPER_MODE, "Startup: Developer Mode");
+    }
 
-    // --- 🏗️ Registration Lifecycle ---
-
-    /**
-     * Executes the registration of the function logic into the provided namespace.
-     * <p>
-     * <b>Process:</b>
-     * <ol>
-     * <li>Validates infrastructure components (Datapack, Namespace).</li>
-     * <li>Initializes the {@link Function} component via the registry path.</li>
-     * <li>Injects documentation headers and command lines.</li>
-     * <li>Persists the finalized component into the Namespace.</li>
-     * </ol>
-     * </p>
-     *
-     * @param datapack  The master {@link Datapack} instance used for cross-reference (non-null).
-     * @param namespace The target {@link Namespace} where the resulting file will reside (non-null).
-     * @throws NullPointerException if {@code datapack}, {@code namespace}, or the internal {@code path} is null.
-     * @throws RuntimeException     if assembly logic fails during the line-injection phase or registration.
-     */
     @Override
-    public void register(Datapack datapack, Namespace namespace) {
+    protected void build(Function function) {
+        resetWorld(function);
+        resetPlayers(function);
+        startPreparation(function);
+        if (GameOptions.CARE_PACKAGES) {
+            function.addComment("Care packages");
+            setSidebarTime(function, "CarePackages", GameRules.CARE_PACKAGE_MINUTES);
+            function.addLine(TagCommand.remove(admin, EntityTag.CARE_PACKAGES_DROPPED));
+        }
+        if (GameOptions.CONTROL_POINTS) {
+            resetControlPoints(function);
+        }
+        if (GameOptions.TRAITOR_FACTION) {
+            function.addComment("Traitors");
+            setSidebarTime(function, "TraitorFaction", GameRules.TRAITOR_MINUTES);
+            function.addLine(TagCommand.remove(everyone(), EntityTag.TRAITOR));
+            function.addLine(TagCommand.remove(everyone(), EntityTag.DONT_MAKE_TRAITOR));
+            function.addLine(TagCommand.remove(admin, EntityTag.TRAITORS_ASSIGNED));
+        }
+        if (GameOptions.TEAM_CREATION_IN_GAME) {
+            function.addLine(ScoreboardCommand.setScore(everyone(), ScoreboardObjectiveId.IS_KILLER, 0));
+        }
+    }
 
-        // --- 📂 1. Primary Parameter Validation ---
-        Objects.requireNonNull(datapack, "Function Registration Error: The Datapack container must not be null.");
-        Objects.requireNonNull(namespace, "Function Registration Error: The target Namespace must not be null.");
+    private void resetWorld(Function function) {
+        function.addComment("The admin entity, which holds the scores of the game");
+        function.addLine(ForceLoadCommand.remove(WorldData.SPAWN_COLUMN));
+        function.addLine(ForceLoadCommand.add(WorldData.SPAWN_COLUMN));
+        function.addLine(KillCommand.targets(admin));
+        function.addLine(SummonCommand.entity(EntityId.MARKER, WorldData.SPAWN_BOTTOM,
+                MarkerNBT.create().customName(TextComponent.text("Admin"))));
 
-        // --- 📂 2. Function Path & Component Initialization ---
-        // Change FunctionPath.EMPTY to the specific enum entry relevant to your feature.
-        final FunctionPath path = Objects.requireNonNull(FunctionPath.DEVELOPER_MODE,
-                "Registry Error: The provided FunctionPath is not defined or is null in the system registry.");
+        function.addComment("World");
+        function.addLine(TimeCommand.set(VariableGameTime.tick(0)));
+        function.addLine(GameRuleCommand.set(GameRuleId.COMMAND_BLOCK_OUTPUT, true));
+        function.addLine(GameRuleCommand.set(GameRuleId.ADVANCE_TIME, false));
+        function.addLine(GameRuleCommand.set(GameRuleId.KEEP_INVENTORY, true));
+        function.addLine(GameRuleCommand.set(GameRuleId.SPAWN_MOBS, false));
+        function.addLine(GameRuleCommand.set(GameRuleId.BLOCK_DROPS, false));
+        function.addLine(GameRuleCommand.set(GameRuleId.DROWNING_DAMAGE, false));
+        function.addLine(GameRuleCommand.set(GameRuleId.FALL_DAMAGE, false));
+        function.addLine(GameRuleCommand.set(GameRuleId.FIRE_DAMAGE, false));
+        function.addLine(GameRuleCommand.set(GameRuleId.SEND_COMMAND_FEEDBACK, true));
+        function.addLine(GameRuleCommand.set(GameRuleId.IMMEDIATE_RESPAWN, true));
+        function.addLine(GameRuleCommand.set(GameRuleId.RAIDS, false));
+        function.addLine(GameRuleCommand.set(GameRuleId.SPAWN_PHANTOMS, false));
+        function.addLine(WorldBorderCommand.set(WorldData.getWorldDiameter()));
+        function.addLine(ExecuteCommand.create().in(DimensionId.OVERWORLD)
+                .run(SetBlockCommand.create(GameSession.current().getStartPosition(),
+                        Block.create(BlockId.JUKEBOX)
+                                .withState(HasRecordState.of(true))
+                                .withData(JukeboxNBT.create()
+                                        .recordItem(SingleItemStack.create(ItemId.MUSIC_DISC_STAL, 1))))));
+    }
 
-        final Function currentFunction = new Function(path);
+    private void resetPlayers(Function function) {
+        function.addComment("Scores");
+        function.addLine(ScoreboardCommand.reset(Entity.ofSelector(TargetSelector.ALL_ENTITIES)));
+        function.addLine(ScoreboardCommand.setScore(admin, ScoreboardObjectiveId.MIN_HEALTH, 20));
+        function.addLine(ScoreboardCommand.setScore(admin, ScoreboardObjectiveId.VICTORY, 1));
+        for (int i = 0; i < 4; i++) {
+            function.addLine(ExecuteCommand.create().as(everyone())
+                    .storeResultScore(self(), ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.COLLAR_CHECK, i))
+                    .run(DataCommand.get(self(), DataPath.createWithIndex(DataPathId.UUID, i))));
+        }
+        function.addLine(call(FunctionPath.DISPLAY_RANK));
+        setSidebarTime(function, "NightTime", NIGHT_MINUTES);
 
-        // --- ⚔️ 3. Command & Comment Assembly Logic ---
-        try {
-            // A. Inject Standardized Header Block
-            // This inherited method ensures uniform documentation across all files.
-            this.appendStandardHeader(currentFunction, FUNCTION_TITLE);
+        function.addComment("Tags");
+        function.addLine(TagCommand.remove(everyone(), EntityTag.IRON_MAN_CANDIDATE));
+        function.addLine(TagCommand.remove(everyone(), EntityTag.IRON_MAN));
+        function.addLine(TagCommand.remove(everyone(), EntityTag.RESPAWN));
+        function.addLine(TagCommand.remove(admin, EntityTag.RESPAWN_DISABLED));
+        function.addLine(TagCommand.remove(admin, EntityTag.GAME_STARTED));
 
-            // B. Inject Informational Documentation
-            // Using addSafeLine ensures strings are automatically converted to # Comments.
-            this.addSafeLine(currentFunction, "Core Logic: [Describe the primary purpose here]");
+        function.addComment("Teams and attributes");
+        for (TeamData team : TeamRegistry.ALL) {
+            function.addLine(TeamCommand.empty(team));
+        }
+        function.addLine(ExecuteCommand.create().as(everyone())
+                .run(AttributeCommand.setBase(self(), AttributeId.SCALE, 1)));
+        function.addLine(ExecuteCommand.create().as(everyone())
+                .run(AttributeCommand.setBase(self(), AttributeId.WAYPOINT_TRANSMIT_RANGE, 0)));
+    }
 
-            // C. Inject Executable Logic
-            // Placeholder for MinecraftCommand objects or further documentation strings.
-            // Example: this.addSafeLine(currentFunction, ScoreboardCommand.players().target(...)...);
-            // Recreate forceload
-            currentFunction.addLine(ForceLoadCommand.remove(WorldData.spawnColumn));
-            currentFunction.addLine(ForceLoadCommand.add(WorldData.spawnColumn));
+    private void startPreparation(Function function) {
+        function.addComment("Prepare the next game");
+        function.addLine(GameModeCommand.of(GameModeId.CREATIVE, self()));
+        function.addLine(call(FunctionPath.CLEAR_SCHEDULE));
+        function.addLine(EffectCommand.clear(everyone()));
+        function.addLine(call(FunctionPath.START_POTIONS));
+        function.addLine(call(FunctionPath.TIMER_DEVELOPER_20));
+    }
 
-            // Create marker entity
-            currentFunction.addLine(KillCommand.targets(Constants.admin));
-            currentFunction.addLine(SummonCommand.entity(EntityId.MARKER,
-                    WorldData.spawnBottom,
-                    MarkerNBT.create()
-                            .customName(TextComponent.text("Admin"))));
-
-            // Set time
-            currentFunction.addLine(TimeCommand.set(VariableGameTime.create(0)));
-
-            // Set gamerules
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.COMMAND_BLOCK_OUTPUT, true));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.DO_DAYLIGHT_CYCLE, false));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.KEEP_INVENTORY, true));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.DO_MOB_SPAWNING, false));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.DO_TILE_DROPS, false));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.DROWNING_DAMAGE, false));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.FALL_DAMAGE, false));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.FIRE_DAMAGE, false));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.SEND_COMMAND_FEEDBACK, true));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.DO_IMMEDIATE_RESPAWN, true));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.DISABLE_RAIDS, true));
-            currentFunction.addLine(GameRuleCommand.set(GameRuleId.DO_INSOMNIA, false));
-
-            // Reset scores of all entities
-            currentFunction.addLine(ScoreboardCommand.reset(Entity.ofSelector(TargetSelector.ALL_ENTITIES)));
-            currentFunction.addLine(ScoreboardCommand.setScore(Constants.admin, ScoreboardObjectiveId.MIN_HEALTH, 20));
-            currentFunction.addLine(ScoreboardCommand.setScore(Constants.admin, ScoreboardObjectiveId.VICTORY, 1));
-
-            // Get all player UUIDs
-            for (int i = 0; i < 4; i++) {
-                currentFunction.addLine(ExecuteCommand.create()
-                        .as(Entity.ofSelector(TargetSelector.ALL_PLAYERS))
-                        .storeResultScore(Entity.ofSelector(TargetSelector.SENDER), ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.COLLAR_CHECK, i))
-                        .run(DataCommand.get(Entity.ofSelector(TargetSelector.SENDER), DataPath.createWithIndex(DataPathId.UUID, i))));
-            }
-
-            // Create jukebox at 0,0
-            currentFunction.addLine(ExecuteCommand.create()
-                    .in(DimensionId.OVERWORLD)
-                    .run(SetBlockCommand.create(WorldData.spawnBlock,
-                            Block.create(BlockId.JUKEBOX)
-                                    .withState(HasRecordState.of(true))
-                                    .withData(JukeboxNBT.create()
-                                            .recordItem(SingleItemStack.create(ItemId.MUSIC_DISC_STAL, 1))))));
-
-            // Remove tags
-            currentFunction.addLine(TagCommand.remove(Entity.ofSelector(TargetSelector.ALL_PLAYERS), EntityTag.RESPAWN_DISABLED));
-            currentFunction.addLine(TagCommand.remove(Entity.ofSelector(TargetSelector.ALL_PLAYERS), EntityTag.IRON_MAN_CANDIDATE));
-            currentFunction.addLine(TagCommand.remove(Entity.ofSelector(TargetSelector.ALL_PLAYERS), EntityTag.IRON_MAN));
-            currentFunction.addLine(TagCommand.remove(Entity.ofSelector(TargetSelector.ALL_PLAYERS), EntityTag.RESPAWN));
-            currentFunction.addLine(TagCommand.remove(Constants.admin, EntityTag.GAME_STARTED));
-
-            // Set world border
-            currentFunction.addLine(WorldBorderCommand.set(WorldData.getWorldDiameter()));
-
-            // Display ranks
-            currentFunction.addLine(FunctionCommand.of(FunctionPath.DISPLAY_RANK));
-
-            // Set time dummy scoreboard entries
-            currentFunction.addLine(ScoreboardCommand.setScore(Entity.ofName("NightTime"), ScoreboardObjectiveId.REAL_TIME, 600));
-
-            // Reset teams & solos
+    private void resetControlPoints(Function function) {
+        function.addComment("Control points");
+        for (int i = 1; i <= ControlPointConfig.AMOUNT; i++) {
             for (TeamData team : TeamRegistry.ALL) {
-                currentFunction.addLine(TeamCommand.empty(team));
+                function.addLine(ScoreboardCommand.setScore(team.scoreHolder(), ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.ON_CP, i), 0));
+                function.addLine(ScoreboardCommand.setScore(team.scoreHolder(), ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.PREV_CP, i), 0));
+                function.addLine(ScoreboardCommand.reset(team.entity(), ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.CONTROL_POINT, i)));
             }
-
-            // Reset player attributes
-            currentFunction.addLine(ExecuteCommand.create()
-                    .as(Entity.ofSelector(TargetSelector.ALL_PLAYERS))
-                    .run(AttributeCommand.setBase(
-                            Entity.ofSelector(TargetSelector.SENDER),
-                            AttributeId.SCALE,
-                            1)));
-            currentFunction.addLine(ExecuteCommand.create()
-                    .as(Entity.ofSelector(TargetSelector.ALL_PLAYERS))
-                    .run(AttributeCommand.setBase(
-                            Entity.ofSelector(TargetSelector.SENDER),
-                            AttributeId.WAYPOINT_TRANSMIT_RANGE,
-                            0)));
-
-            // Set gamemode of player executing the command to creative
-            currentFunction.addLine(GameModeCommand.of(GameModeId.CREATIVE,
-                    Entity.ofSelector(TargetSelector.SENDER)));
-
-            // Clear scheduled commands
-            currentFunction.addLine(Schedule.callFunction(FileName.clear_schedule));
-
-            // Clear all player effects
-            currentFunction.addLine(EffectCommand.clear(Entity.ofSelector(TargetSelector.ALL_PLAYERS)));
-
-            // Give admin start potions
-            currentFunction.addLine(Schedule.callFunction(FileName.start_potions));
-
-            // Start timers
-            currentFunction.addLine(Schedule.callFunction(FileName.timer_developer_20));
-
-            // Care Packages
-            if (OperationMode.carePackages) {
-                // Set scoreboard dummies
-                currentFunction.addLine(scoreboard.Set("CarePackages", getObjectiveByName(Objective.Time), 1200));
-
-                // Remove tags
-                currentFunction.addLine(TagCommand.remove(Constant.admin, EntityTag.CARE_PACKAGES_DROPPED)
-                        .generate());
-            }
-
-            // Control Point
-            if (OperationMode.controlPoints) {
-                // Reset scoreboard objectives
-                for (int i = 1; i < controlPoints.size() + 1; i++) {
-                    for (Team team : teams) {
-                        currentFunction.addLine(scoreboard.Set(team.getName(), getObjectiveByName(Objective.OnCP.extendName(i)), 0));
-                        currentFunction.addLine(scoreboard.Set(team.getName(), getObjectiveByName(Objective.PrevCP.extendName(i)), 0));
-                        currentFunction.addLine(scoreboard.Reset(team.getPlayerColor(), getObjectiveByName(Objective.ControlPoint.extendName(i))));
-                    }
-                    currentFunction.addLine(scoreboard.Set(Constant.adminOld, Objective.DisplayCP.extendName(i), 0));
-                    currentFunction.addLine(scoreboard.Set(Constant.adminOld, Objective.ColorCP.extendName(i), -1));
-                    currentFunction.addLine(scoreboard.Set("@a", Objective.ReceivedPerk, 0));
-                }
-                currentFunction.addLine(scoreboard.Reset("Solo", getObjectiveByName(Objective.CPScore)));
-                for (Team t : teams) {
-                    currentFunction.addLine(scoreboard.Reset(t.getPlayerColor(), getObjectiveByName(Objective.CPScore)));
-                    currentFunction.addLine(t.joinTeam(t.getPlayerColor()));
-                }
-
-                // Set scoreboard dummies
-                currentFunction.addLine(scoreboard.Set("Perk1", getObjectiveByName(Objective.CPScore), 3 * singleton.getMinToCPScore()));
-                currentFunction.addLine(scoreboard.Set("Perk2", getObjectiveByName(Objective.CPScore), 6 * singleton.getMinToCPScore()));
-                currentFunction.addLine(scoreboard.Set("Perk3", getObjectiveByName(Objective.CPScore), 12 * singleton.getMinToCPScore()));
-                currentFunction.addLine(scoreboard.Set("Perk4", getObjectiveByName(Objective.CPScore), 15 * singleton.getMinToCPScore()));
-                currentFunction.addLine(scoreboard.Set("TimeVictory", getObjectiveByName(Objective.CPScore), 20 * singleton.getMinToCPScore()));
-                currentFunction.addLine(scoreboard.Set("ControlPoints", getObjectiveByName(Objective.Time), 1800));
-
-                // Remove tags
-                currentFunction.addLine(TagCommand.remove(Constant.admin, EntityTag.indexed(EntityTag.CONTROL_POINT_ENABLED, 1))
-                        .generate());
-                currentFunction.addLine(TagCommand.remove(Constant.admin, EntityTag.indexed(EntityTag.CONTROL_POINT_ENABLED, 2))
-                        .generate());
-                currentFunction.addLine(TagCommand.remove(Constant.admin, EntityTag.CONTROL_POINT_CAPTURED)
-                        .generate());
-
-                // Spawn new Control Points
-                currentFunction.addLine(Schedule.callFunction(FileName.spawn_control_points));
-
-                // Reset bossbars
-                BossBar bossBarCp1 = getBossbarByName("cp1");
-                BossBar bossBarCp2 = getBossbarByName("cp2");
-                currentFunction.addLine(bossBarCp1.setColor(BossBarColor.white));
-                currentFunction.addLine(bossBarCp1.setVisible(false));
-                currentFunction.addLine(bossBarCp1.setPlayers("@a"));
-                currentFunction.addLine(bossBarCp1.setTitle(controlPoints.get(0).getName() + ": " + controlPoints.get(0).getCoordinate().getX() + ", " + controlPoints.get(0).getCoordinate().getY() + ", " + controlPoints.get(0).getCoordinate().getZ() + " (" + controlPoints.get(0).getCoordinate().getDimensionName() + ")"));
-                currentFunction.addLine(bossBarCp1.setValue(0));
-                currentFunction.addLine(bossBarCp2.setColor(BossBarColor.white));
-                currentFunction.addLine(bossBarCp2.setVisible(false));
-                currentFunction.addLine(bossBarCp2.setPlayers("@a"));
-                currentFunction.addLine(bossBarCp2.setTitle(controlPoints.get(1).getName() + " soon: " + controlPoints.get(1).getCoordinate().getX() + ", " + controlPoints.get(1).getCoordinate().getY() + ", " + controlPoints.get(1).getCoordinate().getZ() + " (" + controlPoints.get(1).getCoordinate().getDimensionName() + ")"));
-                currentFunction.addLine(bossBarCp2.setValue(0));
-
-                // Kill waypoints
-                for (ControlPoint controlPoint : controlPoints) {
-                    currentFunction.addLine(KillCommand.targets(Entity.ofSelector(
-                            TargetSelector.NEAREST_ENTITY,
-                            SelectorArgumentsBuilder.create()
-                                    .tag(controlPoint.getName()))));
-                }
-            }
-
-            // Traitor Faction
-            if (OperationMode.traitorFaction) {
-                // Set scoreboard dummies
-                currentFunction.addLine(scoreboard.Set("TraitorFaction", getObjectiveByName(Objective.Time), 2400));
-
-                // Remove tags
-                currentFunction.addLine(TagCommand.remove(Entity.ofSelector(TargetSelector.ALL_PLAYERS), EntityTag.TRAITOR)
-                        .generate());
-                currentFunction.addLine(TagCommand.remove(Entity.ofSelector(TargetSelector.ALL_PLAYERS), EntityTag.DONT_MAKE_TRAITOR)
-                        .generate());
-                currentFunction.addLine(TagCommand.remove(Constant.admin, EntityTag.TRAITORS_ASSIGNED)
-                        .generate());
-            }
-
-            // In-game team creation
-            if (OperationMode.teamCreationInGame) {
-                // Reset scoreboard objectives
-                currentFunction.addLine(scoreboard.Set("@a", Objective.IsKiller, 0));
-            }
-
-            // D. Structural Formatting
-            // Appends a blank line for visual scannability in the output file.
-            this.addSafeLine(currentFunction, "");
-
-        } catch (Exception e) {
-            // "No-Fallback" Policy: We throw a RuntimeException immediately rather than generating partial files.
-            throw new RuntimeException("CRITICAL: Failed to assemble function logic for [" + path + "]. " + e.getMessage(), e);
+            function.addLine(ScoreboardCommand.setScore(admin, ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.DISPLAY_CP, i), 0));
+            function.addLine(ScoreboardCommand.setScore(admin, ScoreboardObjectiveId.indexed(ScoreboardObjectiveId.COLOR_CP, i), -1));
+            function.addLine(TagCommand.remove(admin, EntityTag.indexed(EntityTag.CONTROL_POINT_ENABLED, i)));
         }
+        function.addLine(ScoreboardCommand.setScore(everyone(), ScoreboardObjectiveId.RECEIVED_PERK, 0));
+        function.addLine(TagCommand.remove(admin, EntityTag.CONTROL_POINT_CAPTURED));
 
-        // --- 🚀 4. Final Namespace Registration ---
-        try {
-            // Finalize the registration within the Namespace container.
-            namespace.addComponent(currentFunction);
-        } catch (Exception e) {
-            // Catching potential internal registration conflicts (e.g., duplicate paths).
-            throw new RuntimeException("CRITICAL: Final registration of [" + path + "] failed for namespace: " + namespace.getName(), e);
+        function.addComment("Control point scores in the sidebar, in the color of the team");
+        function.addLine(ScoreboardCommand.reset(Entity.ofName("Solo"), ScoreboardObjectiveId.CP_SCORE));
+        for (TeamData team : TeamRegistry.ALL) {
+            function.addLine(ScoreboardCommand.reset(team.entity(), ScoreboardObjectiveId.CP_SCORE));
+            function.addLine(TeamCommand.join(team).members(team.entity()));
         }
+        for (Perk perk : Perk.ALL) {
+            function.addLine(ScoreboardCommand.setScore(Entity.ofName("Perk" + perk.id()), ScoreboardObjectiveId.CP_SCORE, perk.score()));
+        }
+        function.addLine(ScoreboardCommand.setScore(Entity.ofName("TimeVictory"), ScoreboardObjectiveId.CP_SCORE, ControlPointConfig.MAX_SCORE));
+        setSidebarTime(function, "ControlPoints", GameRules.CONTROL_POINT_MINUTES);
+
+        function.addComment("Control point buildings and bossbars");
+        function.addLine(call(FunctionPath.SPAWN_CONTROL_POINTS));
+        for (ControlPointData controlPoint : ControlPointRegistry.getActivePoints()) {
+            final BossbarData bossbar = controlPoint.getBossbar();
+            function.addLine(BossbarCommand.set(bossbar.getId()).color(BossbarColor.WHITE));
+            function.addLine(BossbarCommand.set(bossbar.getId()).visible(false));
+            function.addLine(BossbarCommand.set(bossbar.getId()).targets(everyone()));
+            function.addLine(BossbarCommand.set(bossbar.getId()).name(bossbar.getName()));
+            function.addLine(BossbarCommand.set(bossbar.getId()).value(0));
+            function.addLine(KillCommand.targets(entity(args().tag(controlPoint.name()))));
+        }
+    }
+
+    /** Shows in the sidebar at which time something happens. */
+    private void setSidebarTime(Function function, String name, int minutes) {
+        function.addLine(ScoreboardCommand.setScore(Entity.ofName(name), ScoreboardObjectiveId.REAL_TIME, minutesToSeconds(minutes)));
     }
 }

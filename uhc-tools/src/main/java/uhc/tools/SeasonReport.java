@@ -49,6 +49,13 @@ public final class SeasonReport {
 
     // ---- Results ----
 
+    /** @return the season as a number. Parts such as S45A are 45.1 in the files of the community. */
+    public double number() {
+        final String name = season.substring(1);
+        final char part = name.charAt(name.length() - 1);
+        return Double.parseDouble(Character.isLetter(part) ? name.substring(0, name.length() - 1) + "." + (part - 'A' + 1) : name);
+    }
+
     public List<String> players() {
         return teams.values().stream().flatMap(List::stream).toList();
     }

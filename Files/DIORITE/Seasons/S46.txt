@@ -1,4 +1,5 @@
 // Made from the statistics. Not known: the colours of the teams.
+// Earlier lists also counted the team kill of cat_person on AurqSnqtcher as a kill.
 season:S46
 date:2022-07-22
 new:AurqSnqtcher

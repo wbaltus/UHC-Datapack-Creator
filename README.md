@@ -230,8 +230,9 @@ A comment can only have 10,000 characters, so the second part does not fit in a 
 1. Open the file as plain text, and copy everything. Do not copy from a preview, because that loses the formatting.
 2. Edit the post on Reddit, and switch to the **Markdown editor**. Replace the text, and save.
 
-`add-season` shows the length of each text, and warns if one is too long. To correct something in the statistics, edit `stats-1.md` or
-`stats-2.md`, and update the pages for GitHub with `--args="pages"`. Do not edit `rankings.md`, because the tools write it again.
+`add-season` shows the length of each text, and warns if one is too long. To correct something in the statistics, edit the file of the
+season in `Files/DIORITE/Seasons`, and use `--args="update-stats"`. This updates all statistics and texts. Only edit `stats-1.md` and
+`stats-2.md` to change a note, and update the pages for GitHub with `--args="pages"`.
 
 In these files, `\*` is a star that readers see, and `*` makes text italic or bold. Write a note as `\*\**Match won by a Time Victory*`.
 
@@ -278,10 +279,11 @@ yourself. The format is in [Data files](Documentation/DATA_FILES.md#results-of-a
 ```
 
 This only makes `Files/DIORITE/Statistics/DataS63.txt`, and shows the new ranks. The other files do not change.
-The other commands use the latest season. All of them except `pages` can use another file, if you add its name, such as `DataS61`:
+The other commands use the latest season. All of them except `pages` and `update-stats` can use another file, if you add its name, such as `DataS61`:
 
 | `--args` | Result |
 |---|---|
+| `update-stats` | Everything below `Files/DIORITE` that follows from the files in `Seasons`, calculated again |
 | `rankings` | Text with the rankings for Reddit, in `Reddit/rankings.md`. For another season, it goes to `Statistics/Output` |
 | `pages` | [Pages with the statistics](Files/DIORITE/Statistics/Markdown/README.md), to read on GitHub |
 | `export` | Text files with the statistics |

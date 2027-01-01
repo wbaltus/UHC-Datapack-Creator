@@ -1,4 +1,5 @@
 // Made from the statistics. Not known: the colours of the teams.
+// Earlier lists also counted the team kills of Smashking242 and Vladik71 on each other as kills.
 season:S20
 date:2017-03-19
 team:Team 1,Snodog627,Kalazniq

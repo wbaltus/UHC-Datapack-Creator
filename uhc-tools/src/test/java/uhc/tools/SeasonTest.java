@@ -242,7 +242,7 @@ class SeasonTest {
 
     @Test
     void writesTheSameRankingsAsTheCommunity() throws IOException {
-        final StatData data = StatData.load(COMMUNITY.resolve("Statistics/DataS61.txt"));
+        final StatData data = ToolsTest.untilS61();
         SeasonReport.read(S62, PreviousNames.NONE).toResults().addTo(data);
         final List<String> expected = Stream.of(readText("Reddit/rankings.md").split("\n\n")).map(String::strip).toList();
         final List<String> actual = Stream.of(RedditText.post(data).split("\n\n")).map(String::strip).toList();

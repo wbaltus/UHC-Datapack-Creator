@@ -1,4 +1,5 @@
 // Made from the statistics. Not known: the colours of the teams.
+// Before a restart of the season, PR0BA killed P_Earl_. Earlier lists had this as a kill and as the first death.
 season:S4
 date:2014-10-21
 new:redblack5

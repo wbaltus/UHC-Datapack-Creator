@@ -1,10 +1,9 @@
-// Made from the statistics. Not known: the colours of the teams, all traitors.
 season:S48
 date:2022-12-03
-team:Team 1,Snodog627,Vermeil_Chan
-team:Team 2,Mr9Madness,PbQuinn
-team:Team 3,Kalazniq,_HexGamer
-team:Team 4,PerfidyIsKey,cat_person
+team:Purple,Snodog627,Vermeil_Chan
+team:Red,Mr9Madness,PbQuinn
+team:Blue,Kalazniq,_HexGamer
+team:Yellow,PerfidyIsKey,cat_person
 iron:PbQuinn
 death:cat_person,Snodog627's wolf
 death:PerfidyIsKey,Snodog627's wolf
@@ -13,4 +12,4 @@ death:Kalazniq,Mr9Madness
 death:Vermeil_Chan,_HexGamer
 death:PbQuinn,Frost
 death:_HexGamer,Gravity
-victory:last_alive,Team 2
+victory:last_alive,Red

@@ -1,4 +1,5 @@
 // Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+// Earlier lists also counted the team kill of TheDinoGame on Bobdafish as a kill.
 season:S36
 date:2020-07-11
 new:Bobdafish

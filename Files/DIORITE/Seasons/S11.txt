@@ -1,4 +1,5 @@
 // Made from the statistics. Not known: the colours of the teams.
+// Earlier lists also had a kill of k3hba on PR0BA, after Mr8Madness and PR0BA had won. It was not in the death tracker.
 season:S11
 date:2015-12-22
 new:k3hba

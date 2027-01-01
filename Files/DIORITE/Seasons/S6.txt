@@ -1,4 +1,5 @@
 // Made from the statistics. Not known: the colours of the teams.
+// Earlier lists also counted the team kill of PR0BA on Snodog627 as a kill.
 season:S6
 date:2015-02-24
 new:MissTutuPrincess

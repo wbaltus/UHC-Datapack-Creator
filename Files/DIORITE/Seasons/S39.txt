@@ -1,20 +1,20 @@
-// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
-// A bug caused the match to end in a Time Victory. TheDinoGame has one more kill in the statistics, but the victim is not known.
+// No full recording, lost media
+// A bug caused the match to end in a Time Victory. TheDinoGame had one more kill in earlier statistics, but the victim is not known.
 season:S39
 date:2021-01-02
 new:Clockweiz
 new:Eason950116
-new:SpookySpiker
-team:Team 1,Snodog627,Rayqson
-team:Team 2,Mr9Madness,Eason950116
-team:Team 3,PerfidyIsKey,jonmo0105
-team:Team 4,TheDinoGame,_HexGamer
-team:Team 5,Th3Flash05,SpookySpiker
-team:Team 6,viccietors,Clockweiz
-team:Team 7,Bobdafish,jk20028
+new:pillowluv
+team:Blue,Snodog627,Rayqson
+team:Pink,Mr9Madness,Eason950116
+team:Red,PerfidyIsKey,jonmo0105
+team:Green,TheDinoGame,Xx__HexGamer__xX
+team:Yellow,Kakarot057,pillowluv
+team:Purple,viccietors,Clockweiz
+team:Black,Bobdafish,jk20028
 iron:Snodog627
-death:SpookySpiker,Gravity
-death:Th3Flash05,TheDinoGame
+death:pillowluv,Gravity
+death:Kakarot057,TheDinoGame
 death:jk20028,Gravity
 death:viccietors,Gravity
 death:jonmo0105,TheDinoGame
@@ -22,8 +22,8 @@ death:PerfidyIsKey,TheDinoGame
 death:Clockweiz,TheDinoGame
 death:Snodog627,TheDinoGame
 death:Rayqson,TheDinoGame
-victory:control_point,Team 4
+victory:control_point,Green
 death:Mr9Madness,TheDinoGame
-death:_HexGamer,Bobdafish
+death:Xx__HexGamer__xX,Bobdafish
 death:Eason950116,TheDinoGame
 death:Bobdafish,TheDinoGame

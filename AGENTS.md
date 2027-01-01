@@ -68,7 +68,6 @@ These were the same before the rewrite, and stay until the community decides:
 - With `FIRST_TWO_TEAMS`, the second traitor can be chosen again as an extra traitor. There are then three traitors instead of four.
 - In the same mode, the extra traitors can be players who were a traitor recently.
 - Without a kill by a player after 20 minutes, players still respawn during the death match.
-- `DataS62.txt` has four wrong counts of players who were together: 25-31, 25-79, 88-96 and 89-91.
 
 If everybody dies at the same moment, nobody wins, and the match runs until `/uhc stop`. This is new: the datapack let all teams win.
 

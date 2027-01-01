@@ -1,11 +1,11 @@
 1,Snodog627,78,62,true
 2,Mr9Madness,88,60,true
-17,Kalazniq,57,58,true
+17,Kalazniq,59,58,true
 18,Vladik71,43,62,true
 24,ThurianBodan,1,0,false
 25,PerfidyIsKey,90,58,true
 27,jonmo0105,20,0,false
-28,TheDinoGame,69,50,false
+28,TheDinoGame,70,50,false
 30,Th3Flash05,8,46,false
 31,viccietors,27,49,true
 33,_HexGamer,53,50,false
@@ -21,7 +21,7 @@
 51,CrimsonCid,2,0,false
 52,NekoBotUwU,44,54,false
 53,TheTolstar,10,0,false
-54,Vogelfan,165,60,true
+54,Vogelfan,166,60,true
 55,mrminebase,4,0,false
 56,JOPONOS,75,55,false
 57,neokneipies,0,0,false
@@ -30,7 +30,7 @@
 60,Bertje13,35,0,false
 61,blacksnake29,38,0,false
 62,PwodY_,0,0,false
-63,EarthKun1,22,0,false
+63,EarthKun1,24,0,false
 64,BlueBlacky,13,0,false
 65,x_Mylan_x,4,0,false
 66,Leavd,31,0,false
@@ -44,8 +44,8 @@
 74,Sachi_Senpai,48,56,false
 75,Arrownymes,89,55,false
 76,ThunderZinogre,15,0,false
-77,JacobWouter,69,0,false
-78,iron_crate,51,59,false
+77,JacobWouter,80,0,false
+78,iron_crate,54,59,false
 79,sanswithagun,83,62,true
 80,YeetFrog,15,0,true
 81,Athype,16,0,false
@@ -55,7 +55,7 @@
 85,Em0tic0n1212,102,0,true
 86,Mellaan_,15,0,false
 87,PotatoLot,19,0,false
-88,SunshineWasTaken,145,59,true
+88,SunshineWasTaken,151,59,true
 89,TheMuffinsen,5,0,false
 90,nei720,32,0,false
 91,KarenFinance1287,13,0,false

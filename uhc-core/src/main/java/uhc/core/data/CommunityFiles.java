@@ -68,9 +68,14 @@ public final class CommunityFiles {
     /** @return the identifier of the player for each name that they had before. */
     public Map<String, Integer> readPreviousNames() throws IOException {
         final Map<String, Integer> names = new LinkedHashMap<>();
-        for (Map.Entry<Integer, String> line : read("previousNames.txt", 2, values -> Map.entry(Integer.parseInt(values[0].trim()), values[1].trim()))) {
-            if (names.put(line.getValue(), line.getKey()) != null) {
-                throw new IOException(line.getValue() + " is in previousNames.txt more than once.");
+        for (String[] line : read("previousNames.txt", 2, values -> values)) {
+            for (int i = 1; i < line.length; i++) {
+                final String name = line[i].trim();
+                try {
+                    if (names.put(name, Integer.parseInt(line[0].trim())) != null) throw new IOException(name + " is in previousNames.txt more than once.");
+                } catch (NumberFormatException e) {
+                    throw wrongLine("previousNames.txt", String.join(",", line), e);
+                }
             }
         }
         return names;

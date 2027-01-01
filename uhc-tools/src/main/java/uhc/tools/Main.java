@@ -22,6 +22,7 @@ public final class Main {
                                    Make the results of a season from the server log. Without a folder, run/logs is used
               add-season <file>    Add these results to all files, after you checked them
               add-rank <file>      Add the results of a season, and calculate the new ranks. Only changes the statistics
+              update-stats         Calculate all statistics again from the files in Seasons, after a correction in one of them
               rankings [data]      Write the rankings for Reddit. With [data], to Statistics/Output instead of Reddit/rankings.md
               pages                Write the pages with statistics for GitHub again, after a change in the texts for Reddit
               export [data]        Write the statistics to text files
@@ -46,6 +47,7 @@ public final class Main {
             case "read-log" -> readLog(rest);
             case "add-season" -> addSeason(rest, new Scanner(System.in));
             case "add-rank" -> addRank(rest);
+            case "update-stats" -> updateStats();
             case "rankings" -> {
                 final StatData data = load(rest, 0);
                 final Path target = rest.isEmpty() ? new RedditFiles(StatData.COMMUNITY_FOLDER).rankings()
@@ -151,6 +153,14 @@ public final class Main {
         for (Path file : update.redditFiles()) {
             System.out.println("  " + file + ": " + RedditFiles.describeLength(Files.readString(file)));
         }
+    }
+
+    private static void updateStats() throws IOException {
+        final StatsUpdate update = new StatsUpdate(StatData.COMMUNITY_FOLDER);
+        final List<Path> changed = update.changedFiles();
+        update.save();
+        System.out.println(changed.isEmpty() ? "All statistics are up to date." : "These files are changed:");
+        changed.forEach(file -> System.out.println("  " + file));
     }
 
     private static void addRank(List<String> arguments) throws IOException {

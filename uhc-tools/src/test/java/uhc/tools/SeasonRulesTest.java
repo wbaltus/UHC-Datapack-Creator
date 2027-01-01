@@ -171,17 +171,14 @@ class SeasonRulesTest {
     }
 
     @Test
-    void finalTeamKillsOfTheCommunityAreNotOnReddit() throws IOException {
+    void teamKillsAreOnlyDeaths() throws IOException {
+        final List<String> match = new ArrayList<>(MATCH);
+        match.set(match.indexOf("death:YeetFrog,Snodog627"), "death:YeetFrog,Bredark");
         final StatsPost post = new RedditFiles(COMMUNITY).readStats();
-        for (StatSeason season : latest().seasons) {
-            final SeasonReport report = SeasonReport.read(COMMUNITY.resolve("Seasons").resolve(season.name() + ".txt"), names());
-            final List<Death> tracked = report.trackedDeaths();
-            for (Death death : report.deaths) {
-                final String name = StatsPost.escape(death.victim());
-                final boolean listed = post.deaths().getOrDefault(name, List.of()).stream().anyMatch(deaths -> deaths.contains(season.name() + ": "));
-                assertEquals(tracked.contains(death), listed, season.name() + " " + name);
-            }
-        }
+        post.add(read(match));
+        assertTrue(post.deaths().get("YeetFrog").getFirst().endsWith("S63: Bredark (Team kill)"));
+        assertTrue(post.ranked("Most deadly").stream().noneMatch(entry -> entry.items().contains("YeetFrog (S63)")));
+        assertEquals("Vogelfan (W)", post.seasons("First Blood").get("63"));
     }
 
     // ---- Previous names ----
@@ -195,33 +192,44 @@ class SeasonRulesTest {
         assertEquals("Vogelfan", report.killer(report.deaths.getLast()));
     }
 
+    /** A line can have more than one old name. */
+    @Test
+    void readsAllPreviousNames() throws IOException {
+        assertEquals("ThurianBodan", names().toCurrent("ThurianBohan"));
+        assertEquals("ThurianBodan", names().toCurrent("Furrian78"));
+    }
+
     // ---- Files in Seasons ----
 
-    /** Known differences, which are explained in the files. S58 still has the size of the team that did not get the win. */
-    private static final List<String> DIFFERENCES = List.of("S12 redblack5 position", "S14 Mr8Madness kills", "S39 TheDinoGame kills", "S45B TheDinoGame position", "S58 winners");
+    @Test
+    void theStatisticsFollowTheFilesOfSeasons() throws IOException {
+        assertEquals(List.of(), new StatsUpdate(COMMUNITY).changedFiles(), "A file in Seasons is different from the statistics. Use the command update-stats");
+    }
 
     @Test
-    void theFilesOfSeasonsGiveTheirStatistics() throws IOException {
-        final StatData data = latest();
-        final List<String> differences = new ArrayList<>();
-        for (int i = 0; i < data.seasons.size(); i++) {
-            final StatSeason season = data.seasons.get(i);
-            final SeasonResults results = SeasonReport.read(COMMUNITY.resolve("Seasons").resolve(season.name() + ".txt"), names()).toResults();
-            assertEquals(season.name(), results.season());
-            assertEquals(season.date(), results.date(), season.name());
-            assertEquals(season.players(), results.results().size(), season.name());
-            assertEquals(season.rules(), results.rules(), season.name());
-            if (season.teamAmount() != results.results().stream().filter(Result::won).count()) differences.add(season.name() + " winners");
-            if (!season.rules().ranked()) continue;
-            for (Result result : results.results()) {
-                final StatPlayer player = player(data, result.name());
-                final String name = season.name() + " " + result.name();
-                assertEquals(1, player.participation[i], name);
-                assertEquals(player.winner[i] == 1, result.won(), name);
-                if (player.position[i] != result.position()) differences.add(name + " position");
-                if (player.kills[i] != result.kills()) differences.add(name + " kills");
+    void aCorrectionInASeasonChangesAllStatistics() throws IOException {
+        try (Stream<Path> files = Files.walk(COMMUNITY)) {
+            for (Path file : files.filter(Files::isRegularFile).toList()) {
+                final Path target = folder.resolve(COMMUNITY.relativize(file));
+                Files.createDirectories(target.getParent());
+                Files.copy(file, target);
             }
         }
-        assertEquals(DIFFERENCES, differences);
+        final Path season = folder.resolve("Seasons/S40.txt");
+        Files.writeString(season, Files.readString(season).replace("death:Snodog627,_HexGamer", "death:Snodog627,viccietors"));
+        final StatsUpdate update = new StatsUpdate(folder);
+        assertFalse(update.changedFiles().isEmpty());
+        update.save();
+        assertEquals(List.of(), new StatsUpdate(folder).changedFiles());
+
+        final StatData data = StatData.load(folder.resolve("Statistics/DataS62.txt"));
+        final int index = data.seasons.stream().map(StatSeason::name).toList().indexOf("S40");
+        assertEquals(1, player(data, "viccietors").kills[index]);
+        assertEquals(2, player(data, "_HexGamer").kills[index]);
+        final StatsPost post = new RedditFiles(folder).readStats();
+        assertEquals("TheDinoGame (3 kills)", post.seasons("Most Kills").get("40"));
+        assertTrue(post.deaths().get("Snodog627").getFirst().contains("S40: viccietors,"));
+        // A note that somebody wrote is still there
+        assertTrue(post.deaths().get("Tiba101").getFirst().contains("S10: Gravity\\*,"));
     }
 }

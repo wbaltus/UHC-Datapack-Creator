@@ -9,7 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
@@ -17,7 +16,7 @@ import java.util.TreeSet;
 /** Adds a season to all files of the community. Everything is calculated first, so that a mistake never leaves half of the changes. */
 public final class SeasonUpdate {
 
-    private final Map<Path, String> contents = new LinkedHashMap<>();
+    private final FileChanges changes = new FileChanges();
     private final List<Path> redditFiles;
     private final List<String> warnings = new ArrayList<>();
 
@@ -33,11 +32,10 @@ public final class SeasonUpdate {
 
         final int known = data.players.size();
         report.toResults().addTo(data);
-        contents.put(statistics, String.join("\n", data.lines()) + "\n");
-        put(folder.resolve("players.txt"), players(files, data, report, known));
-        put(folder.resolve("seasonData.txt"), read(folder.resolve("seasonData.txt")).stripTrailing() + "\n" + report.season.substring(1) + ","
-                + report.players().size() + "," + report.date.format(DateTimeFormatter.ofPattern("yyyy,MM,dd")));
-        put(folder.resolve("playerConnections.txt"), connections(files, data, report, season));
+        changes.put(statistics, String.join("\n", data.lines()) + "\n");
+        changes.put(folder.resolve("players.txt"), players(files, data, report, known));
+        changes.put(folder.resolve("seasonData.txt"), FileChanges.read(folder.resolve("seasonData.txt")).stripTrailing() + "\n" + seasonLine(report));
+        changes.put(folder.resolve("playerConnections.txt"), connections(files, data, report, season));
 
         final RedditFiles reddit = new RedditFiles(folder);
         final StatsPost post = reddit.readStats();
@@ -48,22 +46,20 @@ public final class SeasonUpdate {
                     + ". Add a note to the winners in stats-1.md that explains why, and use the command pages.");
         }
         for (Map.Entry<Path, String> file : reddit.write(post, data).entrySet()) {
-            put(file.getKey(), file.getValue());
+            changes.put(file.getKey(), file.getValue());
             if (file.getValue().length() > RedditFiles.MAXIMUM_LENGTH) {
                 warnings.add(file.getKey() + " has " + RedditFiles.describeLength(file.getValue()) + ".");
             }
         }
         redditFiles = List.copyOf(reddit.write(post, data).keySet());
-        for (Map.Entry<Path, String> page : StatsPages.write(folder, post, data).entrySet()) {
-            put(page.getKey(), page.getValue());
-        }
+        changes.putAll(StatsPages.write(folder, post, data));
     }
 
     /** Changes the ranks and the traitors, and adds new players. Everything else in the file stays the same. */
     private static String players(CommunityFiles files, StatData data, SeasonReport report, int known) throws IOException {
         final String season = report.season.substring(1);
         final List<PlayerData> players = files.readPlayers();
-        final List<String> lines = new ArrayList<>(List.of(read(files.folder().resolve("players.txt")).stripTrailing().split("\n")));
+        final List<String> lines = new ArrayList<>(List.of(FileChanges.read(files.folder().resolve("players.txt")).stripTrailing().split("\n")));
         for (int id = known + 1; id <= data.players.size(); id++) {
             final String name = data.player(id).name;
             final int expected = id;
@@ -76,15 +72,28 @@ public final class SeasonUpdate {
         }
         for (int i = 0; i < lines.size(); i++) {
             if (lines.get(i).isBlank()) continue;
-            final String[] values = lines.get(i).split(",");
+            final String[] values = withRank(lines.get(i), data).split(",");
             final int id = Integer.parseInt(values[0].trim());
             if (id < 1 || id > data.players.size()) continue;
-            final StatPlayer player = data.player(id);
-            if (!Double.isNaN(player.rank)) values[2] = String.valueOf(Math.round(player.rank));
-            if (report.traitors.contains(player.name)) values[3] = season;
+            if (report.traitors.contains(data.player(id).name)) values[3] = season;
             lines.set(i, String.join(",", values));
         }
         return String.join("\n", lines);
+    }
+
+    /** @return a line of players.txt with the rank from the statistics. Players without a rank keep the one that they have. */
+    static String withRank(String line, StatData data) {
+        if (line.isBlank()) return line;
+        final String[] values = line.split(",");
+        final int id = Integer.parseInt(values[0].trim());
+        if (id < 1 || id > data.players.size() || Double.isNaN(data.player(id).rank)) return line;
+        values[2] = String.valueOf(Math.round(data.player(id).rank));
+        return String.join(",", values);
+    }
+
+    /** @return the line of a season in seasonData.txt. */
+    static String seasonLine(SeasonReport report) {
+        return Connection.format(report.number()) + "," + report.players().size() + "," + report.date.format(DateTimeFormatter.ofPattern("yyyy,MM,dd"));
     }
 
     private static String connections(CommunityFiles files, StatData data, SeasonReport report, double season) throws IOException {
@@ -134,7 +143,7 @@ public final class SeasonUpdate {
     }
 
     public List<Path> files() {
-        return List.copyOf(contents.keySet());
+        return changes.files();
     }
 
     /** @return the texts that have to be copied to Reddit. */
@@ -143,19 +152,7 @@ public final class SeasonUpdate {
     }
 
     public void save() throws IOException {
-        for (Map.Entry<Path, String> file : contents.entrySet()) {
-            Files.createDirectories(file.getKey().getParent());
-            Files.writeString(file.getKey(), file.getValue());
-        }
+        changes.save();
     }
 
-    private static String read(Path file) throws IOException {
-        return Files.readString(file).replace("\r\n", "\n");
-    }
-
-    /** Keeps the line endings of the file, so that git only shows the real changes. */
-    private void put(Path file, String content) throws IOException {
-        final boolean windows = Files.exists(file) && Files.readString(file).contains("\r\n");
-        contents.put(file, windows ? content.replace("\n", "\r\n") : content);
-    }
 }

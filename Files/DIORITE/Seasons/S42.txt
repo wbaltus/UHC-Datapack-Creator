@@ -1,21 +1,21 @@
-// Made from the statistics. Not known: the colours of the teams, all traitors.
 season:S42
 date:2021-08-06
 new:Pimmie36
-team:Team 1,Snodog627,Pimmie36
-team:Team 2,Mr9Madness,PerfidyIsKey,jk20028
-team:Team 3,Kalazniq,Bobdafish
-team:Team 4,ThurianBodan,TheDinoGame
-team:Team 5,jonmo0105,_HexGamer
+team:Yellow,Snodog627,Pimmie36
+team:Purple,Mr9Madness,PerfidyIsKey,jk20028
+team:Red,Kalazniq,Bobdafish
+team:Green,ThurianBohan,TheDinoGame
+team:Blue,jonmo0105,Xx__HexGamer__xX
+traitor:PerfidyIsKey,Snodog627
 iron:PerfidyIsKey
 death:jonmo0105,Snodog627
 death:Bobdafish,Snodog627
 death:Kalazniq,Snodog627
-death:ThurianBodan,Snodog627
+death:ThurianBohan,Snodog627
 death:Snodog627,TheDinoGame
 death:Pimmie36,TheDinoGame
 death:PerfidyIsKey,TheDinoGame
 death:jk20028,TheDinoGame
 death:Mr9Madness,TheDinoGame
-death:_HexGamer,TheDinoGame
-victory:last_alive,Team 4
+death:Xx__HexGamer__xX,TheDinoGame
+victory:last_alive,Green

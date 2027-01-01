@@ -1,6 +1,6 @@
 **Death Tracker**
 
-**Snodog627:** S1: Gravity, S3: Mr9Madness, S5B: Mr9Madness, S6: PR0BA (Teamkill), S7: Wither Skeleton, S11: Tiba101, S13: Tiba101, S14: Mr9Madness, S15: Mr9Madness, S19: Kalazniq, S20: Blaze, S21: Mr8Madness, S28: ThurianBodan, S29: Kalazniq, S30: ThurianBodan, S31: ThurianBodan, S32: Kalazniq, S33: ThurianBodan, S34: Mr9Madness, S36: Bobdafish, S37: TheDinoGame, S38: W0omy, S39: TheDinoGame, S40: \_HexGamer, S41: TheDinoGame, S42: TheDinoGame, S43: SpookySpiker, S45A: Kalazniq, S45B: TheDinoGame (Traitor kill), S46: Th3Flash05 (Traitor kill), S47: Enderman, S48: \_HexGamer, S49: TheDinoGame, S50: Vogelfan, S51: JOPONOS, S52: TheDinoGame, S53: AurqSnqtcher, S54: ANDRIQS, S55: ANDRIQS, S56: Mr9Madness, S57: ANDRIQS, S58: JacobWouter, S59: Mr9Madness, S60: SunshineWasTaken, S61: Em0tic0n1212, S62: Vogelfan
+**Snodog627:** S1: Gravity, S3: Mr9Madness, S5B: Mr9Madness, S6: PR0BA (Team kill), S7: Wither Skeleton, S11: Tiba101, S13: Tiba101, S14: Mr9Madness, S15: Mr9Madness, S19: Kalazniq, S20: Blaze, S21: Mr8Madness, S28: ThurianBodan, S29: Kalazniq, S30: ThurianBodan, S31: ThurianBodan, S32: Kalazniq, S33: ThurianBodan, S34: Mr9Madness, S36: Bobdafish, S37: TheDinoGame, S38: W0omy, S39: TheDinoGame, S40: \_HexGamer, S41: TheDinoGame, S42: TheDinoGame, S43: SpookySpiker, S45A: Kalazniq, S45B: TheDinoGame (Traitor kill), S46: Th3Flash05 (Traitor kill), S47: Enderman, S48: \_HexGamer, S49: TheDinoGame, S50: Vogelfan, S51: JOPONOS, S52: TheDinoGame, S53: AurqSnqtcher, S54: ANDRIQS, S55: ANDRIQS, S56: Mr9Madness, S57: ANDRIQS, S58: JacobWouter, S59: Mr9Madness, S60: SunshineWasTaken, S61: Em0tic0n1212, S62: Vogelfan
 
 **PR0BA:** S1: Tiba101, S2: Retirement\*, S3: Snodog627, S4: P\_Earl\_, S5A: Snodog627, S6: W0omy, S9: Snodog627, S10: Lava, S12: MTM707, S13: Skeleton, S15: Snodog627, S16: Mr9Madness, S17: Smashking242, S19: Snodog627, S22: Snodog627, S23: Snodog627
 
@@ -8,7 +8,7 @@
 
 **SGT\_Prostidude:** S1: Skeleton, S3: Creeper, S11: BV502, S19: Kalazniq
 
-**Mr9Madness:** S2: Snodog627, S4: P\_Earl\_, S6: Snodog627, S8: Jonzillah, S9: Snodog627, S10: Zombie, S11: PR0BA, S12: MTM707, S13: Tiba101, S14: Mr8Madness (Teamkill), S15: naaktgeboren, S16: Snodog627, S17: Snodog627, S18: PR0BA, S19: SGT\_Prostidude, S21: Kalazniq, S22: Snodog627, S27: Snodog627, S31: PerfidyIsKey, S32: TheDinoGame, S33: Snodog627, S34: jonmo0105, S35: Kalazniq, S36: Bobdafish, S37: TheDinoGame, S38: PerfidyIsKey, S39: TheDinoGame, S40: \_HexGamer, S41: jonmo0105, S42: TheDinoGame, S44: Pimmie36, S45A: TheDinoGame, S45B: SpookySpiker, S46: Kalazniq, S49: viccietors, S50: TheDinoGame, S51: Vogelfan, S52: TheDinoGame, S53: PerfidyIsKey, S54: \_HexGamer, S55: Snodog627, S57: PerfidyIsKey, S58: ANDRIQS\*\*, S59: Vogelfan, S60: Em0tic0n1212, S62: Em0tic0n1212
+**Mr9Madness:** S2: Snodog627, S4: P\_Earl\_, S6: Snodog627, S8: Jonzillah, S9: Snodog627, S10: Zombie, S11: PR0BA, S12: MTM707, S13: Tiba101, S14: Mr8Madness (Team kill), S15: naaktgeboren, S16: Snodog627, S17: Snodog627, S18: PR0BA, S19: SGT\_Prostidude, S21: Kalazniq, S22: Snodog627, S27: Snodog627, S31: PerfidyIsKey, S32: TheDinoGame, S33: Snodog627, S34: jonmo0105, S35: Kalazniq, S36: Bobdafish, S37: TheDinoGame, S38: PerfidyIsKey, S39: TheDinoGame, S40: \_HexGamer, S41: jonmo0105, S42: TheDinoGame, S44: Pimmie36, S45A: TheDinoGame, S45B: SpookySpiker, S46: Kalazniq, S49: viccietors, S50: TheDinoGame (Traitor kill), S51: Vogelfan, S52: TheDinoGame, S53: PerfidyIsKey, S54: \_HexGamer, S55: Snodog627, S57: PerfidyIsKey, S58: ANDRIQS\*\*, S59: Vogelfan, S60: Em0tic0n1212, S62: Em0tic0n1212
 
 **W0omy:** S1: Creeper, S2: Tiba101, S4: Mr9Madness, S10: Creeper, S12: MTM707, S15: Snodog627, S16: Snodog627's Wolf, S36: \_HexGamer, S37: Bobdafish, S38: Snodog627
 
@@ -34,11 +34,11 @@
 
 **Kalazniq:** S14: Creeper, S15: naaktgeboren, S17: Creeper, S18: Zombie, S20: Blaze, S21: Mr8Madness, S24: Lava, S25: Gravity, S26: ThurianBodan, S27: Snodog627, S28: Snodog627, S29: Mr9Madness, S30: PerfidyIsKey, S32: TheDinoGame, S33: Snodog627, S37: TheDinoGame, S38: Snodog627's Wolf, S40: TheDinoGame, S42: Snodog627, S43: Mr9Madness, S44: CorruptUncle (Traitor kill), S46: \_HexGamer, S47: AurqSnqtcher, S48: Mr9Madness, S49: Vladik71, S50: PerfidyIsKey, S51: Vogelfan, S52: World Border, S53: Vogelfan, S54: Bobdafish, S55: Vladik71, S56: Vermeil\_Chan's Wolf, S57: sanswithagun (Traitor kill), S58: ANDRIQS\*\*, S60: Vogelfan, S61: Snodog627, S62: SunshineWasTaken
 
-**Vladik71:** S14: Xytaes, S18: Enderman, S20: Smashking242 (Teamkill)\*, S21: k3hba, S23: Snodog627, S25: Gravity, S26: Lava, S27: Snodog627, S28: Snodog627, S29: Mr9Madness, S30: Wither Skeleton, S32: jonmo0105, S36: World Border, S37: Bobdafish, S40: TheDinoGame, S43: SpookySpiker, S49: \_HexGamer, S50: Gravity, S51: AurqSnqtcher, S53: PbQuinn, S55: Arrownymes, S56: Gravity, S59: SunshineWasTaken (Traitor kill), S60: Vogelfan (Traitor kill), S62: Mr9Madness
+**Vladik71:** S14: Xytaes, S18: Enderman, S20: Smashking242 (Team kill)\*, S21: k3hba, S23: Snodog627, S25: Gravity, S26: Lava, S27: Snodog627, S28: Snodog627, S29: Mr9Madness, S30: Wither Skeleton, S32: jonmo0105, S36: World Border, S37: Bobdafish, S40: TheDinoGame, S43: SpookySpiker, S49: \_HexGamer, S50: Gravity, S51: AurqSnqtcher, S53: PbQuinn, S55: Arrownymes, S56: Gravity, S59: SunshineWasTaken (Traitor kill), S60: Vogelfan (Traitor kill), S62: Mr9Madness
 
 **zozozofun:** S15: Snodog627
 
-**Smashking242:** S17: Snodog627, S20: Vladik71 (Teamkill)\*, S23: PR0BA, S33: Snodog627
+**Smashking242:** S17: Snodog627, S20: Vladik71 (Team kill)\*, S23: PR0BA, S33: Snodog627
 
 **Xytaes:** S18: Snodog627, S20: Lava\*
 
@@ -68,7 +68,7 @@
 
 **Alanaenae:** S38: Skeleton
 
-**jk20028:** S38: Zombie, S39: Gravity, S41: Mr9Madness, S42: TheDinoGame
+**jk20028:** S38: Zombie, S39: Gravity, S41: Mr9Madness (Traitor kill), S42: TheDinoGame
 
 **N\_G0n:** S38: Snodog627's Wolf
 
@@ -140,7 +140,7 @@
 
 **Cthuleric:** S54: ANDRIQS (Traitor kill), S56: Sachi\_Senpai
 
-**smilerification:** S55: Snodog627, S56: Sachi\_Senpai, S58: ANDRIQS\*\*
+**smilerification:** S55: Snodog627, S56: Sachi\_Senpai (Traitor kill), S58: ANDRIQS\*\*
 
 **Sachi\_Senpai:** S55: Gravity, S56: TNT, S57: PerfidyIsKey, S58: SunshineWasTaken, S60: PerfidyIsKey
 
@@ -208,7 +208,7 @@
 
 **Season 3:** SGT\_Prostidude
 
-**Season 4:** *P\_Earl\_*, W0omy
+**Season 4:** W0omy
 
 **Season 5A:** PR0BA
 
@@ -398,7 +398,7 @@
 
 **Season 31:** Snodog627
 
-**Season 32:** Mr9Madness
+**Season 32:** Mr9Madness (W)
 
 **Season 33:** Th3Flash05
 
@@ -490,7 +490,7 @@
 
 **Season 13:** Tiba101 (W)
 
-**Season 14:** Mr8Madness
+**Season 14:** Mr9Madness
 
 **Season 15:** Snodog627 (W)
 

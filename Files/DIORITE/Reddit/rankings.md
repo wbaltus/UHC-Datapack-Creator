@@ -2,7 +2,7 @@
 
 **1 (+0) Vogelfan** **- PB!**
 
-Rank: 165 (+8)  **- PB!**
+Rank: 166 (+8)  **- PB!**
 
 Number of games: 11
 
@@ -18,7 +18,7 @@ Highest number of kills in a game: 4 (in UHC S53, S59)
 
 Mean Survivalrate: 0.75
 
-Peak ranking score: 165 (after UHC S62)
+Peak ranking score: 166 (after UHC S62)
 
 Highest rank: 1st (x4, last achieved in UHC S62)
 
@@ -28,13 +28,13 @@ Last UHC season: S62 (28/02/2026)
 
 **2 (+0) SunshineWasTaken** **- PB!**
 
-Rank: 145 (+9)  **- PB!**
+Rank: 151 (+7)  **- PB!**
 
 Number of games: 5
 
 Total number of wins: 0
 
-Best performance: 3.69 (in UHC S58)
+Best performance: 4.27 (in UHC S58)
 
 Total number of kills: 11
 
@@ -44,9 +44,9 @@ Highest number of kills in a game: 3 (in UHC S58, S59, S62)
 
 Mean Survivalrate: 0.78
 
-Peak ranking score: 145 (after UHC S62)
+Peak ranking score: 151 (after UHC S62)
 
-Highest rank: 2nd (x3, last achieved in UHC S62)
+Highest rank: 2nd (x4, last achieved in UHC S62)
 
 Last UHC season: S62 (28/02/2026)
 
@@ -70,7 +70,7 @@ Highest number of kills in a game: 8 (in UHC S54, S57)
 
 Mean Survivalrate: 0.41
 
-Peak ranking score: 231 (after UHC S57)
+Peak ranking score: 239 (after UHC S57)
 
 Highest rank: 1st (x5, last achieved in UHC S58)
 
@@ -124,7 +124,7 @@ Mean Survivalrate: 0.49
 
 Peak ranking score: 91 (after UHC S60)
 
-Highest rank: 5th (x4, last achieved in UHC S62)
+Highest rank: 5th (x5, last achieved in UHC S62)
 
 Last UHC season: S62 (28/02/2026)
 
@@ -134,7 +134,7 @@ Last UHC season: S62 (28/02/2026)
 
 Rank: 88 (+5) 
 
-Number of games: 59
+Number of games: 58
 
 Total number of wins: 17
 
@@ -142,13 +142,13 @@ Best performance: 4.33 (in UHC S56)
 
 Total number of kills: 28
 
-Average number of kills: 0.47
+Average number of kills: 0.48
 
 Highest number of kills in a game: 4 (in UHC S43)
 
 Mean Survivalrate: 0.55
 
-Peak ranking score: 104 (after UHC S56)
+Peak ranking score: 105 (after UHC S56)
 
 Highest rank: 1st (x5, last achieved in UHC S8)
 
@@ -182,11 +182,37 @@ Last UHC season: S62 (28/02/2026)
 
 &nbsp;
 
-**8 (+0) Snodog627**
+**8 (+0) JacobWouter**
+
+Rank: 80 (-2) 
+
+Number of games: 2
+
+Total number of wins: 0
+
+Best performance: 4.04 (in UHC S58)
+
+Total number of kills: 3
+
+Average number of kills: 1.50
+
+Highest number of kills in a game: 3 (in UHC S58)
+
+Mean Survivalrate: 0.30
+
+Peak ranking score: 91 (after UHC S58)
+
+Highest rank: 5th (x1, last achieved in UHC S58)
+
+Last UHC season: S58 (19/04/2025)
+
+&nbsp;
+
+**9 (+0) Snodog627**
 
 Rank: 78 (-3) 
 
-Number of games: 63
+Number of games: 62
 
 Total number of wins: 24
 
@@ -194,7 +220,7 @@ Best performance: 3.67 (in UHC S27)
 
 Total number of kills: 55
 
-Average number of kills: 0.87
+Average number of kills: 0.89
 
 Highest number of kills in a game: 4 (in UHC S42)
 
@@ -208,7 +234,7 @@ Last UHC season: S62 (28/02/2026)
 
 &nbsp;
 
-**9 (+0) JOPONOS**
+**10 (+1) JOPONOS**
 
 Rank: 75 (-3) 
 
@@ -226,7 +252,7 @@ Highest number of kills in a game: 4 (in UHC S54)
 
 Mean Survivalrate: 0.43
 
-Peak ranking score: 92 (after UHC S54)
+Peak ranking score: 96 (after UHC S54)
 
 Highest rank: 5th (x2, last achieved in UHC S55)
 
@@ -234,7 +260,7 @@ Last UHC season: S57 (14/12/2024)
 
 &nbsp;
 
-**10 (+4) AurqSnqtcher**
+**11 (+3) AurqSnqtcher**
 
 Rank: 73 (+12) 
 
@@ -260,25 +286,25 @@ Last UHC season: S62 (28/02/2026)
 
 &nbsp;
 
-**11 (-1) TheDinoGame**
+**12 (-2) TheDinoGame**
 
-Rank: 69 (-9) 
+Rank: 70 (-9) 
 
 Number of games: 17
 
 Total number of wins: 5
 
-Best performance: 7.22 (in UHC S39)
+Best performance: 7.12 (in UHC S39)
 
-Total number of kills: 39
+Total number of kills: 38
 
-Average number of kills: 2.29
+Average number of kills: 2.24
 
-Highest number of kills in a game: 7 (in UHC S39)
+Highest number of kills in a game: 6 (in UHC S37, S39, S42)
 
-Mean Survivalrate: 0.58
+Mean Survivalrate: 0.61
 
-Peak ranking score: 222 (after UHC S42)
+Peak ranking score: 223 (after UHC S42)
 
 Highest rank: 1st (x16, last achieved in UHC S53)
 
@@ -286,33 +312,7 @@ Last UHC season: S54 (18/05/2024)
 
 &nbsp;
 
-**12 (+0) JacobWouter**
-
-Rank: 69 (-2) 
-
-Number of games: 2
-
-Total number of wins: 0
-
-Best performance: 3.47 (in UHC S58)
-
-Total number of kills: 3
-
-Average number of kills: 1.50
-
-Highest number of kills in a game: 3 (in UHC S58)
-
-Mean Survivalrate: 0.30
-
-Peak ranking score: 78 (after UHC S58)
-
-Highest rank: 8th (x1, last achieved in UHC S59)
-
-Last UHC season: S58 (19/04/2025)
-
-&nbsp;
-
-**13 (-2) Bredark**
+**13 (-1) Bredark**
 
 Rank: 61 (-11) 
 
@@ -340,7 +340,7 @@ Last UHC season: S62 (28/02/2026)
 
 **14 (-1) Kalazniq**
 
-Rank: 57 (-7) 
+Rank: 59 (-7) 
 
 Number of games: 40
 
@@ -356,7 +356,7 @@ Highest number of kills in a game: 2 (in UHC S19, S45A)
 
 Mean Survivalrate: 0.42
 
-Peak ranking score: 73 (after UHC S58)
+Peak ranking score: 75 (after UHC S58)
 
 Highest rank: 6th (x2, last achieved in UHC S51)
 
@@ -364,7 +364,33 @@ Last UHC season: S62 (28/02/2026)
 
 &nbsp;
 
-**15 (+0) \_HexGamer**
+**15 (+1) iron\_crate** **- PB!**
+
+Rank: 54 (-1) 
+
+Number of games: 4
+
+Total number of wins: 0
+
+Best performance: 2.01 (in UHC S58)
+
+Total number of kills: 2
+
+Average number of kills: 0.50
+
+Highest number of kills in a game: 1 (in UHC S58, S61)
+
+Mean Survivalrate: 0.45
+
+Peak ranking score: 55 (after UHC S61)
+
+Highest rank: 15th (x1, last achieved in UHC S62)
+
+Last UHC season: S61 (06/12/2025)
+
+&nbsp;
+
+**16 (-1) \_HexGamer**
 
 Rank: 53 (-7) 
 
@@ -382,37 +408,11 @@ Highest number of kills in a game: 4 (in UHC S49)
 
 Mean Survivalrate: 0.54
 
-Peak ranking score: 116 (after UHC S49)
+Peak ranking score: 117 (after UHC S49)
 
 Highest rank: 2nd (x3, last achieved in UHC S51)
 
 Last UHC season: S58 (19/04/2025)
-
-&nbsp;
-
-**16 (+0) iron\_crate** **- PB!**
-
-Rank: 51 (-1) 
-
-Number of games: 4
-
-Total number of wins: 0
-
-Best performance: 1.82 (in UHC S58)
-
-Total number of kills: 2
-
-Average number of kills: 0.50
-
-Highest number of kills in a game: 1 (in UHC S58, S61)
-
-Mean Survivalrate: 0.45
-
-Peak ranking score: 53 (after UHC S61)
-
-Highest rank: 16th (x2, last achieved in UHC S62)
-
-Last UHC season: S61 (06/12/2025)
 
 &nbsp;
 
@@ -514,7 +514,7 @@ Mean Survivalrate: 0.43
 
 Peak ranking score: 53 (after UHC S54)
 
-Highest rank: 12th (x3, last achieved in UHC S55)
+Highest rank: 12th (x1, last achieved in UHC S53)
 
 Last UHC season: S61 (06/12/2025)
 
@@ -538,9 +538,9 @@ Highest number of kills in a game: 1 (in UHC S52)
 
 Mean Survivalrate: 0.35
 
-Peak ranking score: 86 (after UHC S52)
+Peak ranking score: 90 (after UHC S52)
 
-Highest rank: 5th (x1, last achieved in UHC S52)
+Highest rank: 4th (x1, last achieved in UHC S52)
 
 Last UHC season: S54 (18/05/2024)
 
@@ -564,9 +564,9 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.86
 
-Peak ranking score: 49 (after UHC S56)
+Peak ranking score: 50 (after UHC S56)
 
-Highest rank: 14th (x2, last achieved in UHC S57)
+Highest rank: 15th (x2, last achieved in UHC S57)
 
 Last UHC season: S56 (28/09/2024)
 
@@ -590,7 +590,7 @@ Highest number of kills in a game: 2 (in UHC S54)
 
 Mean Survivalrate: 0.48
 
-Peak ranking score: 48 (after UHC S54)
+Peak ranking score: 51 (after UHC S54)
 
 Highest rank: 15th (x2, last achieved in UHC S55)
 
@@ -644,7 +644,7 @@ Mean Survivalrate: 0.39
 
 Peak ranking score: 35 (after UHC S59)
 
-Highest rank: 25th (x4, last achieved in UHC S62)
+Highest rank: 25th (x3, last achieved in UHC S62)
 
 Last UHC season: S60 (16/08/2025)
 
@@ -668,7 +668,7 @@ Highest number of kills in a game: 1 (in UHC S54)
 
 Mean Survivalrate: 0.67
 
-Peak ranking score: 43 (after UHC S54)
+Peak ranking score: 44 (after UHC S54)
 
 Highest rank: 18th (x2, last achieved in UHC S57)
 
@@ -694,7 +694,7 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.56
 
-Peak ranking score: 46 (after UHC S54)
+Peak ranking score: 47 (after UHC S54)
 
 Highest rank: 16th (x1, last achieved in UHC S55)
 
@@ -702,7 +702,7 @@ Last UHC season: S57 (14/12/2024)
 
 &nbsp;
 
-**28 (+2) viccietors**
+**28 (+3) viccietors**
 
 Rank: 27 (+3) 
 
@@ -754,15 +754,15 @@ Last UHC season: S59 (28/06/2025)
 
 &nbsp;
 
-**30 (+3) EarthKun1**
+**30 (+0) EarthKun1**
 
-Rank: 22 (+0) 
+Rank: 24 (+0) 
 
 Number of games: 8
 
 Total number of wins: 0
 
-Best performance: 1.09 (in UHC S58)
+Best performance: 1.29 (in UHC S58)
 
 Total number of kills: 1
 
@@ -772,15 +772,15 @@ Highest number of kills in a game: 1 (in UHC S58)
 
 Mean Survivalrate: 0.19
 
-Peak ranking score: 29 (after UHC S59)
+Peak ranking score: 32 (after UHC S58)
 
-Highest rank: 27th (x2, last achieved in UHC S59)
+Highest rank: 25th (x1, last achieved in UHC S58)
 
 Last UHC season: S61 (06/12/2025)
 
 &nbsp;
 
-**31 (+1) MrUnknown17** **- PB!**
+**31 (+2) MrUnknown17** **- PB!**
 
 Rank: 21 (-1) 
 
@@ -832,7 +832,7 @@ Last UHC season: S54 (18/05/2024)
 
 &nbsp;
 
-**33 (-2) SpookySpiker**
+**33 (-1) SpookySpiker**
 
 Rank: 20 (-3) 
 
@@ -850,7 +850,7 @@ Highest number of kills in a game: 3 (in UHC S43)
 
 Mean Survivalrate: 0.48
 
-Peak ranking score: 80 (after UHC S45B)
+Peak ranking score: 81 (after UHC S45B)
 
 Highest rank: 5th (x1, last achieved in UHC S45B)
 
@@ -1110,9 +1110,9 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.41
 
-Peak ranking score: 17 (after UHC S54)
+Peak ranking score: 18 (after UHC S54)
 
-Highest rank: 29th (x2, last achieved in UHC S55)
+Highest rank: 28th (x1, last achieved in UHC S55)
 
 Last UHC season: S54 (18/05/2024)
 
@@ -1214,9 +1214,9 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.48
 
-Peak ranking score: 12 (after UHC S54)
+Peak ranking score: 14 (after UHC S54)
 
-Highest rank: 32nd (x1, last achieved in UHC S55)
+Highest rank: 31st (x2, last achieved in UHC S55)
 
 Last UHC season: S54 (18/05/2024)
 
@@ -1242,7 +1242,7 @@ Mean Survivalrate: 0.36
 
 Peak ranking score: 10 (after UHC S58)
 
-Highest rank: 43rd (x1, last achieved in UHC S58)
+Highest rank: 44th (x1, last achieved in UHC S58)
 
 Last UHC season: S58 (19/04/2025)
 
@@ -1266,7 +1266,7 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.30
 
-Peak ranking score: 14 (after UHC S53)
+Peak ranking score: 13 (after UHC S53)
 
 Highest rank: 27th (x1, last achieved in UHC S53)
 
@@ -1474,9 +1474,9 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.21
 
-Peak ranking score: 7 (after UHC S52)
+Peak ranking score: 6 (after UHC S52)
 
-Highest rank: 32nd (x1, last achieved in UHC S52)
+Highest rank: 33rd (x1, last achieved in UHC S52)
 
 Last UHC season: S52 (27/01/2024)
 
@@ -1526,9 +1526,9 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.16
 
-Peak ranking score: 3 (after UHC S61)
+Peak ranking score: 5 (after UHC S54)
 
-Highest rank: 42nd (x1, last achieved in UHC S55)
+Highest rank: 41st (x1, last achieved in UHC S55)
 
 Last UHC season: S54 (18/05/2024)
 
@@ -1578,9 +1578,9 @@ Highest number of kills in a game: 0
 
 Mean Survivalrate: 0.12
 
-Peak ranking score: 2 (after UHC S61)
+Peak ranking score: 3 (after UHC S54)
 
-Highest rank: 45th (x1, last achieved in UHC S55)
+Highest rank: 42nd (x1, last achieved in UHC S55)
 
 Last UHC season: S54 (18/05/2024)
 

@@ -17,7 +17,7 @@ public record Connection(int player1, int player2, List<Double> seasons) {
     }
 
     /** Writes whole seasons without decimals, for example 62 and 45.1. */
-    private static String format(double season) {
+    public static String format(double season) {
         return season == Math.rint(season) ? String.valueOf((long) season) : String.valueOf(season);
     }
 }

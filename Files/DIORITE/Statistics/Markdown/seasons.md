@@ -32,14 +32,14 @@
 | 42 | 2021-08-06 | 11 | **TheDinoGame**, ThurianBodan | TheDinoGame (6 kills) | Snodog627 | jonmo0105 | \_HexGamer | PerfidyIsKey | Pimmie36 |
 | 41 | 2021-06-19 | 13 | **Mr9Madness**, **PerfidyIsKey**\*\*\*\* | Mr9Madness, TheDinoGame (3 kills) | TheDinoGame | ThurianBodan | jonmo0105 | jonmo0105 | CorruptUncle |
 | 40 | 2021-04-24 | 11 | **SpookySpiker**, **TheDinoGame** | TheDinoGame, \_HexGamer (3 kills) | \_HexGamer | Snodog627 | Kalazniq | Vladik71 | None |
-| 39 | 2021-01-02 | 14 | **TheDinoGame**, **\_HexGamer**\*\*\* | TheDinoGame (10 kills) | TheDinoGame (W) | SpookySpiker | Bobdafish | Snodog627 | Clockweiz, Eason950116, SpookySpiker |
+| 39 | 2021-01-02 | 14 | **TheDinoGame**, **\_HexGamer**\*\*\* | TheDinoGame (9 kills) | TheDinoGame (W) | SpookySpiker | Bobdafish | Snodog627 | Clockweiz, Eason950116, SpookySpiker |
 | 38 | 2020-11-07 | 15 | **Snodog627**, **viccietors**\*\* | Snodog627 (4 kills) | Bobdafish | Alanaenae | viccietors (W) | PerfidyIsKey, Snodog627 (W) | Alanaenae, jk20028, N\_G0n |
 | 37 | 2020-08-22 | 12 | **Bobdafish**, **TheDinoGame** | TheDinoGame (6 kills) | TheDinoGame (W) | Kalazniq | jonmo0105 | Mr9Madness | None |
 | 36 | 2020-07-11 | 12 | **Bobdafish**, **TheDinoGame**, W0omy\*\* | Bobdafish (3 kills) | Snodog627 | Th3Flash05 | Vladik71 | PerfidyIsKey | Bobdafish (W), Rayqson, viccietors, \_HexGamer |
 | 35 | 2020-06-13 | 6 | **Th3Flash05**, **PerfidyIsKey**\*\* | Mr9Madness (2 kills) | Mr9Madness | PerfidyIsKey (W) | Mr9Madness | Mr9Madness | None |
 | 34 | 2020-02-16 | 5 | **jonmo0105** | jonmo0105 (2 kills) | Snodog627 | PerfidyIsKey | Th3Flash05 | jonmo0105 (W) | None |
 | 33 | 2019-12-15 | 12 | **jonmo0105**, PerfidyIsKey, Snodog627 | jonmo0105 (5 kills) | Snodog627 (W) | Kalazniq | Th3Flash05 | Pfalz\_ | BAAPABUGGETS, Th3Flash05 |
-| 32 | 2019-09-15 | 9 | **Kalazniq**, **Mr9Madness**, jonmo0105\*\* | Kalazniq, Mr9Madness, TheDinoGame (2 kills) | Kalazniq (W) | ThurianBodan | Mr9Madness | PerfidyIsKey | TheDinoGame |
+| 32 | 2019-09-15 | 9 | **Kalazniq**, **Mr9Madness**, jonmo0105\*\* | Kalazniq, Mr9Madness, TheDinoGame (2 kills) | Kalazniq (W) | ThurianBodan | Mr9Madness (W) | PerfidyIsKey | TheDinoGame |
 | 31 | 2019-07-20 | 6 | **jonmo0105**, **ThurianBodan**, PerfidyIsKey | PerfidyIsKey, Snodog627, ThurianBodan (1 kill) | PerfidyIsKey (W) | Pfalz\_ | Snodog627 | *Unknown*\* | jonmo0105 (W) |
 | 30 | 2019-05-19 | 6 | **Snodog627**, Vladik71\*\* | Mr9Madness, PerfidyIsKey, ThurianBodan (1 kill) | ThurianBodan | Vladik71 (W) | PerfidyIsKey | Mr9Madness | None |
 | 29 | 2019-02-24 | 8 | **Mr9Madness**, **ThurianBodan** | Mr9Madness (3 kills) | Kalazniq | Tiba101 | Vladik71 | Mr9Madness (W) | None |
@@ -51,13 +51,13 @@
 | 23 | 2018-01-06 | 5 | **Snodog627**, Smashking242 | Snodog627 (2 kills) | PR0BA | MissTutuPrincess | PR0BA | Snodog627 (W) | None |
 | 22 | 2017-10-08 | 5 | **lilskrut**, **Snodog627**, Pfalz\_ | Snodog627 (2 kills) | Snodog627 (W) | Pfalz\_ (W) | PR0BA | Pfalz\_ (W) | lilskrut (W), Pfalz\_ (W) |
 | 21 | 2017-06-10 | 6 | **k3hba**, **Mr8Madness**, Mr9Madness | Mr8Madness (2 kills) | Kalazniq | Mr9Madness (W) | Vladik71 | Mr9Madness (W) | None |
-| 20 | 2017-03-19 | 12 | **Mr9Madness**, **W0omy** | Smashking242 (3 kills) | Smashking242 | Mr8Madness | MissTutuPrincess | Mr9Madness (W) | None |
+| 20 | 2017-03-19 | 12 | **Mr9Madness**, **W0omy** | Smashking242 (2 kills) | Smashking242 | Mr8Madness | MissTutuPrincess | Mr9Madness (W) | None |
 | 19 | 2016-12-18 | 6 | **Kalazniq**, PR0BA | Kalazniq (2 kills) | SGT\_Prostidude | MTM707 | Snodog627 | Kalazniq (W) | None |
 | 18 | 2016-11-19 | 9 | **MTM707**, **PR0BA**, **Snodog627** | PR0BA, Snodog627 (1 kill) | PR0BA (W) | Mr8Madness | Xytaes | PR0BA (W) | None |
 | 17 | 2016-10-08 | 6 | **naaktgeboren**, **Snodog627** | Snodog627 (2 kills) | Smashking242 | Kalazniq | Smashking242 | Mr9Madness | None |
 | 16 | 2016-08-16 | 5 | **Snodog627** | Snodog627 (2 kills) | Mr9Madness | P\_Earl\_ | W0omy | Mr9Madness | None |
 | 15 | 2016-07-25 | 9 | **naaktgeboren**, Snodog627, Tiba101 | Snodog627 (3 kills) | Snodog627 (W) | zozozofun | Kalazniq | Snodog627 (W) | zozozofun |
-| 14 | 2016-07-06 | 9 | **PR0BA**, **Smashking242**, **Xytaes** | Mr8Madness (2 kills) | Mr8Madness | Kalazniq | Vladik71 | Vladik71 | Kalazniq, Smashking242 (W), Vladik71, Xytaes (W) |
+| 14 | 2016-07-06 | 9 | **PR0BA**, **Smashking242**, **Xytaes** | Mr8Madness, Mr9Madness, Vladik71, Xytaes (1 kill) | Mr9Madness | Kalazniq | Vladik71 | Vladik71 | Kalazniq, Smashking242 (W), Vladik71, Xytaes (W) |
 | 13 | 2016-05-28 | 9 | **Tiba101**, BV502, k3hba | Tiba101 (3 kills) | Tiba101 (W) | BV502 (W) | MTM707 | Mr9Madness | REZYC |
 | 12 | 2016-03-13 | 9 | **MTM707**, **Snodog627** | MTM707 (4 kills) | MTM707 (W) | Tiba101 | Jonzillah | PR0BA | MTM707 (W) |
 | 11 | 2015-12-22 | 8 | **Mr8Madness**, **PR0BA** | BV502, k3hba, Mr8Madness, PR0BA, Tiba101, SGT\_Prostidude (1 kill) | Tiba101 | Snodog627 | k3hba | Mr9Madness | k3hba, Mr8Madness (W) |
@@ -68,7 +68,7 @@
 | 6 | 2015-02-24 | 6 | **redblack5**, **W0omy**, Mr9Madness | W0omy (2 kills) | Snodog627 | Mr9Madness (W) | PR0BA | Snodog627 | MissTutuPrincess |
 | 5B | 2014-12-23 | 2 | **Mr9Madness** | Mr9Madness (1 kill) | Mr9Madness (W) | Snodog627 | Snodog627 | Snodog627 | None |
 | 5A | 2014-12-23 | 2 | **Snodog627** | Snodog627 (1 kill) | Snodog627 (W) | PR0BA | PR0BA | Snodog627 (W) | None |
-| 4 | 2014-10-21 | 6 | **Snodog627**, redblack5 | P\_Earl\_ (3 kills) | Mr9Madness | *P\_Earl\_*, W0omy | P\_Earl\_ | Mr9Madness | redblack5 (W) |
+| 4 | 2014-10-21 | 6 | **Snodog627**, redblack5 | P\_Earl\_ (3 kills) | Mr9Madness | W0omy | P\_Earl\_ | Mr9Madness | redblack5 (W) |
 | 3 | 2014-08-19 | 5 | **Mr9Madness**, PR0BA | Mr9Madness, Snodog627 (1 kill) | Snodog627 | SGT\_Prostidude | Snodog627 | PR0BA (W) | None |
 | 2 | 2014-05-22 | 7 | **Snodog627**, **Tiba101**, P\_Earl\_ | Tiba101 (2 kills) | Snodog627 (W) | Mr9Madness | naaktgeboren | W0omy | P\_Earl\_ (W), naaktgeboren |
 | 1 | 2014-04-30 | 6 | **Mr9Madness**, W0omy | Mr9Madness, Tiba101 (1 kill) | Tiba101 | SGT\_Prostidude | Tiba101 | Tiba101 | Mr9Madness (W), PR0BA, SGT\_Prostidude, Snodog627, Tiba101, W0omy (W) |

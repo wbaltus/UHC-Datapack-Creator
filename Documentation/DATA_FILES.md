@@ -66,14 +66,15 @@ The number of participants also determines the size of the world and the number 
 
 ## previousNames.txt
 
-`identifier,previous name`
+`identifier,previous name,previous name`
 
 ```
+24,Furrian78,ThurianBohan
 33,Xx__HexGamer__xX
 ```
 
-If a player changes their name, add the old name here, with one name per line. `add-season` and `add-rank` then replace it by the current
-name, also if it is in the name of a wolf. The current name is in `players.txt` and the statistics: change it there, and in the texts in
+If a player changes their name, add the old name here. The files in `Seasons/` can then have the old or the current name. The tools use
+the current name, also if it is in the name of a wolf. The current name is in `players.txt` and the statistics: change it there, and in the texts in
 `Reddit/`.
 
 ## controlPoints.txt
@@ -187,8 +188,7 @@ S58,23,2025-04-19,2,no_winner,disqualified:ANDRIQS
 For a new season, add a line such as `rule:no_winner,disqualified:ANDRIQS` to its file in [`Seasons/`](#seasons). The texts for Reddit then
 have no winner. Add a note that explains why to `stats-1.md` yourself.
 
-To change the rules of an older season, edit its line in the latest file. The ranks in that file only change when they are calculated again,
-which happens with the next season.
+To change the rules of an older season, add or change this line in its file, and use `update-stats`.
 
 ## Reddit
 
@@ -209,6 +209,18 @@ before you use `add-season`, see [After the season](../README.md#after-the-seaso
 The files of S40, S54 and S55 are from recordings. The others up to S61 are made from the statistics, the texts for Reddit and
 `playerConnections.txt`. Their first line says what is not known: teams without a known color are called `Team 1`, `Team 2` and so on. The
 tests compare all files with the statistics.
+
+**These files are leading for all statistics.** After a correction, use this command:
+
+```
+./gradlew -q :uhc-tools:run --args="update-stats"
+```
+
+It calculates the latest file in `Statistics/` again, with the whole history of the ranks, and the teams in it. It also updates the ranks in
+`players.txt`, and `seasonData.txt`, `playerConnections.txt`, the texts in `Reddit/` and the pages. Notes that were written by hand in
+`Reddit/` stay, such as the mark for a suicide. `./gradlew build` fails if a correction is not in the statistics yet.
+
+Use a line with `//` to explain a difference with older statistics.
 
 ```
 season:S63
@@ -238,7 +250,7 @@ These rules are the same as in the results of earlier seasons:
 - **Position:** living winners are first. The other living players share the last position of the living. The dead follow, and the first
   death has the last position.
 - **Kills:** a kill on a teammate only counts if one of the two is a traitor. A kill of a traitor on another traitor never counts, also if
-  they are in different teams. Kills after the victory do not count for the ranks, but they do on Reddit, with a note.
+  they are in different teams. Such a kill is only in the death tracker on Reddit, with `(Team kill)`. Kills after the victory do not count for the ranks, but they do on Reddit, with a note.
 - **Last kill of the match:** if this is a kill on somebody on the same side, after the victory, it is not in the lists on Reddit, as a kill
   or as a death. A kill of a traitor on a loyal teammate is. The file of the season has the death in both cases.
 - **Winners:** the whole team without its traitors, or all traitors.

@@ -1,5 +1,6 @@
 // Made from the statistics. Not known: the colours of the teams.
 // The team of ANDRIQS was disqualified due to breaking the rules.
+// Earlier ranks were calculated as if the two players of the first team did win.
 season:S58
 date:2025-04-19
 rule:no_winner,disqualified:ANDRIQS

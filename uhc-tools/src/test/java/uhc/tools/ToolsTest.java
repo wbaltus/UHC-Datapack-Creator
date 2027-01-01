@@ -7,6 +7,7 @@ import uhc.core.data.CommunityFiles;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -30,10 +31,9 @@ class ToolsTest {
 
     @Test
     void calculatesTheRanksOfS62() throws IOException {
-        final StatData data = StatData.load(STATISTICS.resolve("DataS61.txt"));
+        final StatData data = untilS61();
         SeasonResults.read(RESULTS, PreviousNames.NONE).addTo(data);
 
-        // The number of times that players were together is not compared: four of those differ between the two files
         final StatData expected = StatData.load(STATISTICS.resolve("DataS62.txt"));
         assertEquals(expected.seasons, data.seasons);
         assertEquals(expected.players.size(), data.players.size());
@@ -51,6 +51,13 @@ class ToolsTest {
             assertArrayEquals(player.rankPosition, actual.rankPosition, ROUNDING, player.name);
             assertArrayEquals(player.performanceScore, actual.performanceScore, ROUNDING, player.name);
         }
+        assertEquals(expected.connections.stream().map(Arrays::toString).toList(), data.connections.stream().map(Arrays::toString).toList());
+    }
+
+    /** DataS61.txt was made before later corrections, so only its players and the names of its seasons are used. */
+    static StatData untilS61() throws IOException {
+        final StatData old = StatData.load(STATISTICS.resolve("DataS61.txt"));
+        return StatsUpdate.calculate(old, StatsUpdate.readReports(COMMUNITY, old));
     }
 
     @Test

@@ -86,6 +86,7 @@ The other classes in `uhc.plugin`: `UhcPlugin` starts everything, `UhcCommand` i
 | Calculate kills, positions and winners | `SeasonReport` |
 | Seasons that count differently | `SeasonRules` |
 | Players who changed their name | `PreviousNames` |
+| Calculate everything again after a correction | `StatsUpdate` |
 | Change the files: `add-season` | `SeasonUpdate`, with `RankDetermine` for the ranks, `StatsPost`, `RedditText` and `RedditFiles` for Reddit, and `StatsPages` for GitHub |
 
 If you change an event in `MatchLog`, also change `MatchLogReader` and the

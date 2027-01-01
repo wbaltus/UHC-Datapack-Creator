@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -37,6 +38,12 @@ public final class StatsPost {
     /** In the death tracker, for a kill by somebody who is disqualified. */
     private static final String INVALID_KILL = "\\*\\*";
 
+    private static final List<String> SEASON_SECTIONS = List.of("Winner(s)", "Most Kills", "Shark Bait", "Last Death", "First Blood", "Iron Man", "Debutants");
+    private static final List<String> RANKED_SECTIONS = List.of("Most Wins", "Most deadly");
+    private static final Pattern NOTE = Pattern.compile("(?:\\\\[*^])+$");
+    private static final Pattern COUNT = Pattern.compile(" \\(\\d+ kills?\\)$");
+    private static final Pattern REMARK = Pattern.compile(" \\((?!S\\d)[^)]*\\)$");
+
     private final List<String> paragraphs;
 
     public StatsPost(String firstPart, String secondPart) {
@@ -61,8 +68,7 @@ public final class StatsPost {
 
     /** @return the last season in the post, such as 52. */
     public String lastSeason() {
-        final Matcher matcher = SEASON.matcher(paragraphs.get(lastSeasonRow("Winner(s)")));
-        return matcher.matches() ? matcher.group(1) : "";
+        return matches("Winner(s)", SEASON).map(matcher -> matcher.group(1)).reduce((first, second) -> second).orElse("");
     }
 
     /** @return whether the player is in the list of players that took part. */
@@ -95,7 +101,8 @@ public final class StatsPost {
         for (Death death : deaths) {
             final String killer = report.killer(death);
             final boolean isInvalid = killer != null && report.rules.isDisqualified(killer);
-            if (!death.cause().equals(SeasonReport.RETIREMENT) && !isInvalid) {
+            // Somebody who kills a player on the same side does not get a kill. It is only a death, with a note
+            if (!death.cause().equals(SeasonReport.RETIREMENT) && !isInvalid && !report.isTeamKill(death)) {
                 addRanked("Most deadly", escape(killer == null ? death.cause() : killer),
                         escape(death.victim()) + " (" + shortName + ")" + (death.afterVictory() ? AFTER_VICTORY : ""));
             }
@@ -106,9 +113,10 @@ public final class StatsPost {
         final int most = report.players().stream().mapToInt(player -> report.kills(player, true)).max().orElse(0);
         addSeason("Most Kills", title + (most == 0 ? "None" : names(report.players(), player -> report.kills(player, true) == most, StatsPost::escape)
                 + " (" + most + (most == 1 ? " kill)" : " kills)")));
-        addSeason("Shark Bait", title + (deaths.isEmpty() ? "None" : name.apply(deaths.getFirst().victim())));
+        addSeason("Shark Bait", title + deaths.stream().filter(death -> !death.cause().equals(SeasonReport.RETIREMENT)).findFirst()
+                .map(death -> name.apply(death.victim())).orElse("None"));
         addSeason("Last Death", title + (deaths.isEmpty() ? "None" : name.apply(deaths.getLast().victim())));
-        deaths.stream().map(report::killer).filter(killer -> killer != null && !report.rules.isDisqualified(killer)).findFirst()
+        deaths.stream().filter(death -> !report.isTeamKill(death)).map(report::killer).filter(killer -> killer != null && !report.rules.isDisqualified(killer)).findFirst()
                 .ifPresent(killer -> addSeason("First Blood", title + name.apply(killer)));
         addSeason("Iron Man", title + (report.ironMen.isEmpty() ? "*Unknown*" : names(report.ironMen, player -> true, name)));
         addSeason("Debutants", title + (report.newPlayers.isEmpty() ? "None" : names(report.newPlayers, player -> true, name)));
@@ -140,21 +148,26 @@ public final class StatsPost {
                 inside = true;
             }
         }
-        if (rows.isEmpty()) throw new IllegalArgumentException("The post with statistics has no section " + title + ".");
+        if (paragraphs.stream().noneMatch(paragraph -> paragraph.startsWith("**" + title))) {
+            throw new IllegalArgumentException("The post with statistics has no section " + title + ".");
+        }
         return rows;
     }
 
-    private int lastSeasonRow(String title) {
-        return lastRow(title, SEASON);
-    }
-
-    private int lastRow(String title, Pattern pattern) {
-        return section(title).stream().filter(row -> pattern.matcher(paragraphs.get(row)).matches()).reduce((first, second) -> second)
-                .orElseThrow(() -> new IllegalArgumentException("The section " + title + " is empty."));
+    /** @return the place after the last line with this pattern. In an empty section, this is the place before the notes. */
+    private int end(String title, Pattern pattern) {
+        int end = -1;
+        for (int i = 0; i < paragraphs.size() && end < 0; i++) {
+            if (paragraphs.get(i).startsWith("**" + title)) end = i + 1;
+        }
+        for (int row : section(title)) {
+            if (pattern.matcher(paragraphs.get(row)).matches() || paragraphs.get(row).startsWith("*") && !paragraphs.get(row).startsWith("**")) end = row + 1;
+        }
+        return end;
     }
 
     private void addSeason(String title, String line) {
-        paragraphs.add(lastSeasonRow(title) + 1, line);
+        paragraphs.add(end(title, SEASON), line);
     }
 
     /** Adds to the line of a player in the death tracker, or makes a new line at the end. */
@@ -166,7 +179,7 @@ public final class StatsPost {
                 return;
             }
         }
-        paragraphs.add(lastRow("Death Tracker", TRACKED) + 1, "**" + player + ":** " + text);
+        paragraphs.add(end("Death Tracker", TRACKED), "**" + player + ":** " + text);
     }
 
     record Entry(String name, int count, String items) {}
@@ -204,6 +217,90 @@ public final class StatsPost {
         return section(title).stream().map(row -> pattern.matcher(paragraphs.get(row))).filter(Matcher::matches);
     }
 
+    // ---- Calculating everything again ----
+
+    /**
+     * Makes all lists again from the seasons. The marks of notes that were written by hand, such as a suicide, stay if the line still says
+     * the same. So does the order of players with the same count.
+     */
+    public void replaceSeasons(List<SeasonReport> reports) {
+        final StatsPost calculated = new StatsPost(String.join("\n\n", paragraphs.subList(0, paragraphs.indexOf(SECOND_PART) - 1)), secondPart());
+        calculated.clear();
+        reports.forEach(calculated::add);
+
+        for (String title : SEASON_SECTIONS) {
+            final Map<String, String> old = seasons(title);
+            replace(title, SEASON, calculated.seasons(title).entrySet().stream().map(season -> "**Season " + season.getKey() + ":** "
+                    + keepNotes(old.getOrDefault(season.getKey(), ""), season.getValue())).toList());
+        }
+        for (String title : RANKED_SECTIONS) {
+            final List<Entry> old = ranked(title);
+            final List<String> order = old.stream().map(Entry::name).toList();
+            final Map<String, String> items = new HashMap<>();
+            old.forEach(entry -> List.of(entry.items().split(", ")).forEach(item -> items.put(entry.name() + withoutNotes(item), item)));
+            final List<Entry> entries = calculated.ranked(title).stream()
+                    .sorted(Comparator.comparingInt((Entry entry) -> -entry.count()).thenComparingInt(entry -> place(order, entry.name()))).toList();
+            replace(title, RANKED, entries.stream().map(entry -> format(entries, new Entry(entry.name(), entry.count(),
+                    Stream.of(entry.items().split(", ")).map(item -> keepNote(items.get(entry.name() + withoutNotes(item)), item))
+                            .collect(Collectors.joining(", "))))).toList());
+        }
+
+        final String title = "Death Tracker";
+        final Map<String, List<String>> old = deaths();
+        final List<String> order = List.copyOf(old.keySet());
+        final Map<String, String> items = new HashMap<>();
+        old.forEach((name, lines) -> lines.forEach(line -> List.of(line.split(", ")).forEach(item -> items.put(name + withoutNotes(item), item))));
+        replace(title, TRACKED, calculated.deaths().entrySet().stream().sorted(Comparator.comparingInt(player -> place(order, player.getKey())))
+                .map(player -> "**" + player.getKey() + ":** " + Stream.of(player.getValue().getFirst().split(", "))
+                        .map(item -> keepNote(items.get(player.getKey() + withoutNotes(item)), item)).collect(Collectors.joining(", "))).toList());
+    }
+
+    private static int place(List<String> order, String name) {
+        return order.contains(name) ? order.indexOf(name) : order.size();
+    }
+
+    private static String withoutNotes(String text) {
+        return REMARK.matcher(NOTE.matcher(text).replaceAll("")).replaceAll("");
+    }
+
+    /** @return the calculated text, with the remark and the mark that only the old text has. */
+    private static String keepNote(String old, String calculated) {
+        if (old == null || NOTE.matcher(calculated).find()) return calculated;
+        final String withRemark = NOTE.matcher(old).replaceAll("");
+        final String remark = withRemark.substring(withoutNotes(old).length());
+        final String mark = old.substring(withRemark.length());
+        // Remarks about a kill and marks for kills after the victory are calculated, so an old one is not correct anymore
+        return calculated + (remark.contains("kill)") || !withoutNotes(calculated).equals(calculated) ? "" : remark)
+                + (mark.equals(AFTER_VICTORY) ? "" : mark);
+    }
+
+    /** Players in another order, or the mark of a note, are not a difference. */
+    private static String keepNotes(String old, String calculated) {
+        final boolean isUnknown = calculated.startsWith("*Unknown*") && old.startsWith("*") && !old.startsWith("**");
+        return isUnknown || parts(old).equals(parts(calculated)) ? old : calculated;
+    }
+
+    private static List<String> parts(String text) {
+        final String plain = NOTE.matcher(text).replaceAll("").replace("\\", "");
+        final Matcher count = COUNT.matcher(plain);
+        final String names = count.find() ? plain.substring(0, count.start()) + ", " + count.group() : plain;
+        return Stream.of(names.split(", ")).sorted().toList();
+    }
+
+    private void clear() {
+        SEASON_SECTIONS.forEach(title -> replace(title, SEASON, List.of()));
+        RANKED_SECTIONS.forEach(title -> replace(title, RANKED, List.of()));
+        replace("Death Tracker", TRACKED, List.of());
+    }
+
+    /** Replaces the lines of a section. Its title and notes stay. */
+    private void replace(String title, Pattern pattern, List<String> lines) {
+        final List<Integer> rows = section(title).stream().filter(row -> pattern.matcher(paragraphs.get(row)).matches()).toList();
+        final int start = rows.isEmpty() ? end(title, pattern) : rows.getFirst();
+        rows.reversed().forEach(row -> paragraphs.remove((int) row));
+        paragraphs.addAll(start, lines);
+    }
+
     // ---- Changing ----
 
     /** Adds one to the count of somebody, and puts the list in order again. Without a change in the count, the order stays the same. */
@@ -226,10 +323,11 @@ public final class StatsPost {
         entries.sort(Comparator.comparingInt(Entry::count).reversed());
 
         final List<String> lines = new ArrayList<>();
-        for (Entry entry : entries) {
-            lines.add("**" + StatMath.ordinal(place(entries, entry)) + "-" + entry.name() + " (" + entry.count() + "):** " + entry.items());
-        }
-        paragraphs.subList(rows.getFirst(), rows.getLast() + 1).clear();
-        paragraphs.addAll(rows.getFirst(), lines);
+        for (Entry entry : entries) lines.add(format(entries, entry));
+        replace(title, RANKED, lines);
+    }
+
+    private static String format(List<Entry> entries, Entry entry) {
+        return "**" + StatMath.ordinal(place(entries, entry)) + "-" + entry.name() + " (" + entry.count() + "):** " + entry.items();
     }
 }

@@ -1,0 +1,13 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S25
+date:2018-07-14
+new:PerfidyIsKey
+team:Team 1,Snodog627,ThurianBodan
+team:Team 2,Tiba101,Vladik71
+team:Team 3,Kalazniq,PerfidyIsKey
+iron:Vladik71
+death:PerfidyIsKey,Creeper
+death:Kalazniq,Gravity
+death:Vladik71,Gravity
+death:Tiba101,ThurianBodan
+victory:last_alive,Team 1

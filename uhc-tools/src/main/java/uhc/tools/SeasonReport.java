@@ -13,6 +13,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 
 /**
  * Everything that happened in a season, from a text file that is made from the server log. The kills, positions and winners are
@@ -26,6 +27,7 @@ public final class SeasonReport {
     private static final String LAST_ALIVE = "last_alive";
     private static final String CONTROL_POINT = "control_point";
     private static final String NONE = "none";
+    private static final String NOBODY = "-";
 
     /** @param cause a player, the wolf of a player, or something else such as Gravity. */
     public record Death(String victim, String cause, boolean afterVictory) {}
@@ -39,7 +41,8 @@ public final class SeasonReport {
     final Set<String> ironMen = new LinkedHashSet<>();
     /** The deaths after which a player did not come back, in order. */
     final List<Death> deaths = new ArrayList<>();
-    /** The winning team, {@link #TRAITORS}, or {@code null} if nobody won. */
+    SeasonRules rules = SeasonRules.NONE;
+    /** The first team, {@link #TRAITORS}, or {@code null} if there is none. With some rules, they do not win: see {@link #winners}. */
     String winner;
     /** Whether the Control Point was captured. This is called a Time Victory on Reddit. */
     boolean captured;
@@ -51,6 +54,15 @@ public final class SeasonReport {
     }
 
     public List<String> winners() {
+        return rules.hasWinner() ? firstPlayers() : List.of();
+    }
+
+    /** The players who are first, also if they do not get the win. */
+    private List<String> firstPlayers() {
+        return firstTeam().stream().filter(player -> !rules.isDisqualified(player)).toList();
+    }
+
+    private List<String> firstTeam() {
         if (winner == null) return List.of();
         if (winner.equals(TRAITORS)) return players().stream().filter(traitors::contains).toList();
         return teams.get(winner).stream().filter(player -> !traitors.contains(player)).toList();
@@ -79,10 +91,12 @@ public final class SeasonReport {
         return isInSameTeam(killer, death.victim()) && traitors.contains(killer) && !traitors.contains(death.victim());
     }
 
-    /** @return whether somebody killed a teammate that was on the same side. Such a kill does not count. */
+    /** @return whether somebody killed a player on the same side. Such a kill does not count. All traitors are on the same side. */
     public boolean isTeamKill(Death death) {
         final String killer = killer(death);
-        return isInSameTeam(killer, death.victim()) && traitors.contains(killer) == traitors.contains(death.victim());
+        final boolean isTraitor = traitors.contains(killer);
+        if (isTraitor != traitors.contains(death.victim())) return false;
+        return isTraitor || isInSameTeam(killer, death.victim());
     }
 
     private boolean isInSameTeam(String player1, String player2) {
@@ -91,17 +105,20 @@ public final class SeasonReport {
 
     /** @param all whether kills after the victory count. They do for Reddit, but not for the ranks. */
     public int kills(String player, boolean all) {
+        if (rules.isDisqualified(player)) return 0;
         return (int) deaths.stream().filter(death -> (all || !death.afterVictory()) && player.equals(killer(death)) && !isTeamKill(death)).count();
     }
 
     /**
      * The players who are dead get a position in the order of their deaths. Living winners are first, and the other living players
-     * share the last position of the living.
+     * share the last position of the living. Disqualified players are last.
      */
     public SeasonResults toResults() {
         final List<String> players = players();
         final List<String> winners = winners();
-        final List<String> dead = deaths.stream().filter(death -> !death.afterVictory()).map(Death::victim).toList();
+        final List<String> first = firstPlayers();
+        final List<String> dead = Stream.concat(rules.disqualified().stream(), deaths.stream().filter(death -> !death.afterVictory())
+                .map(Death::victim).filter(victim -> !rules.isDisqualified(victim))).toList();
         final List<Result> results = new ArrayList<>();
         teams.forEach((team, members) -> {
             for (String player : members) {
@@ -109,17 +126,18 @@ public final class SeasonReport {
                 if (dead.contains(player)) {
                     position = players.size() - dead.indexOf(player);
                 } else {
-                    position = winners.contains(player) ? 1 : players.size() - dead.size();
+                    position = first.contains(player) ? 1 : players.size() - dead.size();
                 }
                 results.add(new Result(player, team, kills(player, false), position, winners.contains(player)));
             }
         });
-        return new SeasonResults(season, date, List.copyOf(newPlayers), results);
+        return new SeasonResults(season, date, List.copyOf(newPlayers), results, rules);
     }
 
     // ---- File ----
 
-    public static SeasonReport read(Path file) throws IOException {
+    /** @param names changes old names of players to their current name. */
+    public static SeasonReport read(Path file, PreviousNames names) throws IOException {
         final SeasonReport report = new SeasonReport();
         boolean decided = false;
         for (String line : Files.readAllLines(file)) {
@@ -128,16 +146,18 @@ public final class SeasonReport {
                 final String[] parts = line.split(":", 2);
                 if (parts.length < 2) throw new IllegalArgumentException("It needs a name, such as death:, before the values.");
                 final List<String> values = List.of(parts[1].trim().split("\\s*,\\s*"));
+                final List<String> players = values.equals(List.of(NOBODY)) ? List.of() : names.toCurrent(values);
                 switch (parts[0]) {
                     case "season" -> report.season = values.getFirst();
                     case "date" -> report.date = LocalDate.parse(values.getFirst());
-                    case "new" -> report.newPlayers.addAll(values);
-                    case "team" -> report.teams.put(values.getFirst(), values.subList(1, values.size()));
-                    case "traitor" -> report.traitors.addAll(values);
-                    case "iron" -> report.ironMen.addAll(values);
+                    case "new" -> report.newPlayers.addAll(players);
+                    case "team" -> report.teams.put(values.getFirst(), names.toCurrent(values.subList(1, values.size())));
+                    case "rule" -> report.rules = SeasonRules.parse(values);
+                    case "traitor" -> report.traitors.addAll(players);
+                    case "iron" -> report.ironMen.addAll(players);
                     case "death" -> {
                         if (values.size() != 2) throw new IllegalArgumentException("It needs a player and a cause.");
-                        report.deaths.add(new Death(values.get(0), values.get(1), decided));
+                        report.deaths.add(new Death(names.toCurrent(values.get(0)), names.causeToCurrent(values.get(1)), decided));
                     }
                     case "victory" -> {
                         if (decided) throw new IllegalArgumentException("There can be only one victory.");
@@ -170,13 +190,14 @@ public final class SeasonReport {
 
     private void check() {
         final List<String> players = players();
-        if (season == null || !season.matches("S\\d+(\\.\\d+)?")) throw new IllegalArgumentException("The season has to look like S62.");
+        if (season == null || !season.matches("S\\d+(\\.\\d+|[A-Z])?")) throw new IllegalArgumentException("The season has to look like S62.");
         if (date == null) throw new IllegalArgumentException("The date is missing.");
         if (players.size() < 2) throw new IllegalArgumentException("It needs at least two players.");
         if (new LinkedHashSet<>(players).size() != players.size()) throw new IllegalArgumentException("A player is in more than one team.");
         checkPlayers(players, newPlayers);
         checkPlayers(players, traitors);
         checkPlayers(players, ironMen);
+        checkPlayers(players, rules.disqualified());
         final List<String> victims = deaths.stream().map(Death::victim).toList();
         checkPlayers(players, victims);
         for (String victim : victims) {
@@ -200,6 +221,7 @@ public final class SeasonReport {
         lines.add("// Check this file, and correct it where needed. The kills, positions and winners are calculated from it.");
         lines.add("season:" + season);
         lines.add("date:" + date);
+        if (!rules.format().isEmpty()) lines.add("rule:" + String.join(",", rules.format()));
         newPlayers.forEach(player -> lines.add("new:" + player));
         teams.forEach((team, members) -> lines.add("team:" + team + "," + String.join(",", members)));
         traitors.forEach(player -> lines.add("traitor:" + player));

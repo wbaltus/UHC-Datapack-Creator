@@ -16,8 +16,8 @@
 | 57 | 2024-12-14 | 17 | **ANDRIQS**, Joker447xd9 | ANDRIQS (8 kills) | JOPONOS | JacobWouter | Vogelfan | Sachi\_Senpai | iron\_crate, JacobWouter, sanswithagun |
 | 56 | 2024-09-28 | 15 | **Mr9Madness**, **Sachi\_Senpai**\*\*\*\* | Mr9Madness (4 kills) | Mr9Madness (W) | mrminebase | ThunderZinogre | ThunderZinogre | ThunderZinogre |
 | 55 | 2024-08-17 | 22 | None\*\*\*\*\*\* | Arrownymes, jonmo0105 (4 kills) | Arrownymes | EarthKun1 | amiazukiN | *None*\*\* | Arrownymes, Sachi\_Senpai, smilerification |
-| 54 | 2024-05-18 | 24 | **Joker447xd9**, **Cthuleric**\*\* | ANDRIQS (11 kills) | JOPONOS | blacksnake29 | Joker447xd9 (W) | NekoBotUwU | amiazukiN, ANDRIQS, Cthuleric (W), DAABlockshomes, Joker447xd9 (W), Mosu_2000 |
-| 53 | 2024-03-09 | 18 | **PerfidyIsKey**, **Vogelfan** | Vogelfan (4 kills) | PbQuinn | PwodY\_ | NekoBotUwU | Mr9Madness | BlueBlacky, Earthkun1, Leavd, PwodY\_, x\_Mylan\_x |
+| 54 | 2024-05-18 | 26 | **Joker447xd9**, **Cthuleric**\*\* | ANDRIQS (11 kills) | JOPONOS | blacksnake29 | NekoBotUwU | NekoBotUwU | amiazukiN, ANDRIQS, Cthuleric (W), DAABlockshomes, Joker447xd9 (W), Mosu_2000 |
+| 53 | 2024-03-09 | 18 | **PerfidyIsKey**, **Vogelfan** | Vogelfan (4 kills) | PbQuinn | PwodY\_ | NekoBotUwU | Mr9Madness | BlueBlacky, EarthKun1, Leavd, PwodY\_, x\_Mylan\_x |
 | 52 | 2024-01-27 | 15 | **blacksnake29**\*\* | TheDinoGame (5 kills) | Vogelfan | neokneipies | Snodog627 | Kalazniq, Mr9Madness, PbQuinn | Bertje13, blacksnake29 (W), Dan\_Fingerman, marckstef, neokneipies |
 | 51 | 2023-10-28 | 11 | **AurqSnqtcher**, **Kalazniq**, **Mr9Madness**\*\* | AurqSnqtcher, Vogelfan, JOPONOS (2 kills) | JOPONOS | mrminebase | Kalazniq (W) | Mr9Madness (W) | JOPONOS, mrminebase |
 | 50 | 2023-09-30 | 12 | **PerfidyIsKey**, **Vogelfan**, Vladik71\*\* | TheDinoGame (3 kills) | TheDinoGame | Mr9Madness | NekoBotUwU | Snodog627 | Vogelfan (W), NekoBotUwU, TheTolstar |
@@ -31,7 +31,7 @@
 | 43 | 2021-12-18 | 11 | **Mr9Madness**, Vladik71 | Mr9Madness (4 kills) | Snodog627 | Jayroon123 | SpookySpiker | Mr9Madness (W) | Jayroon123, PbQuinn |
 | 42 | 2021-08-06 | 11 | **TheDinoGame**, ThurianBodan | TheDinoGame (6 kills) | Snodog627 | jonmo0105 | \_HexGamer | PerfidyIsKey | Pimmie36 |
 | 41 | 2021-06-19 | 13 | **Mr9Madness**, **PerfidyIsKey**\*\*\*\* | Mr9Madness, TheDinoGame (3 kills) | TheDinoGame | ThurianBodan | jonmo0105 | jonmo0105 | CorruptUncle |
-| 40 | 2021-04-24 | 10 | **SpookySpiker**, **TheDinoGame** | TheDinoGame, \_HexGamer (3 kills) | \_HexGamer | Snodog627 | Kalazniq | Vladik71 | None |
+| 40 | 2021-04-24 | 11 | **SpookySpiker**, **TheDinoGame** | TheDinoGame, \_HexGamer (3 kills) | \_HexGamer | Snodog627 | Kalazniq | Vladik71 | None |
 | 39 | 2021-01-02 | 14 | **TheDinoGame**, **\_HexGamer**\*\*\* | TheDinoGame (10 kills) | TheDinoGame (W) | SpookySpiker | Bobdafish | Snodog627 | Clockweiz, Eason950116, SpookySpiker |
 | 38 | 2020-11-07 | 15 | **Snodog627**, **viccietors**\*\* | Snodog627 (4 kills) | Bobdafish | Alanaenae | viccietors (W) | PerfidyIsKey, Snodog627 (W) | Alanaenae, jk20028, N\_G0n |
 | 37 | 2020-08-22 | 12 | **Bobdafish**, **TheDinoGame** | TheDinoGame (6 kills) | TheDinoGame (W) | Kalazniq | jonmo0105 | Mr9Madness | None |

@@ -1,0 +1,35 @@
+// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+season:S52
+date:2024-01-27
+new:Bertje13
+new:blacksnake29
+new:Dan_Fingerman
+new:marckstef
+new:neokneipies
+team:Team 1,Snodog627,blacksnake29
+team:Team 2,Mr9Madness,Vermeil_Chan
+team:Team 3,Kalazniq,PbQuinn
+team:Team 4,PerfidyIsKey,marckstef
+team:Team 5,jonmo0105,Vogelfan
+team:Team 6,TheDinoGame,Bertje13
+team:Team 7,JOPONOS,neokneipies,Dan_Fingerman
+traitor:Snodog627
+traitor:Mr9Madness
+iron:Kalazniq
+iron:Mr9Madness
+iron:PbQuinn
+death:neokneipies,Vogelfan
+death:marckstef,TheDinoGame
+death:PerfidyIsKey,TheDinoGame
+death:Dan_Fingerman,Gravity
+death:Bertje13,Vogelfan
+death:jonmo0105,blacksnake29
+death:Vermeil_Chan,Mr9Madness
+victory:control_point,Team 1
+death:Mr9Madness,TheDinoGame
+death:Kalazniq,World Border
+death:PbQuinn,Mr9Madness
+death:JOPONOS,Mr9Madness
+death:blacksnake29,Snodog627
+death:Vogelfan,TheDinoGame
+death:Snodog627,TheDinoGame

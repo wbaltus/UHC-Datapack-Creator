@@ -1,0 +1,10 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S8
+date:2015-07-15
+new:Jonzillah
+team:Team 1,Snodog627,Jonzillah
+team:Team 2,Mr9Madness,P_Earl_
+iron:Mr9Madness
+death:P_Earl_,Snodog627
+death:Mr9Madness,Jonzillah
+victory:last_alive,Team 1

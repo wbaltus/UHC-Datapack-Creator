@@ -12,15 +12,17 @@ import java.util.List;
  * The results of one season, from a text file.
  *
  * @param newPlayers players that are not in the statistics yet. They get the next identifiers, in this order.
+ * @param rules      what is different about the results of this season
  */
-public record SeasonResults(String season, LocalDate date, List<String> newPlayers, List<Result> results) {
+public record SeasonResults(String season, LocalDate date, List<String> newPlayers, List<Result> results, SeasonRules rules) {
 
     /** The result of one player. Everybody on a team counts as playing together, also the traitors. */
     public record Result(String name, String team, int kills, int position, boolean won) {}
 
-    public static SeasonResults read(Path file) throws IOException {
+    public static SeasonResults read(Path file, PreviousNames names) throws IOException {
         String season = null;
         LocalDate date = null;
+        SeasonRules rules = SeasonRules.NONE;
         List<String> newPlayers = new ArrayList<>();
         List<Result> results = new ArrayList<>();
         for (String line : Files.readAllLines(file)) {
@@ -30,12 +32,14 @@ public record SeasonResults(String season, LocalDate date, List<String> newPlaye
                     season = line.substring("season:".length()).trim();
                 } else if (line.startsWith("date:")) {
                     date = LocalDate.parse(line.substring("date:".length()).trim());
+                } else if (line.startsWith("rule:")) {
+                    rules = SeasonRules.parse(List.of(line.substring("rule:".length()).trim().split("\\s*,\\s*")));
                 } else if (line.startsWith("new:")) {
                     newPlayers.add(line.substring("new:".length()).trim());
                 } else {
                     String[] values = line.split(",");
                     if (values.length != 5) throw new IllegalArgumentException("It needs 5 values.");
-                    results.add(new Result(values[0].trim(), values[1].trim(), Integer.parseInt(values[2].trim()),
+                    results.add(new Result(names.toCurrent(values[0].trim()), values[1].trim(), Integer.parseInt(values[2].trim()),
                             Integer.parseInt(values[3].trim()), readBoolean(values[4].trim())));
                 }
             } catch (IllegalArgumentException | DateTimeParseException e) {
@@ -45,7 +49,7 @@ public record SeasonResults(String season, LocalDate date, List<String> newPlaye
         if (season == null || date == null || results.isEmpty()) {
             throw new IOException(file + " needs a season, a date and the results of the players.");
         }
-        return new SeasonResults(season, date, newPlayers, results);
+        return new SeasonResults(season, date, newPlayers, results, rules);
     }
 
     private static boolean readBoolean(String value) {
@@ -72,18 +76,25 @@ public record SeasonResults(String season, LocalDate date, List<String> newPlaye
             if (names.indexOf(name) != names.lastIndexOf(name)) throw new IllegalArgumentException(name + " has more than one result.");
         }
 
-        data.seasons.add(new StatSeason(season, results.size(), date, (int) results.stream().filter(Result::won).count()));
+        for (String name : rules.disqualified()) {
+            if (!names.contains(name)) throw new IllegalArgumentException(name + " is disqualified, but has no result.");
+        }
+
+        final int winners = rules.hasWinner() ? (int) results.stream().filter(Result::won).count() : 0;
+        data.seasons.add(new StatSeason(season, results.size(), date, winners, rules));
         data.players.forEach(StatPlayer::addSeason);
         for (String name : newPlayers) data.players.add(new StatPlayer(name, data.seasons.size()));
 
         int last = data.seasons.size() - 1;
         for (Result result : results) {
             StatPlayer player = data.player(indexOf(data, result.name()));
+            player.active = true;
+            // Without ranks, the season is not in the statistics of the players. Who was in a team together still counts
+            if (!rules.ranked()) continue;
             player.kills[last] = result.kills();
             player.position[last] = result.position();
-            player.winner[last] = result.won() ? 1 : 0;
+            player.winner[last] = result.won() && rules.hasWinner() ? 1 : 0;
             player.participation[last] = 1;
-            player.active = true;
         }
         for (int i = 0; i < results.size(); i++) {
             for (int j = i + 1; j < results.size(); j++) {

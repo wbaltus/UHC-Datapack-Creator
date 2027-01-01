@@ -1,0 +1,12 @@
+// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+season:S35
+date:2020-06-13
+team:Team 1,Snodog627,Kalazniq
+team:Team 2,Mr9Madness,jonmo0105
+team:Team 3,PerfidyIsKey,Th3Flash05
+iron:Mr9Madness
+victory:control_point,Team 3
+death:PerfidyIsKey,Mr9Madness
+death:jonmo0105,Lava
+death:Th3Flash05,Mr9Madness
+death:Mr9Madness,Kalazniq

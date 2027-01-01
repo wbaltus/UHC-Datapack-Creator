@@ -1,0 +1,21 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S20
+date:2017-03-19
+team:Team 1,Snodog627,Kalazniq
+team:Team 2,Mr9Madness,W0omy
+team:Team 3,Tiba101,naaktgeboren
+team:Team 4,P_Earl_,MissTutuPrincess
+team:Team 5,Mr8Madness,Xytaes
+team:Team 6,Vladik71,Smashking242
+iron:Mr9Madness
+death:Mr8Madness,Skeleton
+death:Xytaes,Lava
+death:P_Earl_,Skeleton
+death:Snodog627,Blaze
+death:Kalazniq,Blaze
+death:Tiba101,Smashking242
+death:naaktgeboren,Smashking242
+death:Vladik71,Smashking242
+death:Smashking242,Vladik71
+death:MissTutuPrincess,Gravity
+victory:last_alive,Team 2

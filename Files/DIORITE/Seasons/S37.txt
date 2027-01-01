@@ -1,0 +1,21 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S37
+date:2020-08-22
+team:Team 1,Snodog627,ThurianBodan
+team:Team 2,Mr9Madness,W0omy
+team:Team 3,Kalazniq,Rayqson
+team:Team 4,Vladik71,viccietors
+team:Team 5,PerfidyIsKey,jonmo0105
+team:Team 6,TheDinoGame,Bobdafish
+iron:Mr9Madness
+death:Kalazniq,TheDinoGame
+death:Rayqson,TheDinoGame
+death:ThurianBodan,Bobdafish
+death:Snodog627,TheDinoGame
+death:Vladik71,Bobdafish
+death:viccietors,TheDinoGame
+death:W0omy,Bobdafish
+death:Mr9Madness,TheDinoGame
+death:PerfidyIsKey,Bobdafish
+death:jonmo0105,TheDinoGame
+victory:last_alive,Team 6

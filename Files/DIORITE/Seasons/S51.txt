@@ -1,0 +1,23 @@
+// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+season:S51
+date:2023-10-28
+new:JOPONOS
+new:mrminebase
+team:Team 1,Snodog627,NekoBotUwU,mrminebase
+team:Team 2,Mr9Madness,Kalazniq,AurqSnqtcher
+team:Team 3,Vladik71,PerfidyIsKey,viccietors
+team:Team 4,Vogelfan,JOPONOS
+traitor:PerfidyIsKey
+traitor:JOPONOS
+iron:Mr9Madness
+death:mrminebase,JOPONOS
+death:Vladik71,AurqSnqtcher
+death:PerfidyIsKey,Kalazniq
+death:viccietors,AurqSnqtcher
+death:Snodog627,JOPONOS
+death:JOPONOS,NekoBotUwU
+victory:control_point,Team 2
+death:Mr9Madness,Vogelfan
+death:AurqSnqtcher,Gravity
+death:NekoBotUwU,Mr9Madness
+death:Kalazniq,Vogelfan

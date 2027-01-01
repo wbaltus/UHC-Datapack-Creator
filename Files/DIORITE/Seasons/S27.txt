@@ -1,0 +1,16 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S27
+date:2018-10-20
+new:deuce__
+team:Team 1,Snodog627,deuce__
+team:Team 2,Mr9Madness,ThurianBodan
+team:Team 3,MissTutuPrincess,PerfidyIsKey
+team:Team 4,Kalazniq,Vladik71
+iron:Mr9Madness
+death:ThurianBodan,deuce__
+death:Kalazniq,Snodog627
+death:Vladik71,Snodog627
+death:Mr9Madness,Snodog627
+victory:control_point,Team 1
+death:PerfidyIsKey,Snodog627
+death:MissTutuPrincess,deuce__

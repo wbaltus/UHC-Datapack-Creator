@@ -1,0 +1,14 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S16
+date:2016-08-16
+team:Team 1,Snodog627
+team:Team 2,Mr9Madness
+team:Team 3,PR0BA
+team:Team 4,W0omy
+team:Team 5,P_Earl_
+iron:Mr9Madness
+death:P_Earl_,Skeleton
+death:PR0BA,Mr9Madness
+death:Mr9Madness,Snodog627
+death:W0omy,Snodog627's Wolf
+victory:last_alive,Team 1

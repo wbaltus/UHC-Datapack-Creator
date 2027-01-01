@@ -1,0 +1,20 @@
+season:S40
+date:2021-04-24
+team:Yellow,Mr9Madness,PerfidyIsKey
+team:Blue,viccietors,_HexGamer
+team:Red,Eason950116,Snodog627
+team:Purple,Kalazniq,ThurianBodan,Vladik71
+team:Green,SpookySpiker,TheDinoGame
+traitor:Mr9Madness
+traitor:Snodog627
+iron:Vladik71
+death:Snodog627,_HexGamer
+death:Eason950116,_HexGamer
+death:Mr9Madness,_HexGamer
+death:viccietors,Cave spider
+death:_HexGamer,Creeper
+death:ThurianBodan,PerfidyIsKey
+death:Vladik71,TheDinoGame
+death:PerfidyIsKey,TheDinoGame
+death:Kalazniq,TheDinoGame
+victory:last_alive,Green

@@ -1,0 +1,12 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S6
+date:2015-02-24
+new:MissTutuPrincess
+team:Team 1,Snodog627,PR0BA,MissTutuPrincess
+team:Team 2,Mr9Madness,W0omy,redblack5
+iron:Snodog627
+death:Mr9Madness,Snodog627
+death:MissTutuPrincess,W0omy
+death:Snodog627,PR0BA
+death:PR0BA,W0omy
+victory:last_alive,Team 2

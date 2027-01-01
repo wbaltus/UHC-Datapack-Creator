@@ -1,0 +1,13 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S7
+date:2015-04-29
+team:Team 1,Snodog627,P_Earl_
+team:Team 2,Mr9Madness,W0omy
+team:Team 3,redblack5,MissTutuPrincess
+iron:W0omy
+iron:Mr9Madness
+death:redblack5,Lava
+death:MissTutuPrincess,Lava
+death:Snodog627,Wither Skeleton
+death:P_Earl_,Blaze
+victory:last_alive,Team 2

@@ -7,6 +7,7 @@ import java.time.LocalDate;
  * @param players    number of participants
  * @param date       date on which the season was played
  * @param teamAmount number of members in the winning team
+ * @param rules      what is different about the results of this season
  */
-public record StatSeason(String name, int players, LocalDate date, int teamAmount) {
+public record StatSeason(String name, int players, LocalDate date, int teamAmount, SeasonRules rules) {
 }

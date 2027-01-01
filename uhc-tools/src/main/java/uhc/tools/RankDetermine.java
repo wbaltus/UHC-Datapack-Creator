@@ -23,7 +23,9 @@ public final class RankDetermine {
         double[] seasonKills = new double[seasonAmount];
         for (int i = 0; i < seasonAmount; i++) {
             weight[i] = weight(data.seasons.get(i).date(), lastDate);
-            for (StatPlayer player : data.players) seasonKills[i] += player.kills[i];
+            for (StatPlayer player : data.players) {
+                if (!data.seasons.get(i).rules().isDisqualified(player.name)) seasonKills[i] += player.kills[i];
+            }
         }
 
         for (StatPlayer player : data.players) {
@@ -32,12 +34,19 @@ public final class RankDetermine {
             double weightedPerformance = 0;
             double weightedParticipation = 0;
             for (int i = 0; i < seasonAmount; i++) {
+                StatSeason season = data.seasons.get(i);
+                if (!season.rules().ranked()) continue;
                 weightedParticipation += weight[i] * player.participation[i];
                 if (Double.isNaN(player.position[i])) continue;
+                if (season.rules().isDisqualified(player.name)) {
+                    survivalRate[i] = 0;
+                    player.performanceScore[i] = 0;
+                    continue;
+                }
 
-                StatSeason season = data.seasons.get(i);
                 survivalRate[i] = (season.players() - player.position[i]) / (season.players() - 1);
-                double performance = (player.kills[i] + player.winner[i] * survivalRate[i]) / (seasonKills[i] + season.teamAmount());
+                double won = season.rules().hasWinner() ? player.winner[i] : 0;
+                double performance = (player.kills[i] + won * survivalRate[i]) / (seasonKills[i] + season.teamAmount());
                 player.performanceScore[i] = performance * 0.5 * season.players() + survivalRate[i];
                 weightedPerformance += weight[i] * player.performanceScore[i];
             }

@@ -43,6 +43,10 @@ public final class SeasonUpdate {
         final StatsPost post = reddit.readStats();
         warnAboutGaps(post, data, report);
         post.add(report);
+        if (!report.rules.format().isEmpty()) {
+            warnings.add("This season has the rule(s) " + String.join(", ", report.rules.format())
+                    + ". Add a note to the winners in stats-1.md that explains why, and use the command pages.");
+        }
         for (Map.Entry<Path, String> file : reddit.write(post, data).entrySet()) {
             put(file.getKey(), file.getValue());
             if (file.getValue().length() > RedditFiles.MAXIMUM_LENGTH) {

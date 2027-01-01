@@ -1,0 +1,17 @@
+// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+season:S32
+date:2019-09-15
+new:TheDinoGame
+team:Team 1,Snodog627,Pfalz_,PerfidyIsKey
+team:Team 2,Mr9Madness,Kalazniq,jonmo0105
+team:Team 3,Vladik71,ThurianBodan,TheDinoGame
+iron:PerfidyIsKey
+death:ThurianBodan,Kalazniq
+death:Vladik71,jonmo0105
+death:jonmo0105,Pfalz_
+victory:control_point,Team 2
+death:Snodog627,Kalazniq
+death:Kalazniq,TheDinoGame
+death:Pfalz_,Mr9Madness
+death:PerfidyIsKey,Mr9Madness
+death:Mr9Madness,TheDinoGame

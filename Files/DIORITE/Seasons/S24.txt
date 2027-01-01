@@ -1,0 +1,10 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S24
+date:2018-04-22
+new:ThurianBodan
+team:Team 1,Snodog627,Mr9Madness,Vladik71
+team:Team 2,Kalazniq,ThurianBodan
+iron:Kalazniq
+death:ThurianBodan,Snodog627
+death:Kalazniq,Lava
+victory:last_alive,Team 1

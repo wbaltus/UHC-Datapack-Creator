@@ -1,0 +1,12 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S26
+date:2018-08-19
+team:Team 1,Snodog627,ThurianBodan
+team:Team 2,Tiba101,Kalazniq
+team:Team 3,Vladik71,PerfidyIsKey
+iron:Kalazniq
+death:Vladik71,Lava
+death:Tiba101,Snodog627
+death:Kalazniq,ThurianBodan
+death:PerfidyIsKey,Snodog627
+victory:last_alive,Team 1

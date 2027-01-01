@@ -1,0 +1,27 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S46
+date:2022-07-22
+new:AurqSnqtcher
+new:cat_person
+new:GoldBard2474348
+new:Uncle_Lolly
+team:Team 1,Snodog627,Th3Flash05,_HexGamer,Uncle_Lolly
+team:Team 2,Mr9Madness,Bobdafish,SpookySpiker
+team:Team 3,Kalazniq,AurqSnqtcher,cat_person
+team:Team 4,PerfidyIsKey,TheDinoGame,GoldBard2474348
+traitor:Th3Flash05
+traitor:Bobdafish
+iron:_HexGamer
+death:Bobdafish,Iron golem
+death:Uncle_Lolly,Gravity
+death:TheDinoGame,_HexGamer
+death:SpookySpiker,AurqSnqtcher
+death:AurqSnqtcher,cat_person
+death:Mr9Madness,Kalazniq
+death:PerfidyIsKey,Snodog627
+death:cat_person,_HexGamer
+death:Kalazniq,_HexGamer
+death:Snodog627,Th3Flash05
+death:GoldBard2474348,Th3Flash05
+victory:control_point,Team 1
+death:_HexGamer,Th3Flash05

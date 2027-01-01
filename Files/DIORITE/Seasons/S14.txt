@@ -1,0 +1,19 @@
+// Made from the statistics. Not known: the colours of the teams.
+// In the statistics, the kill of Mr8Madness on a teammate counts.
+season:S14
+date:2016-07-06
+new:Kalazniq
+new:Smashking242
+new:Vladik71
+new:Xytaes
+team:Team 1,Snodog627,k3hba,Vladik71
+team:Team 2,Mr9Madness,Mr8Madness,Kalazniq
+team:Team 3,PR0BA,Smashking242,Xytaes
+iron:Vladik71
+death:Kalazniq,Creeper
+death:Snodog627,Mr9Madness
+death:Mr9Madness,Mr8Madness
+death:k3hba,Mr8Madness
+death:Mr8Madness,Vladik71
+death:Vladik71,Xytaes
+victory:last_alive,Team 3

@@ -18,9 +18,10 @@ The plugin reads the files when the server starts, and again after `/uhc reload`
 | [`preAssignedTeams.txt`](#preassignedteamstxt) | Fixed teams | Teams |
 | [`playerConnections.txt`](#playerconnectionstxt) | Who was in a team together | Updated by teams |
 | [`teams.txt`](#teamstxt) | The generated teams | Plugin |
+| [`previousNames.txt`](#previousnamestxt) | Names that players had before | Statistics |
 | [`playerData.txt`](#playerdatatxt) | Results per player | Nothing |
 | [`Statistics/`](#statistics) | Results and ranks of all seasons | Teams, statistics |
-| [`Seasons/`](#seasons) | What happened in a season | Statistics |
+| [`Seasons/`](#seasons) | What happened in each season | Statistics |
 | [`Reddit/`](#reddit) | Texts of the Reddit posts | Updated by `add-season` |
 | [`perspectives.md`](../Files/DIORITE/perspectives.md) | Videos on YouTube, per season and player | Nothing |
 
@@ -62,6 +63,18 @@ The number of participants also determines the size of the world and the number 
 | 1 to 6 | 500 blocks | 200 |
 | 7 to 20 | 750 blocks | 200 |
 | 21 or more | 1000 blocks | 450 |
+
+## previousNames.txt
+
+`identifier,previous name`
+
+```
+33,Xx__HexGamer__xX
+```
+
+If a player changes their name, add the old name here, with one name per line. `add-season` and `add-rank` then replace it by the current
+name, also if it is in the name of a wolf. The current name is in `players.txt` and the statistics: change it there, and in the texts in
+`Reddit/`.
 
 ## controlPoints.txt
 
@@ -145,7 +158,7 @@ seasons.
 
 | Section | One line per | Contents |
 |---|---|---|
-| `[seasons]` | Season | Name, number of players, date and number of members in the winning team |
+| `[seasons]` | Season | Name, number of players, date, number of members in the winning team, and [rules](#rules-of-a-season) if there are any |
 | `[players]` | Player, followed by their results | Identifier, name, active, rank and survival rate. Each result has one value per season |
 | `[connections]` | Pair of players | Identifiers and the number of times they were in a team together |
 
@@ -156,6 +169,26 @@ The team generator uses the ranks, participation and connections in the latest f
 
 `Statistics/Markdown/` has [pages with tables](../Files/DIORITE/Statistics/Markdown/README.md), to read on GitHub. Do not edit them: the
 commands `add-season` and `pages` write them again, from the latest statistics and the texts in `Reddit/`.
+
+### Rules of a season
+
+The community can decide that the results of a season count differently. Such a season has one or more rules at the end of its line:
+
+```
+S58,23,2025-04-19,2,no_winner,disqualified:ANDRIQS
+```
+
+| Rule | Meaning | Used for |
+|---|---|---|
+| `no_ranks` | The season does not count for the ranks, and nobody wins. `add-season` does not add kills and positions to the statistics of players | S10, S55 |
+| `no_winner` | The first team does not get the win. The positions and kills still count | S45B, S58 |
+| `disqualified:<player>` | The player gets 0 points and the last position, and their kills do not count. The season does count as one in which they played | S58 |
+
+For a new season, add a line such as `rule:no_winner,disqualified:ANDRIQS` to its file in [`Seasons/`](#seasons). The texts for Reddit then
+have no winner. Add a note that explains why to `stats-1.md` yourself.
+
+To change the rules of an older season, edit its line in the latest file. The ranks in that file only change when they are calculated again,
+which happens with the next season.
 
 ## Reddit
 
@@ -173,6 +206,10 @@ format of the lines:
 `Seasons/S<season>.txt` contains what happened in a season. The command `read-log` makes it from the server log. Correct it by hand
 before you use `add-season`, see [After the season](../README.md#after-the-season).
 
+The files of S40, S54 and S55 are from recordings. The others up to S61 are made from the statistics, the texts for Reddit and
+`playerConnections.txt`. Their first line says what is not known: teams without a known color are called `Team 1`, `Team 2` and so on. The
+tests compare all files with the statistics.
+
 ```
 season:S63
 date:2026-05-30
@@ -189,9 +226,10 @@ death:Newcomer,World Border
 
 | Line | Contents |
 |---|---|
+| `rule` | What is different about the results, see [Rules of a season](#rules-of-a-season). Most seasons do not have this line |
 | `new` | A player who plays for the first time. They get the next identifiers, in the order of `players.txt` |
 | `team` | The name of the team, and its players |
-| `traitor`, `iron` | A traitor, and an iron man. Use one line per player |
+| `traitor`, `iron` | A traitor, and an iron man. Use one line per player, or commas between them. `-` means nobody |
 | `death` | A player who did not come back, and the cause: a player, the wolf of a player, or something else such as `Gravity`. The order is important. Use `Retirement` for somebody who left |
 | `victory` | `last_alive` or `control_point`, with the team or `Traitors`. Use `victory:none` if nobody won. **Deaths below this line are after the victory** |
 
@@ -199,8 +237,8 @@ These rules are the same as in the results of earlier seasons:
 
 - **Position:** living winners are first. The other living players share the last position of the living. The dead follow, and the first
   death has the last position.
-- **Kills:** a kill on a teammate only counts if one of the two is a traitor. Kills after the victory do not count for the ranks, but
-  they do on Reddit, with a note.
+- **Kills:** a kill on a teammate only counts if one of the two is a traitor. A kill of a traitor on another traitor never counts, also if
+  they are in different teams. Kills after the victory do not count for the ranks, but they do on Reddit, with a note.
 - **Winners:** the whole team without its traitors, or all traitors.
 
 ### Lines in the server log

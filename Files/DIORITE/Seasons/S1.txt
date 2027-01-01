@@ -1,0 +1,19 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S1
+date:2014-04-30
+new:Mr9Madness
+new:PR0BA
+new:SGT_Prostidude
+new:Snodog627
+new:Tiba101
+new:W0omy
+team:Team 1,Snodog627,PR0BA
+team:Team 2,Mr9Madness,W0omy
+team:Team 3,Tiba101,SGT_Prostidude
+iron:Tiba101
+death:SGT_Prostidude,Skeleton
+death:W0omy,Creeper
+death:Snodog627,Gravity
+death:PR0BA,Tiba101
+death:Tiba101,Mr9Madness
+victory:last_alive,Team 2

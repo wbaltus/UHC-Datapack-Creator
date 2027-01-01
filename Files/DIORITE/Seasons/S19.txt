@@ -1,0 +1,13 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S19
+date:2016-12-18
+team:Team 1,Snodog627,SGT_Prostidude
+team:Team 2,Mr9Madness,MTM707
+team:Team 3,PR0BA,Kalazniq
+iron:Kalazniq
+death:MTM707,Lava
+death:Mr9Madness,SGT_Prostidude
+death:PR0BA,Snodog627
+death:SGT_Prostidude,Kalazniq
+death:Snodog627,Kalazniq
+victory:last_alive,Team 3

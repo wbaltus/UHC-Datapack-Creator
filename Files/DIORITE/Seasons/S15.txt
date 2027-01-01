@@ -1,0 +1,17 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S15
+date:2016-07-25
+new:zozozofun
+team:Team 1,Snodog627,Tiba101,naaktgeboren
+team:Team 2,Mr9Madness,PR0BA,Kalazniq
+team:Team 3,W0omy,MissTutuPrincess,zozozofun
+iron:Snodog627
+death:zozozofun,Snodog627
+death:MissTutuPrincess,Tiba101
+death:Tiba101,W0omy
+death:W0omy,Snodog627
+death:PR0BA,Snodog627
+death:Snodog627,Mr9Madness
+death:Mr9Madness,naaktgeboren
+death:Kalazniq,naaktgeboren
+victory:last_alive,Team 1

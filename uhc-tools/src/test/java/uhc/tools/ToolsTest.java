@@ -31,7 +31,7 @@ class ToolsTest {
     @Test
     void calculatesTheRanksOfS62() throws IOException {
         final StatData data = StatData.load(STATISTICS.resolve("DataS61.txt"));
-        SeasonResults.read(RESULTS).addTo(data);
+        SeasonResults.read(RESULTS, PreviousNames.NONE).addTo(data);
 
         // The number of times that players were together is not compared: four of those differ between the two files
         final StatData expected = StatData.load(STATISTICS.resolve("DataS62.txt"));
@@ -57,12 +57,12 @@ class ToolsTest {
     void refusesUnknownPlayersAndDoubleSeasons() throws IOException {
         final Path file = folder.resolve("results.txt");
         Files.writeString(file, Files.readString(RESULTS).replaceAll("new:AmericanHawk23\\R", ""));
-        final SeasonResults typo = SeasonResults.read(file);
+        final SeasonResults typo = SeasonResults.read(file, PreviousNames.NONE);
         final StatData s61 = StatData.load(STATISTICS.resolve("DataS61.txt"));
         assertTrue(assertThrows(IllegalArgumentException.class, () -> typo.addTo(s61)).getMessage().contains("AmericanHawk23"));
 
         final StatData s62 = StatData.load(STATISTICS.resolve("DataS62.txt"));
-        final SeasonResults results = SeasonResults.read(RESULTS);
+        final SeasonResults results = SeasonResults.read(RESULTS, PreviousNames.NONE);
         assertThrows(IllegalArgumentException.class, () -> results.addTo(s62));
     }
 

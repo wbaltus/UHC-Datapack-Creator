@@ -1,0 +1,16 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S45A
+date:2022-04-22
+team:Team 1,Snodog627,Mr9Madness,Bobdafish,Jobbo2002
+team:Team 2,Kalazniq,ThurianBodan,TheDinoGame,_HexGamer
+traitor:Kalazniq
+traitor:_HexGamer
+traitor:Bobdafish
+iron:Snodog627
+death:Jobbo2002,TheDinoGame
+death:Mr9Madness,TheDinoGame
+death:TheDinoGame,Kalazniq
+death:ThurianBodan,Bobdafish
+death:Bobdafish,_HexGamer
+death:Snodog627,Kalazniq
+victory:last_alive,Traitors

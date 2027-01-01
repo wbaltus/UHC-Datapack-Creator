@@ -1,0 +1,29 @@
+// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+season:S61
+date:2025-12-06
+new:Fushi_96
+new:Xylios__
+team:Team 1,Snodog627,EarthKun1
+team:Team 2,Mr9Madness,Xylios__
+team:Team 3,Kalazniq,PbQuinn
+team:Team 4,AurqSnqtcher,iron_crate
+team:Team 5,sanswithagun,Em0tic0n1212
+team:Team 6,YeetFrog,Bredark
+team:Team 7,SunshineWasTaken,Fushi_96
+traitor:PbQuinn
+traitor:Bredark
+iron:PbQuinn
+death:EarthKun1,Skeleton
+death:Fushi_96,Gravity
+death:AurqSnqtcher,Zombie
+death:Bredark,iron_crate
+death:YeetFrog,Snodog627
+death:iron_crate,sanswithagun
+death:Kalazniq,Snodog627
+death:PbQuinn,SunshineWasTaken
+death:Snodog627,Em0tic0n1212
+death:Xylios__,Em0tic0n1212
+victory:control_point,Team 5
+death:sanswithagun,SunshineWasTaken
+death:Em0tic0n1212,SunshineWasTaken
+death:SunshineWasTaken,Mr9Madness

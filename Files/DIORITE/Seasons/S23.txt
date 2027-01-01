@@ -1,0 +1,11 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S23
+date:2018-01-06
+team:Team 1,Snodog627,Smashking242
+team:Team 2,PR0BA,MissTutuPrincess,Vladik71
+iron:Snodog627
+death:MissTutuPrincess,Water
+death:Smashking242,PR0BA
+death:Vladik71,Snodog627
+death:PR0BA,Snodog627
+victory:last_alive,Team 1

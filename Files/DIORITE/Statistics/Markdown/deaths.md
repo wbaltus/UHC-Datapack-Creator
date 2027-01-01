@@ -27,7 +27,7 @@
 | Clockweiz | S39: TheDinoGame, S55: JOPONOS |
 | CorruptUncle | S41: Mr9Madness (Traitor kill), S43: Mr9Madness, S44: Snodog627 |
 | CrimsonCid | S47: AurqSnqtcher |
-| Cthuleric | S54: ANDRIQS, S56: Sachi\_Senpai |
+| Cthuleric | S54: ANDRIQS (Traitor kill), S56: Sachi\_Senpai |
 | DAABlockshomes | S54: ANDRIQS, S55: Arrownymes (Traitor kill) |
 | Dan\_Fingerman | S52: Gravity |
 | deuce\_\_ | S29: Mr9Madness |
@@ -41,7 +41,7 @@
 | Jayroon123 | S43: Snodog627 |
 | jk20028 | S38: Zombie, S39: Gravity, S41: Mr9Madness, S42: TheDinoGame |
 | Jobbo2002 | S44: Snodog627, S45A: TheDinoGame, S47: Mr9Madness |
-| Joker447xd9 | S54: ANDRIQS, S55: Stalagmite, S57: JOPONOS |
+| Joker447xd9 | S54: ANDRIQS (Traitor kill), S55: Stalagmite, S57: JOPONOS |
 | jonmo0105 | S32: Pfalz\_, S35: Lava, S36: World Border, S37: TheDinoGame, S39: TheDinoGame, S41: Kalazniq, S42: Snodog627, S52: blacksnake29, S54: ANDRIQS, S57: ANDRIQS |
 | Jonzillah | S9: Skeleton, S10: Lava, S12: Snodog627 |
 | JOPONOS | S51: NekoBotUwU, S52: Mr9Madness, S54: Leavd, S55: Sachi\_Senpai, S57: Kalazniq |
@@ -62,7 +62,7 @@
 | N\_G0n | S38: Snodog627's Wolf |
 | naaktgeboren | S2: Tiba101, S18: Spider\*, S20: Smashking242\* |
 | nei720 | S59: Vladik71, S60: Bredark |
-| NekoBotUwU | S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S55: Arrownymes (Traitor kill) |
+| NekoBotUwU | S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S54: ANDRIQS (Team kill), S55: Arrownymes (Traitor kill) |
 | neokneipies | S52: Vogelfan |
 | P\_Earl\_ | S2: naaktgeboren, S4: Snodog627, S7: Blaze, S8: Snodog627, S12: Snodog627, S16: Skeleton, S20: Skeleton |
 | PbQuinn | S43: PerfidyIsKey, S44: Gravity\*, S48: Frost, S50: TheDinoGame, S52: Mr9Madness, S53: TNT, S54: ANDRIQS, S60: Vogelfan, S61: SunshineWasTaken |

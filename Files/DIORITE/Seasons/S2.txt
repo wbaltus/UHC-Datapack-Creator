@@ -1,0 +1,14 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S2
+date:2014-05-22
+new:P_Earl_
+new:naaktgeboren
+team:Team 1,Snodog627,Tiba101,P_Earl_
+team:Team 2,Mr9Madness,PR0BA,W0omy,naaktgeboren
+iron:W0omy
+death:PR0BA,Retirement
+death:Mr9Madness,Snodog627
+death:W0omy,Tiba101
+death:P_Earl_,naaktgeboren
+death:naaktgeboren,Tiba101
+victory:last_alive,Team 1

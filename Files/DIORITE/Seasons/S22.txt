@@ -1,0 +1,12 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S22
+date:2017-10-08
+new:lilskrut
+new:Pfalz_
+team:Team 1,Snodog627,lilskrut,Pfalz_
+team:Team 2,Mr9Madness,PR0BA
+iron:Pfalz_
+death:Pfalz_,Zombie
+death:Mr9Madness,Snodog627
+death:PR0BA,Snodog627
+victory:last_alive,Team 1

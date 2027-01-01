@@ -1,0 +1,12 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S3
+date:2014-08-19
+team:Team 1,Snodog627
+team:Team 2,Mr9Madness,PR0BA
+team:Team 3,Tiba101,SGT_Prostidude
+iron:PR0BA
+death:Tiba101,Retirement
+death:SGT_Prostidude,Creeper
+death:PR0BA,Snodog627
+death:Snodog627,Mr9Madness
+victory:last_alive,Team 2

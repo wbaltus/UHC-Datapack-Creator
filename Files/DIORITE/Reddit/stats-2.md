@@ -102,7 +102,7 @@
 
 **TheTolstar:** S50: TNT\*
 
-**NekoBotUwU:** S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S55: Arrownymes (Traitor kill)
+**NekoBotUwU:** S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S54: ANDRIQS (Team kill), S55: Arrownymes (Traitor kill)
 
 **mrminebase:** S51: JOPONOS, S56: Zombie, S57: ANDRIQS
 
@@ -136,9 +136,9 @@
 
 **Vogelfan:** S52: TheDinoGame, S54: ANDRIQS, S55: JOPONOS, S56: Mr9Madness, S57: ANDRIQS, S60: sanswithagun
 
-**Joker447xd9:** S54: ANDRIQS, S55: Stalagmite, S57: JOPONOS
+**Joker447xd9:** S54: ANDRIQS (Traitor kill), S55: Stalagmite, S57: JOPONOS
 
-**Cthuleric:** S54: ANDRIQS, S56: Sachi\_Senpai
+**Cthuleric:** S54: ANDRIQS (Traitor kill), S56: Sachi\_Senpai
 
 **smilerification:** S55: Snodog627, S56: Sachi\_Senpai, S58: ANDRIQS\*\*
 
@@ -444,7 +444,7 @@
 
 **Season 53:** NekoBotUwU
 
-**Season 54:** Joker447xd9 (W)
+**Season 54:** NekoBotUwU
 
 **Season 55:** amiazukiN
 
@@ -838,7 +838,7 @@
 
 **Season 52:** Bertje13, blacksnake29 (W), Dan\_Fingerman, marckstef, neokneipies
 
-**Season 53:** BlueBlacky, Earthkun1, Leavd, PwodY\_, x\_Mylan\_x
+**Season 53:** BlueBlacky, EarthKun1, Leavd, PwodY\_, x\_Mylan\_x
 
 **Season 54:** amiazukiN, ANDRIQS, Cthuleric (W), DAABlockshomes, Joker447xd9 (W), Mosu_2000
 

@@ -1,0 +1,15 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S29
+date:2019-02-24
+team:Team 1,Snodog627,Vladik71
+team:Team 2,Mr9Madness,ThurianBodan
+team:Team 3,Tiba101,PerfidyIsKey
+team:Team 4,Kalazniq,deuce__
+iron:Mr9Madness
+death:Tiba101,Creeper
+death:Snodog627,Kalazniq
+death:PerfidyIsKey,Vladik71
+death:deuce__,Mr9Madness
+death:Kalazniq,Mr9Madness
+death:Vladik71,Mr9Madness
+victory:last_alive,Team 2

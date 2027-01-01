@@ -8,8 +8,10 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Function;
 
 /**
@@ -61,6 +63,17 @@ public final class CommunityFiles {
                 Double.parseDouble(values[0]),
                 Integer.parseInt(values[1]),
                 LocalDate.of(Integer.parseInt(values[2]), Integer.parseInt(values[3]), Integer.parseInt(values[4]))));
+    }
+
+    /** @return the identifier of the player for each name that they had before. */
+    public Map<String, Integer> readPreviousNames() throws IOException {
+        final Map<String, Integer> names = new LinkedHashMap<>();
+        for (Map.Entry<Integer, String> line : read("previousNames.txt", 2, values -> Map.entry(Integer.parseInt(values[0].trim()), values[1].trim()))) {
+            if (names.put(line.getValue(), line.getKey()) != null) {
+                throw new IOException(line.getValue() + " is in previousNames.txt more than once.");
+            }
+        }
+        return names;
     }
 
     public List<ControlPointLocation> readControlPoints() throws IOException {

@@ -1,0 +1,17 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S11
+date:2015-12-22
+new:k3hba
+new:Mr8Madness
+team:Team 1,Snodog627,SGT_Prostidude
+team:Team 2,Mr9Madness,k3hba
+team:Team 3,PR0BA,Mr8Madness
+team:Team 4,Tiba101,BV502
+iron:Mr9Madness
+death:Snodog627,Tiba101
+death:Tiba101,SGT_Prostidude
+death:SGT_Prostidude,BV502
+death:BV502,k3hba
+death:Mr9Madness,PR0BA
+death:k3hba,Mr8Madness
+victory:last_alive,Team 3

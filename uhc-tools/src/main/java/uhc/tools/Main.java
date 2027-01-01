@@ -76,6 +76,10 @@ public final class Main {
         return arguments.size() > index ? StatData.load(arguments.get(index)) : StatData.loadLatest();
     }
 
+    private static PreviousNames previousNames(StatData data) throws IOException {
+        return PreviousNames.read(new CommunityFiles(StatData.COMMUNITY_FOLDER), data);
+    }
+
     private static void createTeams(List<String> arguments) throws IOException {
         final CommunityFiles files = new CommunityFiles(StatData.COMMUNITY_FOLDER);
         final TeamGenerator generator = new TeamGenerator(files, StatData.loadLatest());
@@ -115,7 +119,8 @@ public final class Main {
     }
 
     static void printResults(SeasonReport report) {
-        System.out.println("Winner: " + (report.winner == null ? "nobody" : report.winner + (report.captured ? ", with the Control Point" : "")));
+        System.out.println("Winner: " + (report.winners().isEmpty() ? "nobody" : report.winner + (report.captured ? ", with the Control Point" : "")));
+        if (!report.rules.format().isEmpty()) System.out.println("Rules: " + String.join(", ", report.rules.format()));
         System.out.println("Traitors: " + (report.traitors.isEmpty() ? "none" : String.join(", ", report.traitors)));
         System.out.println("Iron man: " + (report.ironMen.isEmpty() ? "unknown" : String.join(", ", report.ironMen)));
         if (!report.newPlayers.isEmpty()) System.out.println("New players: " + String.join(", ", report.newPlayers));
@@ -128,8 +133,9 @@ public final class Main {
         if (arguments.isEmpty()) {
             throw new IllegalArgumentException("Use add-season <file>, with a file that was made with read-log.");
         }
-        final SeasonReport report = SeasonReport.read(Path.of(arguments.getFirst()));
-        final SeasonUpdate update = new SeasonUpdate(StatData.COMMUNITY_FOLDER, StatData.loadLatest(), report);
+        final StatData data = StatData.loadLatest();
+        final SeasonReport report = SeasonReport.read(Path.of(arguments.getFirst()), previousNames(data));
+        final SeasonUpdate update = new SeasonUpdate(StatData.COMMUNITY_FOLDER, data, report);
         System.out.println("Results of " + report.season + ", " + report.date + ":");
         printResults(report);
         update.warnings().forEach(warning -> System.out.println("Warning: " + warning));
@@ -151,12 +157,12 @@ public final class Main {
         if (arguments.isEmpty()) {
             throw new IllegalArgumentException("Use add-rank <file>, with the results of the season.");
         }
-        final SeasonResults results = SeasonResults.read(Path.of(arguments.getFirst()));
+        final StatData data = StatData.loadLatest();
+        final SeasonResults results = SeasonResults.read(Path.of(arguments.getFirst()), previousNames(data));
         final Path target = StatData.DATA_FOLDER.resolve("Data" + results.season() + ".txt");
         if (Files.exists(target)) {
             throw new IOException(target + " already exists. Remove it first to calculate the season again.");
         }
-        final StatData data = StatData.loadLatest();
         results.addTo(data);
         data.save(target);
         System.out.println("Saved " + target + ". The new ranks for players.txt:");

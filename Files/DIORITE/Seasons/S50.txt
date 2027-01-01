@@ -1,0 +1,25 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S50
+date:2023-09-30
+new:Vogelfan
+new:NekoBotUwU
+new:TheTolstar
+team:Team 1,Snodog627,Kalazniq
+team:Team 2,Mr9Madness,TheDinoGame
+team:Team 3,Vladik71,PerfidyIsKey,Vogelfan
+team:Team 4,_HexGamer,TheTolstar
+team:Team 5,PbQuinn,cat_person,NekoBotUwU
+traitor:TheDinoGame
+traitor:_HexGamer
+iron:Snodog627
+death:Mr9Madness,TheDinoGame
+death:Kalazniq,PerfidyIsKey
+death:cat_person,TheDinoGame
+death:PbQuinn,TheDinoGame
+death:_HexGamer,NekoBotUwU
+death:TheDinoGame,Vogelfan
+death:Snodog627,Vogelfan
+death:Vladik71,Gravity
+victory:control_point,Team 3
+death:TheTolstar,TNT
+death:NekoBotUwU,PerfidyIsKey

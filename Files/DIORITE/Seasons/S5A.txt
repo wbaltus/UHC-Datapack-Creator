@@ -1,0 +1,8 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S5A
+date:2014-12-23
+team:Team 1,Snodog627
+team:Team 2,PR0BA
+iron:Snodog627
+death:PR0BA,Snodog627
+victory:last_alive,Team 1

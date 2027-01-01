@@ -1,0 +1,22 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S33
+date:2019-12-15
+new:BAAPABUGGETS
+new:Th3Flash05
+team:Team 1,Snodog627,PerfidyIsKey,jonmo0105
+team:Team 2,Mr9Madness,Smashking242,Pfalz_
+team:Team 3,Tiba101,Kalazniq,TheDinoGame
+team:Team 4,ThurianBodan,BAAPABUGGETS,Th3Flash05
+iron:Pfalz_
+death:Kalazniq,Snodog627
+death:Tiba101,PerfidyIsKey
+death:TheDinoGame,jonmo0105
+death:PerfidyIsKey,Smashking242
+death:Pfalz_,jonmo0105
+death:Mr9Madness,Snodog627
+death:Smashking242,Snodog627
+death:BAAPABUGGETS,jonmo0105
+death:Snodog627,ThurianBodan
+death:ThurianBodan,jonmo0105
+death:Th3Flash05,jonmo0105
+victory:last_alive,Team 1

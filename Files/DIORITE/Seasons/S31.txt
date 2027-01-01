@@ -1,0 +1,11 @@
+// Made from the statistics. Not known: the colours of the teams, the iron man.
+season:S31
+date:2019-07-20
+new:jonmo0105
+team:Team 1,Snodog627,Mr9Madness,Pfalz_
+team:Team 2,ThurianBodan,PerfidyIsKey,jonmo0105
+death:Pfalz_,Gravity
+death:Mr9Madness,PerfidyIsKey
+death:PerfidyIsKey,Snodog627
+death:Snodog627,ThurianBodan
+victory:last_alive,Team 2

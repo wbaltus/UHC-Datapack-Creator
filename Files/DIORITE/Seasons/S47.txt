@@ -1,0 +1,19 @@
+// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+season:S47
+date:2022-09-18
+new:CrimsonCid
+team:Team 1,Snodog627,cat_person
+team:Team 2,Mr9Madness
+team:Team 3,Kalazniq,CrimsonCid
+team:Team 4,PerfidyIsKey,Jobbo2002
+team:Team 5,AurqSnqtcher
+traitor:Snodog627
+traitor:PerfidyIsKey
+iron:PerfidyIsKey
+death:PerfidyIsKey,cat_person
+death:cat_person,Snodog627
+death:Jobbo2002,Mr9Madness
+victory:control_point,Traitors
+death:Kalazniq,AurqSnqtcher
+death:CrimsonCid,AurqSnqtcher
+death:Snodog627,Enderman

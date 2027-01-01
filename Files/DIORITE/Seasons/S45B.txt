@@ -1,0 +1,18 @@
+// Made from the statistics. Not known: the colours of the teams.
+// Due to ambiguity of the rules no winner was crowned. In the statistics, TheDinoGame has position 5, although they did not die.
+season:S45B
+date:2022-04-23
+rule:no_winner
+team:Team 1,Snodog627,TheDinoGame,SpookySpiker,Vermeil_Chan
+team:Team 2,Mr9Madness,PerfidyIsKey,_HexGamer,Bobdafish
+traitor:Mr9Madness
+traitor:TheDinoGame
+iron:Mr9Madness
+death:PerfidyIsKey,TheDinoGame
+death:_HexGamer,SpookySpiker
+death:Vermeil_Chan,Mr9Madness
+death:Bobdafish,TheDinoGame
+death:Mr9Madness,SpookySpiker
+death:SpookySpiker,TheDinoGame
+death:Snodog627,TheDinoGame
+victory:none

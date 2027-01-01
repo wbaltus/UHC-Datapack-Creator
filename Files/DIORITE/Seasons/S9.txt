@@ -1,0 +1,13 @@
+// Made from the statistics. Not known: the colours of the teams.
+season:S9
+date:2015-08-07
+team:Team 1,Snodog627,MissTutuPrincess
+team:Team 2,Mr9Madness,redblack5
+team:Team 3,PR0BA,Jonzillah
+iron:PR0BA
+death:MissTutuPrincess,Zombie
+death:Jonzillah,Skeleton
+death:redblack5,Snodog627
+death:Mr9Madness,Snodog627
+death:PR0BA,Snodog627
+victory:last_alive,Team 1

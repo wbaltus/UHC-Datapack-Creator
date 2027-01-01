@@ -1,0 +1,26 @@
+// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
+season:S41
+date:2021-06-19
+new:CorruptUncle
+team:Team 1,Snodog627,viccietors
+team:Team 2,Mr9Madness,jk20028,CorruptUncle
+team:Team 3,Kalazniq,TheDinoGame
+team:Team 4,ThurianBodan,PerfidyIsKey
+team:Team 5,jonmo0105,_HexGamer
+team:Team 6,Bobdafish,SpookySpiker
+traitor:Mr9Madness
+traitor:PerfidyIsKey
+iron:jonmo0105
+death:ThurianBodan,Creeper
+death:Snodog627,TheDinoGame
+death:viccietors,TheDinoGame
+death:SpookySpiker,Kalazniq
+death:Bobdafish,TheDinoGame
+death:_HexGamer,CorruptUncle
+death:jk20028,Mr9Madness
+death:CorruptUncle,Mr9Madness
+victory:control_point,Traitors
+death:Mr9Madness,jonmo0105
+death:PerfidyIsKey,Lava
+death:TheDinoGame,Mr9Madness
+death:jonmo0105,Kalazniq

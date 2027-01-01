@@ -10,6 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -82,13 +83,29 @@ public class StatData {
             String[] split = line.split(",");
             switch (section) {
                 case "[seasons]" -> data.seasons.add(new StatSeason(split[0], Integer.parseInt(split[1]),
-                        LocalDate.parse(split[2]), Integer.parseInt(split[3])));
+                        LocalDate.parse(split[2]), Integer.parseInt(split[3]), readRules(split, file)));
                 case "[players]" -> data.readPlayerLine(split);
                 case "[connections]" -> data.connections.add(Arrays.stream(split).mapToInt(Integer::parseInt).toArray());
                 default -> throw new IOException("Unexpected line in " + file + ": " + line);
             }
         }
+        // A wrong name would undo the disqualification without a message
+        for (StatSeason season : data.seasons) {
+            for (String name : season.rules().disqualified()) {
+                if (data.players.stream().noneMatch(player -> player.name.equals(name))) {
+                    throw new IOException(name + " is disqualified in " + season.name() + ", but is not a player in " + file + ".");
+                }
+            }
+        }
         return data;
+    }
+
+    private static SeasonRules readRules(String[] split, Path file) throws IOException {
+        try {
+            return SeasonRules.parse(Arrays.asList(split).subList(4, split.length));
+        } catch (IllegalArgumentException e) {
+            throw new IOException(split[0] + " in " + file + " cannot be read. " + e.getMessage(), e);
+        }
     }
 
     private void readPlayerLine(String[] split) throws IOException {
@@ -127,10 +144,11 @@ public class StatData {
 
     List<String> lines() {
         List<String> lines = new ArrayList<>();
-        lines.add("// Format: name, number of players, date, members in winning team");
+        lines.add("// Format: name, number of players, date, members in winning team, rules if there are any");
         lines.add("[seasons]");
         for (StatSeason season : seasons) {
-            lines.add(season.name() + "," + season.players() + "," + season.date() + "," + season.teamAmount());
+            lines.add(season.name() + "," + season.players() + "," + season.date() + "," + season.teamAmount()
+                    + season.rules().format().stream().map(rule -> "," + rule).collect(Collectors.joining()));
         }
         lines.add("// Format: player, identifier, name, active, rank, survival rate. Followed by one value per season");
         lines.add("[players]");

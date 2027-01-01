@@ -143,14 +143,14 @@ class SeasonTest {
     void calculatesTheResultsOfS51() throws IOException {
         final StatData data = StatData.load(COMMUNITY.resolve("Statistics/DataS62.txt"));
         final int season = data.seasons.stream().map(StatSeason::name).toList().indexOf("S51");
-        // This player has another name in the statistics
-        final Map<String, String> names = Map.of("ICEturbo", "Vogelfan");
-        final SeasonResults results = SeasonReport.read(S51).toResults();
+        // One player has another name in the statistics
+        final PreviousNames names = PreviousNames.read(new CommunityFiles(COMMUNITY), data);
+        final SeasonResults results = SeasonReport.read(S51, names).toResults();
         assertEquals(data.seasons.get(season).players(), results.results().size());
         assertEquals(data.seasons.get(season).teamAmount(), results.results().stream().filter(SeasonResults.Result::won).count());
         for (SeasonResults.Result result : results.results()) {
             final StatPlayer player = data.players.stream()
-                    .filter(other -> other.name.equals(names.getOrDefault(result.name(), result.name()))).findFirst().orElseThrow();
+                    .filter(other -> other.name.equals(result.name())).findFirst().orElseThrow();
             assertEquals(player.position[season], result.position(), result.name());
             assertEquals(player.kills[season], result.kills(), result.name());
             assertEquals(player.winner[season] == 1, result.won(), result.name());
@@ -159,8 +159,8 @@ class SeasonTest {
 
     @Test
     void theDeathsOfS62GiveTheResultsOfS62() throws IOException {
-        final SeasonResults expected = SeasonResults.read(Path.of("src", "test", "resources", "S62.txt"));
-        final SeasonResults actual = SeasonReport.read(S62).toResults();
+        final SeasonResults expected = SeasonResults.read(Path.of("src", "test", "resources", "S62.txt"), PreviousNames.NONE);
+        final SeasonResults actual = SeasonReport.read(S62, PreviousNames.NONE).toResults();
         assertEquals(new HashSet<>(expected.results()), new HashSet<>(actual.results()));
     }
 
@@ -174,6 +174,12 @@ class SeasonTest {
         assertEquals(0, report.kills("YeetFrog", true));
         assertTrue(report.isTraitorKill(report.deaths.getFirst()));
         assertTrue(report.isTeamKill(report.deaths.getLast()));
+
+        // Traitors of different teams are on the same side
+        report.traitors.add("YeetFrog");
+        report.deaths.add(new Death("Snodog627", "YeetFrog", false));
+        assertTrue(report.isTeamKill(report.deaths.getLast()));
+        assertEquals(1, report.kills("YeetFrog", true));
     }
 
     @Test
@@ -181,13 +187,13 @@ class SeasonTest {
         final Path file = folder.resolve("S63.txt");
         final List<String> lines = report().toLines(Map.of("YeetFrog", "Check this"));
         Files.write(file, lines);
-        assertEquals(lines, SeasonReport.read(file).toLines(Map.of("YeetFrog", "Check this")));
+        assertEquals(lines, SeasonReport.read(file, PreviousNames.NONE).toLines(Map.of("YeetFrog", "Check this")));
 
         final String text = String.join("\n", lines);
         for (String wrong : List.of(text.replace("death:Vogelfan", "death:Vogelfn"), text.replace("death:Vogelfan", "death:YeetFrog"),
                 text.replace("last_alive,Yellow", "last_alive,Yelow"), text.replace("traitor:", "traitr:"), text.replace("season:S63", "season:63"))) {
             Files.writeString(file, wrong);
-            assertThrows(IOException.class, () -> SeasonReport.read(file), wrong);
+            assertThrows(IOException.class, () -> SeasonReport.read(file, PreviousNames.NONE), wrong);
         }
     }
 
@@ -200,7 +206,7 @@ class SeasonTest {
         final String part2 = readText("Reddit/stats-2.md");
         final StatsPost post = new StatsPost(withoutS62(part1), withoutS62(part2));
         assertEquals("61", post.lastSeason());
-        post.add(SeasonReport.read(S62));
+        post.add(SeasonReport.read(S62, PreviousNames.NONE));
         assertEquals("62", post.lastSeason());
         assertSameLines(part1, post.firstPart());
         assertSameLines(part2, post.secondPart());
@@ -237,7 +243,7 @@ class SeasonTest {
     @Test
     void writesTheSameRankingsAsTheCommunity() throws IOException {
         final StatData data = StatData.load(COMMUNITY.resolve("Statistics/DataS61.txt"));
-        SeasonReport.read(S62).toResults().addTo(data);
+        SeasonReport.read(S62, PreviousNames.NONE).toResults().addTo(data);
         final List<String> expected = Stream.of(readText("Reddit/rankings.md").split("\n\n")).map(String::strip).toList();
         final List<String> actual = Stream.of(RedditText.post(data).split("\n\n")).map(String::strip).toList();
         // The last line has the players without a rank. The post has some players who left after the same season in another order

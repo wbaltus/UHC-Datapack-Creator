@@ -1,0 +1,33 @@
+// Made from the statistics. Not known: the colours of the teams.
+// The team of Mr9Madness is completed: a pair of it was listed with S56.
+season:S57
+date:2024-12-14
+new:iron_crate
+new:JacobWouter
+new:sanswithagun
+team:Team 1,Snodog627,AurqSnqtcher,JacobWouter
+team:Team 2,Mr9Madness,Vermeil_Chan,Sachi_Senpai
+team:Team 3,Kalazniq,iron_crate,sanswithagun
+team:Team 4,PerfidyIsKey,Vogelfan,EarthKun1
+team:Team 5,jonmo0105,mrminebase,JOPONOS
+team:Team 6,ANDRIQS,Joker447xd9
+traitor:AurqSnqtcher
+traitor:sanswithagun
+iron:Sachi_Senpai
+death:JacobWouter,JOPONOS
+death:iron_crate,ANDRIQS
+death:Joker447xd9,JOPONOS
+death:JOPONOS,Kalazniq
+death:mrminebase,ANDRIQS
+death:jonmo0105,ANDRIQS
+death:Kalazniq,sanswithagun
+death:sanswithagun,ANDRIQS
+death:AurqSnqtcher,ANDRIQS
+death:Mr9Madness,PerfidyIsKey
+death:EarthKun1,Sachi_Senpai
+death:Vermeil_Chan,Vogelfan
+death:Sachi_Senpai,PerfidyIsKey
+death:PerfidyIsKey,ANDRIQS
+death:Snodog627,ANDRIQS
+death:Vogelfan,ANDRIQS
+victory:last_alive,Team 6

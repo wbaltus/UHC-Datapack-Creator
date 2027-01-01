@@ -10,7 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
@@ -34,6 +33,9 @@ public final class StatsPost {
     private static final String TIME_VICTORY = "\\*\\*";
     private static final String TRAITOR_VICTORY = "\\*\\*\\*\\*";
     private static final String AFTER_VICTORY = "\\*\\*\\*";
+
+    /** In the death tracker, for a kill by somebody who is disqualified. */
+    private static final String INVALID_KILL = "\\*\\*";
 
     private final List<String> paragraphs;
 
@@ -79,7 +81,7 @@ public final class StatsPost {
         final Function<String, String> name = player -> escape(player) + (winners.contains(player) ? " (W)" : "");
         final Function<String, String> boldIfAlive = player -> report.isAlive(player) ? "**" + escape(player) + "**" : escape(player);
 
-        final String note = report.winner == null ? "" : report.winner.equals(SeasonReport.TRAITORS) ? TRAITOR_VICTORY
+        final String note = winners.isEmpty() ? "" : report.winner.equals(SeasonReport.TRAITORS) ? TRAITOR_VICTORY
                 : report.captured ? TIME_VICTORY : "";
         final List<String> sortedWinners = winners.stream()
                 .sorted(Comparator.comparing((String player) -> !report.isAlive(player)).thenComparing(StatsPost::sortKey)).toList();
@@ -91,12 +93,13 @@ public final class StatsPost {
 
         for (Death death : report.deaths) {
             final String killer = report.killer(death);
-            if (!death.cause().equals(SeasonReport.RETIREMENT)) {
+            final boolean isInvalid = killer != null && report.rules.isDisqualified(killer);
+            if (!death.cause().equals(SeasonReport.RETIREMENT) && !isInvalid) {
                 addRanked("Most deadly", escape(killer == null ? death.cause() : killer),
                         escape(death.victim()) + " (" + shortName + ")" + (death.afterVictory() ? AFTER_VICTORY : ""));
             }
             track(escape(death.victim()), shortName + ": " + escape(death.cause())
-                    + (report.isTraitorKill(death) ? " (Traitor kill)" : report.isTeamKill(death) ? " (Team kill)" : ""));
+                    + (report.isTraitorKill(death) ? " (Traitor kill)" : report.isTeamKill(death) ? " (Team kill)" : "") + (isInvalid ? INVALID_KILL : ""));
         }
 
         final int most = report.players().stream().mapToInt(player -> report.kills(player, true)).max().orElse(0);
@@ -104,7 +107,7 @@ public final class StatsPost {
                 + " (" + most + (most == 1 ? " kill)" : " kills)")));
         addSeason("Shark Bait", title + (report.deaths.isEmpty() ? "None" : name.apply(report.deaths.getFirst().victim())));
         addSeason("Last Death", title + (report.deaths.isEmpty() ? "None" : name.apply(report.deaths.getLast().victim())));
-        report.deaths.stream().map(report::killer).filter(Objects::nonNull).findFirst()
+        report.deaths.stream().map(report::killer).filter(killer -> killer != null && !report.rules.isDisqualified(killer)).findFirst()
                 .ifPresent(killer -> addSeason("First Blood", title + name.apply(killer)));
         addSeason("Iron Man", title + (report.ironMen.isEmpty() ? "*Unknown*" : names(report.ironMen, player -> true, name)));
         addSeason("Debutants", title + (report.newPlayers.isEmpty() ? "None" : names(report.newPlayers, player -> true, name)));

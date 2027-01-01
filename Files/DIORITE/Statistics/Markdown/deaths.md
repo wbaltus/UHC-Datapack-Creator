@@ -27,7 +27,7 @@
 | Clockweiz | S39: TheDinoGame, S55: JOPONOS |
 | CorruptUncle | S41: Mr9Madness (Traitor kill), S43: Mr9Madness, S44: Snodog627 |
 | CrimsonCid | S47: AurqSnqtcher |
-| Cthuleric | S54: ANDRIQS, S56: Sachi\_Senpai, S55: Sachi\_Senpai |
+| Cthuleric | S54: ANDRIQS, S56: Sachi\_Senpai |
 | DAABlockshomes | S54: ANDRIQS, S55: Arrownymes (Traitor kill) |
 | Dan\_Fingerman | S52: Gravity |
 | deuce\_\_ | S29: Mr9Madness |
@@ -46,7 +46,7 @@
 | Jonzillah | S9: Skeleton, S10: Lava, S12: Snodog627 |
 | JOPONOS | S51: NekoBotUwU, S52: Mr9Madness, S54: Leavd, S55: Sachi\_Senpai, S57: Kalazniq |
 | k3hba | S11: Mr8Madness, S13: Creeper, S14: Mr8Madness |
-| Kalazniq | S14: Creeper, S15: naaktgeboren, S17: Creeper, S18: Zombie, S20: Blaze, S21: Mr8Madness, S24: Lava, S25: Gravity, S26: ThurianBohan, S27: Snodog627, S28: Snodog627, S29: Mr9Madness, S30: PerfidyIsKey, S32: TheDinoGame, S33: Snodog627, S37: TheDinoGame, S38: Snodog627's Wolf, S40: TheDinoGame, S42: Snodog627, S43: Mr9Madness, S44: CorruptUncle (Traitor kill), S46: \_HexGamer, S47: AurqSnqtcher, S48: Mr9Madness, S49: Vladik71, S50: PerfidyIsKey, S51: Vogelfan, S52: World Border, S53: Vogelfan, S54: Bobdafish, S55: Vladik71, S56: Vermeil\_Chan's Wolf, S57: sanswithagun (Traitor kill), S58: ANDRIQS\*\*, S60: Vogelfan, S61: Snodog627, S62: SunshineWasTaken |
+| Kalazniq | S14: Creeper, S15: naaktgeboren, S17: Creeper, S18: Zombie, S20: Blaze, S21: Mr8Madness, S24: Lava, S25: Gravity, S26: ThurianBodan, S27: Snodog627, S28: Snodog627, S29: Mr9Madness, S30: PerfidyIsKey, S32: TheDinoGame, S33: Snodog627, S37: TheDinoGame, S38: Snodog627's Wolf, S40: TheDinoGame, S42: Snodog627, S43: Mr9Madness, S44: CorruptUncle (Traitor kill), S46: \_HexGamer, S47: AurqSnqtcher, S48: Mr9Madness, S49: Vladik71, S50: PerfidyIsKey, S51: Vogelfan, S52: World Border, S53: Vogelfan, S54: Bobdafish, S55: Vladik71, S56: Vermeil\_Chan's Wolf, S57: sanswithagun (Traitor kill), S58: ANDRIQS\*\*, S60: Vogelfan, S61: Snodog627, S62: SunshineWasTaken |
 | KarenFinance1287 | S59: Skeleton |
 | Lazyness98 | S58: ANDRIQS\*\* |
 | Leavd | S53: Vogelfan, S54: ANDRIQS, S55: jonmo0105 |
@@ -81,7 +81,7 @@
 | SGT\_Prostidude | S1: Skeleton, S3: Creeper, S11: BV502, S19: Kalazniq |
 | Smashking242 | S17: Snodog627, S20: Vladik71 (Teamkill)\*, S23: PR0BA, S33: Snodog627 |
 | smilerification | S55: Snodog627, S56: Sachi\_Senpai, S58: ANDRIQS\*\* |
-| Snodog627 | S1: Gravity, S3: Mr9Madness, S5B: Mr9Madness, S6: PR0BA (Teamkill), S7: Wither Skeleton, S11: Tiba101, S13: Tiba101, S14: Mr9Madness, S15: Mr9Madness, S19: Kalazniq, S20: Blaze, S21: Mr8Madness, S28: ThurianBohan, S29: Kalazniq, S30: ThurianBohan, S31: ThurianBohan, S32: Kalazniq, S33: ThurianBohan, S34: Mr9Madness, S36: Bobdafish, S37: TheDinoGame, S38: W0omy, S39: TheDinoGame, S40: \_HexGamer, S41: TheDinoGame, S42: TheDinoGame, S43: SpookySpiker, S45A: Kalazniq, S45B: TheDinoGame (Traitor kill), S46: Th3Flash05 (Traitor kill), S47: Enderman, S48: \_HexGamer, S49: TheDinoGame, S50: Vogelfan, S51: JOPONOS, S52: TheDinoGame, S53: AurqSnqtcher, S54: ANDRIQS, S55: ANDRIQS, S56: Mr9Madness, S57: ANDRIQS, S58: JacobWouter, S59: Mr9Madness, S60: SunshineWasTaken, S61: Em0tic0n1212, S62: Vogelfan |
+| Snodog627 | S1: Gravity, S3: Mr9Madness, S5B: Mr9Madness, S6: PR0BA (Teamkill), S7: Wither Skeleton, S11: Tiba101, S13: Tiba101, S14: Mr9Madness, S15: Mr9Madness, S19: Kalazniq, S20: Blaze, S21: Mr8Madness, S28: ThurianBodan, S29: Kalazniq, S30: ThurianBodan, S31: ThurianBodan, S32: Kalazniq, S33: ThurianBodan, S34: Mr9Madness, S36: Bobdafish, S37: TheDinoGame, S38: W0omy, S39: TheDinoGame, S40: \_HexGamer, S41: TheDinoGame, S42: TheDinoGame, S43: SpookySpiker, S45A: Kalazniq, S45B: TheDinoGame (Traitor kill), S46: Th3Flash05 (Traitor kill), S47: Enderman, S48: \_HexGamer, S49: TheDinoGame, S50: Vogelfan, S51: JOPONOS, S52: TheDinoGame, S53: AurqSnqtcher, S54: ANDRIQS, S55: ANDRIQS, S56: Mr9Madness, S57: ANDRIQS, S58: JacobWouter, S59: Mr9Madness, S60: SunshineWasTaken, S61: Em0tic0n1212, S62: Vogelfan |
 | SpookySpiker | S39: Gravity, S41: Kalazniq, S43: Mr9Madness, S45B: TheDinoGame (Traitor kill), S46: AurqSnqtcher, S49: \_HexGamer, S53: PerfidyIsKey's Wolf, S54: ANDRIQS, S60: PerfidyIsKey |
 | sugarsweetgen | S58: iron\_crate |
 | SunshineWasTaken | S58: ANDRIQS\*\*, S59: Vogelfan, S60: Vogelfan, S61: Mr9Madness, S62: Vogelfan |
@@ -90,13 +90,13 @@
 | TheMuffinsen | S59: Zombie |
 | TheTolstar | S50: TNT\* |
 | ThunderZinogre | S56: Mr9Madness |
-| ThurianBohan | S24: Snodog627, S27: deuce\_\_, S28: Mr9Madness, S30: Gravity, S32: Kalazniq, S33: jonmo0105, S37: Bobdafish, S38: Bobdafish, S40: PerfidyIsKey, S41: Creeper, S42: Snodog627, S44: World Border, S45A: Bobdafish |
-| Tiba101 | S1: Mr9Madness, S3: Retirement, S10: Gravity\*, S11: SGT\_Prostidude, S12: MTM707, S15: W0omy, S20: Smashking242\*, S25: ThurianBohan, S26: Snodog627, S28: PerfidyIsKey, S29: Creeper, S33: PerfidyIsKey |
+| ThurianBodan | S24: Snodog627, S27: deuce\_\_, S28: Mr9Madness, S30: Gravity, S32: Kalazniq, S33: jonmo0105, S37: Bobdafish, S38: Bobdafish, S40: PerfidyIsKey, S41: Creeper, S42: Snodog627, S44: World Border, S45A: Bobdafish |
+| Tiba101 | S1: Mr9Madness, S3: Retirement, S10: Gravity\*, S11: SGT\_Prostidude, S12: MTM707, S15: W0omy, S20: Smashking242\*, S25: ThurianBodan, S26: Snodog627, S28: PerfidyIsKey, S29: Creeper, S33: PerfidyIsKey |
 | Uncle\_Lolly | S46: Gravity |
 | Vermeil\_Chan | S44: TheDinoGame (Traitor kill), S45B: Mr9Madness, S48: \_HexGamer, S52: Mr9Madness (Traitor kill), S53: AurqSnqtcher, S54: Bertje13, S55: jonmo0105, S56: Snodog627, S57: Vogelfan |
 | viccietors | S36: Creeper, S37: TheDinoGame, S38: World Border, S39: Gravity, S40: Cave spider, S41: TheDinoGame, S43: Snodog627, S49: TheDinoGame, S51: AurqSnqtcher, S59: Vogelfan, S62: Mr9Madness |
-| Vladik71 | S14: Xytaes, S18: Enderman, S20: Smashking242 (Teamkill)\*, S21: k3hba, S23: Snodog627, S25: Gravity, S26: Lava, S27: Snodog627, S28: Snodog627, S29: Mr9Madness, S30: Wither Skeleton, S31: jonmo0105, S36: World Border, S37: Bobdafish, S40: TheDinoGame, S43: SpookySpiker, S49: \_HexGamer, S50: Gravity, S51: AurqSnqtcher, S53: PbQuinn, S55: Arrownymes, S56: Gravity, S59: SunshineWasTaken (Traitor kill), S60: Vogelfan (Traitor kill), S62: Mr9Madness |
-| Vogelfan | S54: ANDRIQS, S55: JOPONOS, S56: Mr9Madness, S57: ANDRIQS, S60: sanswithagun |
+| Vladik71 | S14: Xytaes, S18: Enderman, S20: Smashking242 (Teamkill)\*, S21: k3hba, S23: Snodog627, S25: Gravity, S26: Lava, S27: Snodog627, S28: Snodog627, S29: Mr9Madness, S30: Wither Skeleton, S32: jonmo0105, S36: World Border, S37: Bobdafish, S40: TheDinoGame, S43: SpookySpiker, S49: \_HexGamer, S50: Gravity, S51: AurqSnqtcher, S53: PbQuinn, S55: Arrownymes, S56: Gravity, S59: SunshineWasTaken (Traitor kill), S60: Vogelfan (Traitor kill), S62: Mr9Madness |
+| Vogelfan | S52: TheDinoGame, S54: ANDRIQS, S55: JOPONOS, S56: Mr9Madness, S57: ANDRIQS, S60: sanswithagun |
 | W0omy | S1: Creeper, S2: Tiba101, S4: Mr9Madness, S10: Creeper, S12: MTM707, S15: Snodog627, S16: Snodog627's Wolf, S36: \_HexGamer, S37: Bobdafish, S38: Snodog627 |
 | x\_Mylan\_x | S53: Gravity, S54: JOPONOS |
 | Xylios\_\_ | S61: Em0tic0n1212 |

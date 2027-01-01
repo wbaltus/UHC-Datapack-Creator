@@ -22,6 +22,7 @@ The plugin reads the files when the server starts, and again after `/uhc reload`
 | [`Statistics/`](#statistics) | Results and ranks of all seasons | Teams, statistics |
 | [`Seasons/`](#seasons) | What happened in a season | Statistics |
 | [`Reddit/`](#reddit) | Texts of the Reddit posts | Updated by `add-season` |
+| [`perspectives.md`](../Files/DIORITE/perspectives.md) | Videos on YouTube, per season and player | Nothing |
 
 `teams.txt`, `nicknames.txt`, `playerConnections_copy.txt` and `Statistics/Output/` are generated, and ignored by git.
 `Statistics/Markdown/` and `Reddit/rankings.md` are also generated, but they are in git so that people can read them.

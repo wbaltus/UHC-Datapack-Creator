@@ -18,7 +18,7 @@
 | 55 | 2024-08-17 | 22 | None\*\*\*\*\*\* | Arrownymes, jonmo0105 (4 kills) | Arrownymes | EarthKun1 | amiazukiN | *None*\*\* | Arrownymes, Sachi\_Senpai, smilerification |
 | 54 | 2024-05-18 | 24 | **Joker447xd9**, **Cthuleric**\*\* | ANDRIQS (11 kills) | JOPONOS | blacksnake29 | Joker447xd9 (W) | NekoBotUwU | amiazukiN, ANDRIQS, Cthuleric (W), DAABlockshomes, Joker447xd9 (W), Mosu_2000 |
 | 53 | 2024-03-09 | 18 | **PerfidyIsKey**, **Vogelfan** | Vogelfan (4 kills) | PbQuinn | PwodY\_ | NekoBotUwU | Mr9Madness | BlueBlacky, Earthkun1, Leavd, PwodY\_, x\_Mylan\_x |
-| 52 | 2024-01-27 | 14 | **blacksnake29**\*\* | TheDinoGame (5 kills) | Vogelfan | neokneipies | Snodog627 | Kalazniq, Mr9Madness, PbQuinn | Bertje13, blacksnake29 (W), Dan\_Fingerman, marckstef, neokneipies |
+| 52 | 2024-01-27 | 15 | **blacksnake29**\*\* | TheDinoGame (5 kills) | Vogelfan | neokneipies | Snodog627 | Kalazniq, Mr9Madness, PbQuinn | Bertje13, blacksnake29 (W), Dan\_Fingerman, marckstef, neokneipies |
 | 51 | 2023-10-28 | 11 | **AurqSnqtcher**, **Kalazniq**, **Mr9Madness**\*\* | AurqSnqtcher, Vogelfan, JOPONOS (2 kills) | JOPONOS | mrminebase | Kalazniq (W) | Mr9Madness (W) | JOPONOS, mrminebase |
 | 50 | 2023-09-30 | 12 | **PerfidyIsKey**, **Vogelfan**, Vladik71\*\* | TheDinoGame (3 kills) | TheDinoGame | Mr9Madness | NekoBotUwU | Snodog627 | Vogelfan (W), NekoBotUwU, TheTolstar |
 | 49 | 2023-02-18 | 10 | **\_HexGamer**, Snodog627 | \_HexGamer (4 kills) | \_HexGamer (W) | AurqSnqtcher | TheDinoGame | Vladik71 | None |
@@ -29,8 +29,8 @@
 | 45A | 2022-04-22 | 8 | **Kalazniq**, **\_HexGamer**, Bobdafish\*\*\*\* | Kalazniq, TheDinoGame (2 kills) | TheDinoGame | Jobbo2002 | Snodog627 | Snodog627 | None |
 | 44 | 2022-02-12 | 14 | **PerfidyIsKey**, **Pimmie36**, **Snodog627**\*\* | Snodog627 (3 kills) | TheDinoGame | Vermeil\_Chan | PbQuinn | Bobdafish | Jobbo2002, Vermeil\_Chan |
 | 43 | 2021-12-18 | 11 | **Mr9Madness**, Vladik71 | Mr9Madness (4 kills) | Snodog627 | Jayroon123 | SpookySpiker | Mr9Madness (W) | Jayroon123, PbQuinn |
-| 42 | 2021-08-06 | 11 | **TheDinoGame**, ThurianBohan | TheDinoGame (6 kills) | Snodog627 | jonmo0105 | \_HexGamer | PerfidyIsKey | Pimmie36 |
-| 41 | 2021-06-19 | 13 | **Mr9Madness**, **PerfidyIsKey**\*\*\*\* | Mr9Madness, TheDinoGame (3 kills) | TheDinoGame | ThurianBohan | jonmo0105 | jonmo0105 | CorruptUncle |
+| 42 | 2021-08-06 | 11 | **TheDinoGame**, ThurianBodan | TheDinoGame (6 kills) | Snodog627 | jonmo0105 | \_HexGamer | PerfidyIsKey | Pimmie36 |
+| 41 | 2021-06-19 | 13 | **Mr9Madness**, **PerfidyIsKey**\*\*\*\* | Mr9Madness, TheDinoGame (3 kills) | TheDinoGame | ThurianBodan | jonmo0105 | jonmo0105 | CorruptUncle |
 | 40 | 2021-04-24 | 10 | **SpookySpiker**, **TheDinoGame** | TheDinoGame, \_HexGamer (3 kills) | \_HexGamer | Snodog627 | Kalazniq | Vladik71 | None |
 | 39 | 2021-01-02 | 14 | **TheDinoGame**, **\_HexGamer**\*\*\* | TheDinoGame (10 kills) | TheDinoGame (W) | SpookySpiker | Bobdafish | Snodog627 | Clockweiz, Eason950116, SpookySpiker |
 | 38 | 2020-11-07 | 15 | **Snodog627**, **viccietors**\*\* | Snodog627 (4 kills) | Bobdafish | Alanaenae | viccietors (W) | PerfidyIsKey, Snodog627 (W) | Alanaenae, jk20028, N\_G0n |
@@ -39,15 +39,15 @@
 | 35 | 2020-06-13 | 6 | **Th3Flash05**, **PerfidyIsKey**\*\* | Mr9Madness (2 kills) | Mr9Madness | PerfidyIsKey (W) | Mr9Madness | Mr9Madness | None |
 | 34 | 2020-02-16 | 5 | **jonmo0105** | jonmo0105 (2 kills) | Snodog627 | PerfidyIsKey | Th3Flash05 | jonmo0105 (W) | None |
 | 33 | 2019-12-15 | 12 | **jonmo0105**, PerfidyIsKey, Snodog627 | jonmo0105 (5 kills) | Snodog627 (W) | Kalazniq | Th3Flash05 | Pfalz\_ | BAAPABUGGETS, Th3Flash05 |
-| 32 | 2019-09-15 | 9 | **Kalazniq**, **Mr9Madness**, jonmo0105\*\* | Kalazniq, Mr9Madness, TheDinoGame (2 kills) | Kalazniq (W) | ThurianBohan | Mr9Madness | PerfidyIsKey | TheDinoGame |
-| 31 | 2019-07-20 | 6 | **jonmo0105**, **ThurianBohan**, PerfidyIsKey | PerfidyIsKey, Snodog627, ThurianBohan (1 kill) | PerfidyIsKey (W) | Pfalz\_ | Snodog627 | *Unknown*\* | jonmo0105 (W) |
-| 30 | 2019-05-19 | 6 | **Snodog627**, Vladik71\*\* | Mr9Madness, PerfidyIsKey, ThurianBohan (1 kill) | ThurianBohan | Vladik71 (W) | PerfidyIsKey | Mr9Madness | None |
-| 29 | 2019-02-24 | 8 | **Mr9Madness**, **ThurianBohan** | Mr9Madness (3 kills) | Kalazniq | Tiba101 | Vladik71 | Mr9Madness (W) | None |
-| 28 | 2018-12-16 | 8 | **MissTutuPrincess**, **Mr9Madness** | Snodog627 (3 kills) | Snodog627 | Kalazniq | ThurianBohan | PerfidyIsKey | None |
-| 27 | 2018-10-20 | 8 | **deuce\_\_**, **Snodog627**\*\* | Snodog627 (4 kills) | deuce\_\_ (W) | ThurianBohan | MissTutuPrincess | Mr9Madness | deuce\_\_ (W) |
-| 26 | 2018-08-19 | 6 | **Snodog627**, **ThurianBohan** | Snodog627 (2 kills) | Snodog627 (W) | Vladik71 | PerfidyIsKey | Kalazniq | None |
-| 25 | 2018-07-14 | 6 | **Snodog627**, **ThurianBohan** | ThurianBohan (1 kill) | ThurianBohan (W) | PerfidyIsKey | Tiba101 | Vladik71 | PerfidyIsKey |
-| 24 | 2018-04-22 | 5 | **Mr9Madness**, **Snodog627**, **Vladik71** | Snodog627 (1 kill) | Snodog627 (W) | ThurianBohan | Kalazniq | Kalazniq | ThurianBohan |
+| 32 | 2019-09-15 | 9 | **Kalazniq**, **Mr9Madness**, jonmo0105\*\* | Kalazniq, Mr9Madness, TheDinoGame (2 kills) | Kalazniq (W) | ThurianBodan | Mr9Madness | PerfidyIsKey | TheDinoGame |
+| 31 | 2019-07-20 | 6 | **jonmo0105**, **ThurianBodan**, PerfidyIsKey | PerfidyIsKey, Snodog627, ThurianBodan (1 kill) | PerfidyIsKey (W) | Pfalz\_ | Snodog627 | *Unknown*\* | jonmo0105 (W) |
+| 30 | 2019-05-19 | 6 | **Snodog627**, Vladik71\*\* | Mr9Madness, PerfidyIsKey, ThurianBodan (1 kill) | ThurianBodan | Vladik71 (W) | PerfidyIsKey | Mr9Madness | None |
+| 29 | 2019-02-24 | 8 | **Mr9Madness**, **ThurianBodan** | Mr9Madness (3 kills) | Kalazniq | Tiba101 | Vladik71 | Mr9Madness (W) | None |
+| 28 | 2018-12-16 | 8 | **MissTutuPrincess**, **Mr9Madness** | Snodog627 (3 kills) | Snodog627 | Kalazniq | ThurianBodan | PerfidyIsKey | None |
+| 27 | 2018-10-20 | 8 | **deuce\_\_**, **Snodog627**\*\* | Snodog627 (4 kills) | deuce\_\_ (W) | ThurianBodan | MissTutuPrincess | Mr9Madness | deuce\_\_ (W) |
+| 26 | 2018-08-19 | 6 | **Snodog627**, **ThurianBodan** | Snodog627 (2 kills) | Snodog627 (W) | Vladik71 | PerfidyIsKey | Kalazniq | None |
+| 25 | 2018-07-14 | 6 | **Snodog627**, **ThurianBodan** | ThurianBodan (1 kill) | ThurianBodan (W) | PerfidyIsKey | Tiba101 | Vladik71 | PerfidyIsKey |
+| 24 | 2018-04-22 | 5 | **Mr9Madness**, **Snodog627**, **Vladik71** | Snodog627 (1 kill) | Snodog627 (W) | ThurianBodan | Kalazniq | Kalazniq | ThurianBodan |
 | 23 | 2018-01-06 | 5 | **Snodog627**, Smashking242 | Snodog627 (2 kills) | PR0BA | MissTutuPrincess | PR0BA | Snodog627 (W) | None |
 | 22 | 2017-10-08 | 5 | **lilskrut**, **Snodog627**, Pfalz\_ | Snodog627 (2 kills) | Snodog627 (W) | Pfalz\_ (W) | PR0BA | Pfalz\_ (W) | lilskrut (W), Pfalz\_ (W) |
 | 21 | 2017-06-10 | 6 | **k3hba**, **Mr8Madness**, Mr9Madness | Mr8Madness (2 kills) | Kalazniq | Mr9Madness (W) | Vladik71 | Mr9Madness (W) | None |

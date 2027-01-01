@@ -8,7 +8,7 @@ Seasons lose weight with age, and do not count after four years.
 
 | Place | Change | Player | Rank | Games | Wins | Kills | Kills per game | Survival rate | Last season |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | +0 | Vogelfan | 164 | 11 | 4 | 19 | 1.73 | 0.75 | S62 |
+| 1 | +0 | Vogelfan | 165 | 11 | 4 | 19 | 1.73 | 0.75 | S62 |
 | 2 | +0 | SunshineWasTaken | 145 | 5 | 0 | 11 | 2.20 | 0.78 | S62 |
 | 3 | +0 | ANDRIQS | 113 | 5 | 1 | 16 | 3.20 | 0.41 | S60 |
 | 4 | +0 | Em0tic0n1212 | 102 | 5 | 2 | 3 | 0.60 | 0.78 | S62 |
@@ -17,9 +17,9 @@ Seasons lose weight with age, and do not count after four years.
 | 7 | -2 | sanswithagun | 83 | 6 | 2 | 3 | 0.50 | 0.60 | S62 |
 | 8 | +0 | Snodog627 | 78 | 63 | 24 | 55 | 0.87 | 0.61 | S62 |
 | 9 | +5 | AurqSnqtcher | 73 | 11 | 2 | 9 | 0.82 | 0.43 | S62 |
-| 10 | -1 | JOPONOS | 73 | 4 | 0 | 8 | 2.00 | 0.43 | S57 |
+| 10 | +0 | JOPONOS | 72 | 4 | 0 | 8 | 2.00 | 0.42 | S57 |
 | 11 | +1 | JacobWouter | 69 | 2 | 0 | 3 | 1.50 | 0.30 | S58 |
-| 12 | -2 | TheDinoGame | 67 | 17 | 5 | 39 | 2.29 | 0.58 | S54 |
+| 12 | -3 | TheDinoGame | 68 | 17 | 5 | 39 | 2.29 | 0.57 | S54 |
 | 13 | -2 | Bredark | 61 | 3 | 2 | 1 | 0.33 | 0.46 | S62 |
 | 14 | -1 | Kalazniq | 57 | 40 | 5 | 13 | 0.33 | 0.42 | S62 |
 | 15 | +0 | \_HexGamer | 52 | 17 | 4 | 14 | 0.82 | 0.53 | S58 |
@@ -28,10 +28,10 @@ Seasons lose weight with age, and do not count after four years.
 | 18 | +0 | NekoBotUwU | 44 | 4 | 0 | 2 | 0.50 | 0.76 | S54 |
 | 19 | +0 | Vladik71 | 43 | 25 | 4 | 5 | 0.20 | 0.45 | S62 |
 | 20 | +0 | PbQuinn | 42 | 9 | 1 | 2 | 0.22 | 0.43 | S61 |
-| 21 | +0 | Cthuleric | 37 | 2 | 1 | 0 | 0.00 | 0.86 | S56 |
-| 22 | +0 | blacksnake29 | 35 | 3 | 1 | 1 | 0.33 | 0.32 | S54 |
+| 21 | +0 | blacksnake29 | 37 | 3 | 1 | 1 | 0.33 | 0.32 | S54 |
+| 22 | +0 | Cthuleric | 37 | 2 | 1 | 0 | 0.00 | 0.86 | S56 |
 | 23 | +1 | Vermeil\_Chan | 34 | 8 | 0 | 1 | 0.12 | 0.37 | S57 |
-| 24 | -1 | Bertje13 | 34 | 2 | 0 | 2 | 1.00 | 0.48 | S54 |
+| 24 | -1 | Bertje13 | 33 | 2 | 0 | 2 | 1.00 | 0.47 | S54 |
 | 25 | +0 | nei720 | 32 | 2 | 1 | 1 | 0.50 | 0.39 | S60 |
 | 26 | +0 | Leavd | 29 | 2 | 0 | 1 | 0.50 | 0.66 | S54 |
 | 27 | +0 | Joker447xd9 | 27 | 2 | 2 | 0 | 0.00 | 0.56 | S57 |
@@ -40,7 +40,7 @@ Seasons lose weight with age, and do not count after four years.
 | 30 | +2 | MrUnknown17 | 21 | 2 | 0 | 0 | 0.00 | 0.53 | S60 |
 | 31 | +2 | EarthKun1 | 21 | 8 | 0 | 1 | 0.12 | 0.18 | S61 |
 | 32 | -2 | SpookySpiker | 20 | 10 | 1 | 5 | 0.50 | 0.47 | S60 |
-| 33 | +1 | jonmo0105 | 20 | 14 | 4 | 8 | 0.57 | 0.53 | S57 |
+| 33 | +1 | jonmo0105 | 20 | 14 | 4 | 8 | 0.57 | 0.52 | S57 |
 | 34 | -3 | Bobdafish | 19 | 11 | 3 | 10 | 0.91 | 0.46 | S54 |
 | 35 | +0 | Xylios\_\_ | 19 | 1 | 0 | 0 | 0.00 | 0.69 | S61 |
 | 36 | +0 | PotatoLot | 19 | 1 | 0 | 0 | 0.00 | 0.77 | S58 |
@@ -63,7 +63,7 @@ Seasons lose weight with age, and do not count after four years.
 | 53 | NEW | AmericanHawk23 | 7 | 1 | 0 | 0 | 0.00 | 0.23 | S62 |
 | 54 | -1 | TheMuffinsen | 5 | 1 | 0 | 0 | 0.00 | 0.21 | S59 |
 | 55 | +0 | mrminebase | 4 | 3 | 0 | 0 | 0.00 | 0.08 | S57 |
-| 56 | +0 | Dan\_Fingerman | 4 | 1 | 0 | 0 | 0.00 | 0.23 | S52 |
+| 56 | +0 | Dan\_Fingerman | 3 | 1 | 0 | 0 | 0.00 | 0.21 | S52 |
 | 57 | -3 | GoldBard2474348 | 3 | 1 | 0 | 0 | 0.00 | 0.83 | S46 |
 | 58 | +1 | x\_Mylan\_x | 3 | 2 | 0 | 0 | 0.00 | 0.10 | S54 |
 | 59 | -1 | CrimsonCid | 2 | 1 | 0 | 0 | 0.00 | 0.43 | S47 |

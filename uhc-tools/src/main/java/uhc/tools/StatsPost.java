@@ -91,7 +91,8 @@ public final class StatsPost {
             addRanked("Most Wins", escape(player), report.isAlive(player) ? "**" + shortName + "**" : shortName);
         }
 
-        for (Death death : report.deaths) {
+        final List<Death> deaths = report.trackedDeaths();
+        for (Death death : deaths) {
             final String killer = report.killer(death);
             final boolean isInvalid = killer != null && report.rules.isDisqualified(killer);
             if (!death.cause().equals(SeasonReport.RETIREMENT) && !isInvalid) {
@@ -105,9 +106,9 @@ public final class StatsPost {
         final int most = report.players().stream().mapToInt(player -> report.kills(player, true)).max().orElse(0);
         addSeason("Most Kills", title + (most == 0 ? "None" : names(report.players(), player -> report.kills(player, true) == most, StatsPost::escape)
                 + " (" + most + (most == 1 ? " kill)" : " kills)")));
-        addSeason("Shark Bait", title + (report.deaths.isEmpty() ? "None" : name.apply(report.deaths.getFirst().victim())));
-        addSeason("Last Death", title + (report.deaths.isEmpty() ? "None" : name.apply(report.deaths.getLast().victim())));
-        report.deaths.stream().map(report::killer).filter(killer -> killer != null && !report.rules.isDisqualified(killer)).findFirst()
+        addSeason("Shark Bait", title + (deaths.isEmpty() ? "None" : name.apply(deaths.getFirst().victim())));
+        addSeason("Last Death", title + (deaths.isEmpty() ? "None" : name.apply(deaths.getLast().victim())));
+        deaths.stream().map(report::killer).filter(killer -> killer != null && !report.rules.isDisqualified(killer)).findFirst()
                 .ifPresent(killer -> addSeason("First Blood", title + name.apply(killer)));
         addSeason("Iron Man", title + (report.ironMen.isEmpty() ? "*Unknown*" : names(report.ironMen, player -> true, name)));
         addSeason("Debutants", title + (report.newPlayers.isEmpty() ? "None" : names(report.newPlayers, player -> true, name)));

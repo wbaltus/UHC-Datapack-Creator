@@ -19,7 +19,7 @@
 | Bertje13 | S52: Vogelfan, S54: ANDRIQS |
 | blacksnake29 | S52: Snodog627 (Traitor kill), S53: Gravity, S54: JOPONOS |
 | BlueBlacky | S53: Drowned, S54: ANDRIQS |
-| Bobdafish | S36: TheDinoGame (Team kill), S38: W0omy, S39: TheDinoGame, S41: TheDinoGame, S42: Snodog627, S44: Snodog627, S45A: \_HexGamer (Team kill), S45B: TheDinoGame, S46: Iron golem, S54: JOPONOS |
+| Bobdafish | S38: W0omy, S39: TheDinoGame, S41: TheDinoGame, S42: Snodog627, S44: Snodog627, S45A: \_HexGamer (Team kill), S45B: TheDinoGame, S46: Iron golem, S54: JOPONOS |
 | Bredark | S60: PerfidyIsKey, S61: iron\_crate, S62: Gravity |
 | BV502 | S11: k3hba, S13: Gravity |
 | cat\_person | S46: \_HexGamer, S47: Snodog627 (Traitor kill), S48: Snodog627's wolf, S50: TheDinoGame |
@@ -62,7 +62,7 @@
 | N\_G0n | S38: Snodog627's Wolf |
 | naaktgeboren | S2: Tiba101, S18: Spider\*, S20: Smashking242\* |
 | nei720 | S59: Vladik71, S60: Bredark |
-| NekoBotUwU | S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S54: ANDRIQS (Team kill), S55: Arrownymes (Traitor kill) |
+| NekoBotUwU | S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S55: Arrownymes (Traitor kill) |
 | neokneipies | S52: Vogelfan |
 | P\_Earl\_ | S2: naaktgeboren, S4: Snodog627, S7: Blaze, S8: Snodog627, S12: Snodog627, S16: Skeleton, S20: Skeleton |
 | PbQuinn | S43: PerfidyIsKey, S44: Gravity\*, S48: Frost, S50: TheDinoGame, S52: Mr9Madness, S53: TNT, S54: ANDRIQS, S60: Vogelfan, S61: SunshineWasTaken |

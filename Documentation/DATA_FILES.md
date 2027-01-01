@@ -239,6 +239,8 @@ These rules are the same as in the results of earlier seasons:
   death has the last position.
 - **Kills:** a kill on a teammate only counts if one of the two is a traitor. A kill of a traitor on another traitor never counts, also if
   they are in different teams. Kills after the victory do not count for the ranks, but they do on Reddit, with a note.
+- **Last kill of the match:** if this is a kill on somebody on the same side, after the victory, it is not in the lists on Reddit, as a kill
+  or as a death. A kill of a traitor on a loyal teammate is. The file of the season has the death in both cases.
 - **Winners:** the whole team without its traitors, or all traitors.
 
 ### Lines in the server log

@@ -16,7 +16,7 @@
 | 57 | 2024-12-14 | 17 | **ANDRIQS**, Joker447xd9 | ANDRIQS (8 kills) | JOPONOS | JacobWouter | Vogelfan | Sachi\_Senpai | iron\_crate, JacobWouter, sanswithagun |
 | 56 | 2024-09-28 | 15 | **Mr9Madness**, **Sachi\_Senpai**\*\*\*\* | Mr9Madness (4 kills) | Mr9Madness (W) | mrminebase | ThunderZinogre | ThunderZinogre | ThunderZinogre |
 | 55 | 2024-08-17 | 22 | None\*\*\*\*\*\* | Arrownymes, jonmo0105 (4 kills) | Arrownymes | EarthKun1 | amiazukiN | *None*\*\* | Arrownymes, Sachi\_Senpai, smilerification |
-| 54 | 2024-05-18 | 26 | **Joker447xd9**, **Cthuleric**\*\* | ANDRIQS (11 kills) | JOPONOS | blacksnake29 | NekoBotUwU | NekoBotUwU | amiazukiN, ANDRIQS, Cthuleric (W), DAABlockshomes, Joker447xd9 (W), Mosu_2000 |
+| 54 | 2024-05-18 | 26 | **Joker447xd9**, **Cthuleric**\*\* | ANDRIQS (11 kills) | JOPONOS | blacksnake29 | Joker447xd9 (W) | NekoBotUwU | amiazukiN, ANDRIQS, Cthuleric (W), DAABlockshomes, Joker447xd9 (W), Mosu_2000 |
 | 53 | 2024-03-09 | 18 | **PerfidyIsKey**, **Vogelfan** | Vogelfan (4 kills) | PbQuinn | PwodY\_ | NekoBotUwU | Mr9Madness | BlueBlacky, EarthKun1, Leavd, PwodY\_, x\_Mylan\_x |
 | 52 | 2024-01-27 | 15 | **blacksnake29**\*\* | TheDinoGame (5 kills) | Vogelfan | neokneipies | Snodog627 | Kalazniq, Mr9Madness, PbQuinn | Bertje13, blacksnake29 (W), Dan\_Fingerman, marckstef, neokneipies |
 | 51 | 2023-10-28 | 11 | **AurqSnqtcher**, **Kalazniq**, **Mr9Madness**\*\* | AurqSnqtcher, Vogelfan, JOPONOS (2 kills) | JOPONOS | mrminebase | Kalazniq (W) | Mr9Madness (W) | JOPONOS, mrminebase |

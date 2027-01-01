@@ -138,6 +138,52 @@ class SeasonRulesTest {
         assertEquals(List.of("S10:no_ranks", "S45B:no_winner", "S55:no_ranks", "S58:no_winner,disqualified:ANDRIQS"), rules);
     }
 
+    // ---- The end of a match ----
+
+    @Test
+    void theLastKillOnATeammateIsNotTracked() throws IOException {
+        final List<String> end = new ArrayList<>(MATCH);
+        end.add("death:Vogelfan,Snodog627");
+        final SeasonReport report = read(end);
+        assertEquals(List.of("YeetFrog", "Bredark"), report.trackedDeaths().stream().map(Death::victim).toList());
+        final StatsPost post = new RedditFiles(COMMUNITY).readStats();
+        post.add(report);
+        assertEquals("Bredark", post.seasons("Last Death").get("63"));
+        assertTrue(post.deaths().get("Vogelfan").stream().noneMatch(deaths -> deaths.contains("S63")));
+        assertTrue(post.ranked("Most deadly").stream().noneMatch(entry -> entry.items().contains("Vogelfan (S63)")));
+
+        // A later death without a killer does not change that
+        end.add("death:Snodog627,Gravity");
+        assertEquals(List.of("YeetFrog", "Bredark", "Snodog627"), read(end).trackedDeaths().stream().map(Death::victim).toList());
+    }
+
+    @Test
+    void otherKillsAtTheEndAreTracked() throws IOException {
+        final List<String> end = new ArrayList<>(MATCH);
+        end.add("death:Vogelfan,Snodog627");
+        end.set(end.indexOf("traitor:-"), "traitor:Snodog627");
+        assertEquals(3, read(end).trackedDeaths().size(), "A traitor kill");
+
+        // Before the victory, the death decides the position
+        final List<String> before = new ArrayList<>(MATCH);
+        before.add(before.size() - 1, "death:Vogelfan,Snodog627");
+        assertEquals(3, read(before).trackedDeaths().size());
+    }
+
+    @Test
+    void finalTeamKillsOfTheCommunityAreNotOnReddit() throws IOException {
+        final StatsPost post = new RedditFiles(COMMUNITY).readStats();
+        for (StatSeason season : latest().seasons) {
+            final SeasonReport report = SeasonReport.read(COMMUNITY.resolve("Seasons").resolve(season.name() + ".txt"), names());
+            final List<Death> tracked = report.trackedDeaths();
+            for (Death death : report.deaths) {
+                final String name = StatsPost.escape(death.victim());
+                final boolean listed = post.deaths().getOrDefault(name, List.of()).stream().anyMatch(deaths -> deaths.contains(season.name() + ": "));
+                assertEquals(tracked.contains(death), listed, season.name() + " " + name);
+            }
+        }
+    }
+
     // ---- Previous names ----
 
     @Test

@@ -64,7 +64,7 @@
 
 **\_HexGamer:** S36: Bobdafish, S38: Bobdafish, S39: Bobdafish, S40: Creeper, S41: CorruptUncle, S42: TheDinoGame, S43: SpookySpiker, S44: TheDinoGame, S45B: SpookySpiker, S46: Th3Flash05 (Traitor kill), S48: Gravity, S50: NekoBotUwU, S54: Kalazniq, S56: AurqSnqtcher, S58: JacobWouter
 
-**Bobdafish:** S36: TheDinoGame (Team kill), S38: W0omy, S39: TheDinoGame, S41: TheDinoGame, S42: Snodog627, S44: Snodog627, S45A: \_HexGamer (Team kill), S45B: TheDinoGame, S46: Iron golem, S54: JOPONOS
+**Bobdafish:** S38: W0omy, S39: TheDinoGame, S41: TheDinoGame, S42: Snodog627, S44: Snodog627, S45A: \_HexGamer (Team kill), S45B: TheDinoGame, S46: Iron golem, S54: JOPONOS
 
 **Alanaenae:** S38: Skeleton
 
@@ -102,7 +102,7 @@
 
 **TheTolstar:** S50: TNT\*
 
-**NekoBotUwU:** S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S54: ANDRIQS (Team kill), S55: Arrownymes (Traitor kill)
+**NekoBotUwU:** S50: PerfidyIsKey, S51: Mr9Madness, S53: PerfidyIsKey, S55: Arrownymes (Traitor kill)
 
 **mrminebase:** S51: JOPONOS, S56: Zombie, S57: ANDRIQS
 
@@ -444,7 +444,7 @@
 
 **Season 53:** NekoBotUwU
 
-**Season 54:** NekoBotUwU
+**Season 54:** Joker447xd9 (W)
 
 **Season 55:** amiazukiN
 

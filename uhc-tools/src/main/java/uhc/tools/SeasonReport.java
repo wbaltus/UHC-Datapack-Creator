@@ -99,6 +99,20 @@ public final class SeasonReport {
         return isTraitor || isInSameTeam(killer, death.victim());
     }
 
+    /**
+     * The deaths that count for the lists on Reddit. If the last kill of the match is on somebody on the same side, after the victory,
+     * it is neither a kill nor a death: the winners only end the match that way.
+     */
+    public List<Death> trackedDeaths() {
+        final List<Death> tracked = new ArrayList<>(deaths);
+        for (Death death : deaths.reversed()) {
+            if (killer(death) == null) continue;
+            if (!death.afterVictory() || !isTeamKill(death)) break;
+            tracked.remove(death);
+        }
+        return tracked;
+    }
+
     private boolean isInSameTeam(String player1, String player2) {
         return player1 != null && teams.values().stream().anyMatch(team -> team.contains(player1) && team.contains(player2));
     }

@@ -13,6 +13,20 @@ dependencies {
     testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.134.1")
 }
 
+// MockBukkit skips a test if it does not support something, so the build would succeed without testing anything.
+tasks.test {
+    addTestListener(object : TestListener {
+        override fun beforeSuite(suite: TestDescriptor) {}
+        override fun beforeTest(test: TestDescriptor) {}
+        override fun afterTest(test: TestDescriptor, result: TestResult) {}
+        override fun afterSuite(suite: TestDescriptor, result: TestResult) {
+            if (suite.parent == null && result.skippedTestCount > 0) {
+                throw GradleException("${result.skippedTestCount} tests were skipped. The reason is in the test report.")
+            }
+        }
+    })
+}
+
 tasks.processResources {
     val pluginVersion = project.version.toString()
     inputs.property("version", pluginVersion)

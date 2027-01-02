@@ -183,6 +183,7 @@ public final class Game {
         }
         if (isStarted() && state.dead.contains(player.getUniqueId())) {
             player.setGameMode(GameMode.SPECTATOR);
+            if (state.dropped.contains(player.getUniqueId())) player.getInventory().clear();
         }
         if (isStarted() && !state.dead.contains(player.getUniqueId())) {
             log.joined(player);
@@ -195,19 +196,36 @@ public final class Game {
     }
 
     public void left(Player player) {
-        if (isStarted() && isAlive(player) && !state.dead.contains(player.getUniqueId())) {
-            final long now = state.match.ticks();
-            state.offline.put(player.getUniqueId(), new GameState.Offline(player.getName(), now, now));
+        if (rememberAway(player)) {
             log.left(player);
+            save();
         }
+    }
+
+    /** @return whether the player is alive, so that their time to come back starts. */
+    private boolean rememberAway(Player player) {
+        if (!isStarted() || !isAlive(player) || state.dead.contains(player.getUniqueId())) return false;
+        final long now = state.match.ticks();
+        state.offline.put(player.getUniqueId(), new GameState.Offline(player.getName(), now, now, Belongings.of(player)));
+        return true;
+    }
+
+    /** Saves the match when the server stops. Paper stops the plugin before the players leave. */
+    public void close() {
+        Bukkit.getOnlinePlayers().forEach(this::rememberAway);
+        save();
     }
 
     // ---- State ----
 
     /** @param captured whether the winner captured the Control Point. Otherwise, they are the last ones alive. */
     public void win(VictoryRules.Winner winner, boolean captured) {
-        if (state.match.phase() == Match.Phase.RUNNING) state.victoryAt = state.match.ticks();
+        final boolean isFirst = state.match.phase() == Match.Phase.RUNNING;
         ending.win(winner, captured);
+        if (isFirst) {
+            state.victoryAt = state.match.ticks();
+            deaths.shortenCountdowns();
+        }
         save();
     }
 

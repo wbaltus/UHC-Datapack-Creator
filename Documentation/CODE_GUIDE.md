@@ -74,7 +74,8 @@ Each class in `uhc.plugin.feature` has one subject:
 | `Fun` | Commands that are not part of a season |
 
 The other classes in `uhc.plugin`: `UhcPlugin` starts everything, `UhcCommand` is `/uhc`, `StartPotion` has the start potions,
-`TeamStyle` the colors of the teams, `Messages` the texts in the same style, `MatchLog` writes the server log for the tools, and
+`TeamStyle` the colors of the teams, `Messages` the texts in the same style, `MatchLog` writes the server log for the tools,
+`Belongings` what a player had when they left, and
 `UhcBootstrap` loads the bundled datapack.
 
 ### From the server log to the results

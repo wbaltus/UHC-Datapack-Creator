@@ -69,6 +69,9 @@ These were the same before the rewrite, and stay until the community decides:
 - In the same mode, the extra traitors can be players who were a traitor recently.
 - Without a kill by a player after 20 minutes, players still respawn during the death match.
 
+This is new since the rewrite, and also waits for a decision: if players come back at the same moment, each one gets half of the health of
+the one before. The datapack gave them all the same health.
+
 If everybody dies at the same moment, nobody wins, and the match runs until `/uhc stop`. This is new: the datapack let all teams win.
 
 The old datapack generator is in commit `59a7f29`. The end of the code guide shows where each function went.

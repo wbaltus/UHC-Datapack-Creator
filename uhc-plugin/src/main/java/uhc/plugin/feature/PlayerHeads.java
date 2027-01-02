@@ -11,7 +11,6 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.block.Skull;
 import org.bukkit.block.data.Levelled;
 import org.bukkit.block.data.Waterlogged;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import uhc.plugin.Game;
@@ -22,7 +21,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-/** Puts the head of a player who is out of the match on a fence, at the place where they died. */
+/** Puts the head of a player who is out of the match on a fence, at the place where they died or left. */
 public final class PlayerHeads {
 
     private static final Material FENCE = Material.NETHER_BRICK_FENCE;
@@ -38,10 +37,10 @@ public final class PlayerHeads {
     }
 
     /** Places the head. If there is no room, it drops as an item. */
-    public void place(Player player, Location death) {
+    public void place(PlayerProfile player, Location death) {
         final Optional<Block> place = findPlace(death);
         if (place.isEmpty()) {
-            death.getWorld().dropItemNaturally(death, itemOf(player.getPlayerProfile()));
+            death.getWorld().dropItemNaturally(death, itemOf(player));
             return;
         }
         final Block fence = place.get();
@@ -51,7 +50,7 @@ public final class PlayerHeads {
         final Block head = fence.getRelative(BlockFace.UP);
         head.setBlockData(Bukkit.createBlockData("minecraft:player_head[rotation=" + rotation(death.getYaw()) + "]"));
         if (head.getState() instanceof Skull skull) {
-            skull.setProfile(ResolvableProfile.resolvableProfile(player.getPlayerProfile()));
+            skull.setProfile(ResolvableProfile.resolvableProfile(player));
             skull.update();
         }
         game.state().heads.add(new HeadPlace(fence.getWorld().getName(), fence.getX(), fence.getY(), fence.getZ()));

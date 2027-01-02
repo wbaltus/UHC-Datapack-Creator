@@ -50,7 +50,7 @@ class PlayerHeadsTest {
     }
 
     private void die(double x, double y, double z) {
-        game.heads().place(player, new Location(world, x, y, z, 90, 0));
+        game.heads().place(player.getPlayerProfile(), new Location(world, x, y, z, 90, 0));
     }
 
     private void assertHeadAt(int x, int y, int z) {

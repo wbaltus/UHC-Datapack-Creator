@@ -71,7 +71,7 @@ public class UhcPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        if (game != null) game.save();
+        if (game != null) game.close();
     }
 
     public Game game() {

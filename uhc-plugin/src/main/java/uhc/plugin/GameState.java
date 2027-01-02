@@ -31,8 +31,9 @@ public final class GameState {
      *
      * @param since the tick of the match in which their time to come back started. After a restart, they get the full time again.
      * @param left the tick in which they left.
+     * @param belongings what they had, or {@code null} if the server crashed while they were online.
      */
-    public record Offline(String name, long since, long left) {}
+    public record Offline(String name, long since, long left, Belongings belongings) {}
 
     /** The fence below the head of a dead player. */
     public record HeadPlace(String world, int x, int y, int z) {}
@@ -52,6 +53,8 @@ public final class GameState {
     public Map<UUID, Long> respawning = new LinkedHashMap<>();
     /** Players that died and do not come back, or that retired. */
     public Set<UUID> dead = new HashSet<>();
+    /** Retired players whose items are on the ground. Minecraft still has those items in their inventory. */
+    public Set<UUID> dropped = new HashSet<>();
     public List<HeadPlace> heads = new ArrayList<>();
     public Map<UUID, Offline> offline = new LinkedHashMap<>();
     /** The living players when the state was saved. */
@@ -84,7 +87,8 @@ public final class GameState {
             throw new IOException(file + " is empty.");
         }
         final long now = state.match.ticks();
-        state.living.forEach((id, name) -> state.offline.merge(id, new Offline(name, now, now), (old, other) -> new Offline(name, now, old.left())));
+        state.living.forEach((id, name) -> state.offline.merge(id, new Offline(name, now, now, null),
+                (old, other) -> new Offline(name, now, old.left(), old.belongings())));
         return state;
     }
 }

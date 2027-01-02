@@ -263,7 +263,7 @@ These rules are the same as in the results of earlier seasons:
 |---|---|
 | `start` | `date`, and `test`: whether the server has `online-mode=false` |
 | `join`, `leave` | `player`, and `team` for `join`. Everybody on a team gets a `join` at the start |
-| `retirement` | `player`. A living player left before the victory, and did not come back within 5 minutes. The line comes after those 5 minutes, but its `time` is when they left |
+| `retirement` | `player`. A living player left before the victory, and did not come back within 5 minutes. A victory shortens this to 30 seconds. The line comes after that time, but its `time` is when they left |
 | `death` | `player`, `killer`, `cause`, and `final`: whether the player does not come back |
 | `iron_man` | `player` |
 | `traitors` | `players`. This is written when the match is decided, or when it is stopped without a victory |

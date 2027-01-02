@@ -16,6 +16,7 @@ import uhc.core.rules.Team;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Supplier;
 
 /** The teams and scores. They are normal Minecraft scoreboards, so they are saved with the world. */
 public final class Scores {
@@ -34,17 +35,22 @@ public final class Scores {
         create("Hearts", Criteria.HEALTH, "Hearts", RenderType.HEARTS).setDisplaySlot(DisplaySlot.BELOW_NAME);
         create("HeartsList", Criteria.HEALTH, "Hearts", RenderType.HEARTS).setDisplaySlot(DisplaySlot.PLAYER_LIST);
         create("RealTime", Criteria.DUMMY, "Elapsed Time", RenderType.INTEGER);
-        create("Apples", Criteria.statistic(Statistic.USE_ITEM, Material.GOLDEN_APPLE), "Golden Apple", RenderType.INTEGER);
+        create("Apples", () -> Criteria.statistic(Statistic.USE_ITEM, Material.GOLDEN_APPLE), "Golden Apple", RenderType.INTEGER);
         create("Mining", Criteria.DUMMY, "I like mining-leaderboard", RenderType.INTEGER);
         create("Kills", Criteria.PLAYER_KILL_COUNT, "Kills", RenderType.INTEGER);
         create("CpScore", Criteria.DUMMY, "Control Point score", RenderType.INTEGER);
         create("Rank", Criteria.DUMMY, "Rank", RenderType.INTEGER);
-        create("DamageTaken", Criteria.statistic(Statistic.DAMAGE_TAKEN), "DamageTaken", RenderType.INTEGER);
+        create("DamageTaken", () -> Criteria.statistic(Statistic.DAMAGE_TAKEN), "DamageTaken", RenderType.INTEGER);
     }
 
     private Objective create(String name, Criteria criteria, String title, RenderType type) {
+        return create(name, () -> criteria, title, type);
+    }
+
+    /** @param criteria is only used for a new score. The simulated server in the tests does not have statistics. */
+    private Objective create(String name, Supplier<Criteria> criteria, String title, RenderType type) {
         final Objective existing = board.getObjective(name);
-        return existing != null ? existing : board.registerNewObjective(name, criteria, Component.text(title), type);
+        return existing != null ? existing : board.registerNewObjective(name, criteria.get(), Component.text(title), type);
     }
 
     /** Empties all teams and scores, and shows the ranks. */

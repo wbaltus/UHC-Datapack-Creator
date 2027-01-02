@@ -7,10 +7,13 @@ import org.bukkit.GameMode;
 import org.bukkit.GameRules;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import uhc.core.rules.Match;
 import uhc.core.rules.RespawnRules;
 import uhc.core.rules.Team;
 import uhc.core.rules.WorldSize;
+import uhc.plugin.Belongings;
 import uhc.plugin.Game;
+import uhc.plugin.GameState;
 import uhc.plugin.GameState.Offline;
 import uhc.plugin.MatchLog.Cause;
 import uhc.plugin.Messages;
@@ -27,6 +30,8 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class Deaths {
 
     private static final int RESPAWN_TICKS = 5;
+    /** The time to come back after a victory, in seconds. */
+    private static final int TIME_AFTER_VICTORY = 30;
     private static final String DEATH_SOUND = "minecraft:entity.lightning_bolt.thunder";
 
     private final Game game;
@@ -51,7 +56,7 @@ public final class Deaths {
         } else {
             game.state().dead.add(player.getUniqueId());
             game.state().offline.remove(player.getUniqueId());
-            game.heads().place(player, place);
+            game.heads().place(player.getPlayerProfile(), place);
         }
         if (!wasDisabled && game.state().respawn.isDisabled()) {
             Bukkit.getWorlds().forEach(world -> world.setGameRule(GameRules.IMMEDIATE_RESPAWN, false));
@@ -60,10 +65,12 @@ public final class Deaths {
             // Kills on the first day are not allowed, so they do not count
             game.scores().setForEverybody("Kills", 0);
         }
-        if (traitor) {
-            Messages.lines(Component.text("A TRAITOR HAS BEEN ELIMINATED", NamedTextColor.RED), Component.text("WELL DONE", NamedTextColor.GOLD));
-        }
+        if (traitor) announceTraitor();
         game.save();
+    }
+
+    private static void announceTraitor() {
+        Messages.lines(Component.text("A TRAITOR HAS BEEN ELIMINATED", NamedTextColor.RED), Component.text("WELL DONE", NamedTextColor.GOLD));
     }
 
     /**
@@ -79,13 +86,48 @@ public final class Deaths {
             game.state().offline.remove(id);
             game.state().respawning.remove(id);
             game.log().retired(player.name(), player.left());
-            final Team team = game.scores().teamOf(player.name());
-            Messages.everybody().sendMessage(Component.text()
-                    .append(Component.text(player.name(), team == null ? NamedTextColor.WHITE : TeamStyle.of(team).text()))
-                    .append(Component.text(" has retired", NamedTextColor.WHITE)));
+            announce(player.name(), " has retired");
+            if (game.state().traitors.containsKey(id)) announceTraitor();
+            if (player.belongings() != null) leaveBehind(id, player.name(), player.belongings());
         });
         Messages.sound(DEATH_SOUND);
         game.save();
+    }
+
+    /** After a victory, the others do not have to wait long for somebody who is away. Less time than this stays the same. */
+    public void shortenCountdowns() {
+        final long now = game.state().match.ticks();
+        final long time = (long) game.settings().offlineTime() * Match.TICKS_PER_SECOND;
+        final long earliest = now - time + (long) TIME_AFTER_VICTORY * Match.TICKS_PER_SECOND;
+        game.state().offline.replaceAll((id, player) ->
+                new Offline(player.name(), Math.min(player.since(), earliest), player.left(), player.belongings()));
+        for (Offline player : game.state().offline.values()) {
+            final int seconds = Math.ceilDiv((int) (player.since() + time - now), Match.TICKS_PER_SECOND);
+            if (seconds > 0) announce(player.name(), " has " + seconds + (seconds == 1 ? " second" : " seconds") + " to return");
+        }
+    }
+
+    /** Shows a message about a player, with their name in the color of the team. */
+    private void announce(String name, String message) {
+        final Team team = game.scores().teamOf(name);
+        Messages.everybody().sendMessage(Component.text()
+                .append(Component.text(name, team == null ? NamedTextColor.WHITE : TeamStyle.of(team).text()))
+                .append(Component.text(message, NamedTextColor.WHITE)));
+    }
+
+    /** Drops the items and places the head, where the player left. That place may not be loaded anymore. */
+    private void leaveBehind(UUID id, String name, Belongings belongings) {
+        final Location place = belongings.location();
+        if (place == null) return;
+        final GameState match = game.state();
+        match.dropped.add(id);
+        place.getWorld().getChunkAtAsync(place).thenRun(() -> {
+            // The match can be stopped in the meantime
+            if (game.state() != match) return;
+            belongings.itemStacks().forEach(item -> place.getWorld().dropItemNaturally(place, item));
+            game.heads().place(belongings.profile(id, name), place);
+            game.save();
+        });
     }
 
     /** Brings back everybody whose time has come. Players without a connection come back when they join again. */

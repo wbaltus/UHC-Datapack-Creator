@@ -27,7 +27,7 @@ final death match starts three minutes after a victory.
 
 Players who die come back, until the first kill after 20 minutes. Traitors never come back.
 
-The head of a player who does not come back appears on a nether brick fence where they died, and looks in the same direction as they
+The head of a player who does not come back appears on a nether brick fence where they died or left, and looks in the same direction as they
 did. Anybody can break it and take it. If there is no room, the head drops as an item. `/uhc setup` and `/uhc stop` remove the heads
 that are left.
 
@@ -174,8 +174,10 @@ All commands need the permission `uhc.admin`, which operators have.
   most 10 seconds older, and the inventories and positions of players at most a minute. Buildings and mined blocks can be some
   minutes older, because Minecraft saves those less often.
 - **Somebody loses the connection.** They count as alive for 5 minutes, and can continue when they join again.
-  After that, everybody sees that they have retired, and they are a spectator if they still join. After a restart of the server, they
-  get 5 new minutes. Players who leave after the victory do not retire.
+  After that, they retire. This is announced like a death, and their items and head are at the place where they left. If they still
+  join, they are a spectator. After a restart of the server, they get 5 new minutes. If it crashed while they were online, the plugin
+  does not know their items, so those and the head do not appear. When a team wins, players who are away have at most 30 seconds left to
+  return, and everybody sees this. Players who leave after the victory do not retire.
 
 ### After the season
 

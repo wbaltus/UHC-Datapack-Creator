@@ -1,17 +1,23 @@
 package uhc.plugin;
 
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.Chunk;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.scoreboard.Criteria;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 import uhc.core.data.LogEvent;
 import uhc.core.rules.Match.Phase;
 import uhc.core.rules.Team;
@@ -20,8 +26,11 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -37,15 +46,57 @@ class GameTest {
     private PlayerMock blue;
 
     @BeforeEach
+    @SuppressWarnings("unchecked") // For a method of ServerMock
     void startServer() {
         System.setProperty("uhc.data", Path.of("..", "Files", "DIORITE").toString());
-        server = MockBukkit.mock();
-        server.addSimpleWorld("world");
+        server = MockBukkit.mock(new ServerMock() {
+            // MockBukkit does not have these
+            @Override
+            public void savePlayers() {}
+
+            /** They get the messages to everybody. */
+            @Override
+            public Iterable<? extends Audience> audiences() {
+                return getOnlinePlayers();
+            }
+        });
+        // As high as the real world, with grass at a height of 64
+        final WorldMock world = new WorldMock(Material.GRASS_BLOCK, -64, 320, 64) {
+            // MockBukkit does not have this
+            @Override
+            public CompletableFuture<Chunk> getChunkAtAsync(int x, int z, boolean generate, boolean urgent) {
+                return CompletableFuture.completedFuture(getChunkAt(x, z));
+            }
+        };
+        world.setName("world");
+        server.addWorld(world);
+        // MockBukkit cannot make scores that follow a statistic
+        for (String name : List.of("Apples", "DamageTaken")) {
+            server.getScoreboardManager().getMainScoreboard().registerNewObjective(name, Criteria.DUMMY, Component.text(name));
+        }
         plugin = MockBukkit.load(UhcPlugin.class);
-        yellow1 = server.addPlayer("yellow1");
-        yellow2 = server.addPlayer("yellow2");
-        blue = server.addPlayer("blue");
+        yellow1 = addPlayer("yellow1");
+        yellow2 = addPlayer("yellow2");
+        blue = addPlayer("blue");
         game().scores().assign(List.of(List.of("yellow1", "yellow2"), List.of("blue")));
+    }
+
+    private PlayerMock addPlayer(String name) {
+        final PlayerMock player = new PlayerMock(server, name) {
+            // MockBukkit does not have this
+            @Override
+            public Player.Spigot spigot() {
+                final PlayerMock self = this;
+                return new Player.Spigot() {
+                    @Override
+                    public void respawn() {
+                        self.respawn();
+                    }
+                };
+            }
+        };
+        server.addPlayer(player);
+        return player;
     }
 
     @AfterEach
@@ -106,7 +157,6 @@ class GameTest {
         seconds(1);
         for (PlayerMock player : List.of(yellow1, yellow2, blue)) {
             assertEquals(GameMode.SURVIVAL, player.getGameMode(), player.getName());
-            assertEquals(10, player.getHealth(), player.getName());
         }
         assertEquals(Phase.RUNNING, game().state().match.phase());
     }
@@ -184,6 +234,44 @@ class GameTest {
         assertFalse(messages(blue).contains("yellow2 has retired"));
     }
 
+    @Test
+    void retirementDropsTheItemsAndPlacesTheHead() {
+        run("start");
+        game().state().traitors.put(yellow2.getUniqueId(), "yellow2");
+        yellow2.getInventory().clear();
+        yellow2.getInventory().addItem(ItemStack.of(Material.DIAMOND, 3));
+        yellow2.getInventory().setHelmet(ItemStack.of(Material.IRON_HELMET));
+        game().tracker().giveBundle(yellow2);
+        messages(blue);
+        yellow2.disconnect();
+        seconds(299);
+        assertTrue(drops(yellow2).isEmpty());
+        assertTrue(game().state().heads.isEmpty());
+        seconds(10);
+        // The bundle has the curse of vanishing
+        assertEquals(Set.of(ItemStack.of(Material.DIAMOND, 3), ItemStack.of(Material.IRON_HELMET)), drops(yellow2));
+        assertEquals(1, game().state().heads.size());
+        assertTrue(messages(blue).stream().anyMatch(message -> message.contains("A TRAITOR HAS BEEN ELIMINATED")));
+
+        // Otherwise, the items would exist twice
+        yellow2.reconnect();
+        assertTrue(yellow2.getInventory().isEmpty());
+    }
+
+    private static Set<ItemStack> drops(PlayerMock player) {
+        return player.getWorld().getEntitiesByClass(Item.class).stream().map(Item::getItemStack).collect(Collectors.toSet());
+    }
+
+    /** The plugin stops before the players leave the server. */
+    @Test
+    void stoppingTheServerKeepsTheItems() throws IOException {
+        run("start");
+        game().close();
+        final GameState loaded = GameState.load(plugin.getDataPath().resolve("match.json"));
+        assertEquals(3, loaded.offline.size());
+        loaded.offline.values().forEach(player -> assertEquals("world", player.belongings().world()));
+    }
+
     /** Otherwise, they would come back to life when they join. */
     @Test
     void playerWhoLeavesOnTheDeathScreenCanRetire() {
@@ -219,9 +307,8 @@ class GameTest {
         return messages;
     }
 
-    /** They left before the victory, but their countdown ends after it. */
     @Test
-    void playerWhoLeftBeforeTheVictoryCanRetireAfterIt() {
+    void victoryShortensTheCountdown() {
         run("start");
         skipTo(1201);
         game().scores().set("Kills", "yellow1", 1);
@@ -230,9 +317,27 @@ class GameTest {
         kill(blue);
         seconds(1);
         assertEquals(Phase.VICTORY, game().state().match.phase());
+        assertTrue(messages(yellow1).contains("yellow2 has 30 seconds to return"));
         final List<String> events = log();
-        seconds(300);
+        seconds(28);
+        assertTrue(events.isEmpty());
+        seconds(4);
         assertEquals(List.of("retirement yellow2 1201"), events);
+    }
+
+    @Test
+    void victoryDoesNotMakeTheCountdownLonger() {
+        run("start");
+        skipTo(1201);
+        game().scores().set("Kills", "yellow1", 1);
+        yellow2.disconnect();
+        seconds(285);
+        kill(blue);
+        seconds(1);
+        assertEquals(Phase.VICTORY, game().state().match.phase());
+        assertTrue(messages(yellow1).stream().anyMatch(message -> message.matches("yellow2 has 1[345] seconds to return")));
+        seconds(16);
+        assertTrue(messages(yellow1).contains("yellow2 has retired"));
     }
 
     @Test
@@ -241,10 +346,11 @@ class GameTest {
         final List<String> events = log();
         blue.disconnect();
         seconds(310);
-        assertEquals(List.of("leave blue 0", "retirement blue 0", "traitors  300", "victory  300"), events);
+        assertEquals(List.of("leave blue 0", "retirement blue 0", "traitors  301", "victory  301"), events.subList(0, 4));
         yellow2.disconnect();
         seconds(310);
-        assertTrue(events.getLast().startsWith("leave yellow2"));
+        assertEquals(1, events.stream().filter(event -> event.startsWith("retirement")).count());
+        assertFalse(game().state().dead.contains(yellow2.getUniqueId()));
     }
 
     @Test

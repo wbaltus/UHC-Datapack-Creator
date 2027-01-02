@@ -5,6 +5,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import uhc.core.data.LogEvent;
+import uhc.core.rules.Match;
 import uhc.core.rules.Match.Phase;
 import uhc.core.rules.Team;
 import uhc.core.rules.VictoryRules.Winner;
@@ -65,9 +66,9 @@ public final class MatchLog {
         write("leave", "player", player.getName());
     }
 
-    /** A living player did not come back in time. If they still join later, that line cancels this one. */
-    public void retired(String name) {
-        write("retirement", "player", name);
+    /** A living player did not come back in time. The line is written later, but has the time at which they left. */
+    public void retired(String name, long left) {
+        write("retirement", "time", String.valueOf(left / Match.TICKS_PER_SECOND), "player", name);
     }
 
     /** @param comesBack whether the player respawns. Such a death does not count for the results. */
@@ -101,7 +102,7 @@ public final class MatchLog {
         return team.name().toLowerCase(Locale.ROOT);
     }
 
-    /** @param values names, each followed by its value. */
+    /** @param values names, each followed by its value. They can replace the time. */
     private void write(String event, String... values) {
         final Map<String, String> all = new LinkedHashMap<>();
         all.put("season", game.community().settings().season().replace(' ', '_'));

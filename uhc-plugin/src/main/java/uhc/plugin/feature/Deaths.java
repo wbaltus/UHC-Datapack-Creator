@@ -11,17 +11,23 @@ import uhc.core.rules.RespawnRules;
 import uhc.core.rules.Team;
 import uhc.core.rules.WorldSize;
 import uhc.plugin.Game;
+import uhc.plugin.GameState.Offline;
 import uhc.plugin.MatchLog.Cause;
 import uhc.plugin.Messages;
+import uhc.plugin.TeamStyle;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** What happens when a player dies, and how they come back. */
+/** What happens when a player dies or retires, and how they come back. */
 public final class Deaths {
 
     private static final int RESPAWN_TICKS = 5;
+    private static final String DEATH_SOUND = "minecraft:entity.lightning_bolt.thunder";
 
     private final Game game;
 
@@ -36,7 +42,7 @@ public final class Deaths {
         final boolean anyKill = cause.killer() != null || Bukkit.getOnlinePlayers().stream().anyMatch(other -> game.scores().get("Kills", other.getName()) > 0);
         final boolean wasDisabled = game.state().respawn.isDisabled();
 
-        Messages.sound("minecraft:entity.lightning_bolt.thunder");
+        Messages.sound(DEATH_SOUND);
         player.setGameMode(GameMode.SPECTATOR);
         final boolean comesBack = game.state().respawn.die(game.settings().game(), seconds, anyKill, traitor);
         game.log().died(player, cause, comesBack);
@@ -57,6 +63,28 @@ public final class Deaths {
         if (traitor) {
             Messages.lines(Component.text("A TRAITOR HAS BEEN ELIMINATED", NamedTextColor.RED), Component.text("WELL DONE", NamedTextColor.GOLD));
         }
+        game.save();
+    }
+
+    /**
+     * Players who left before the victory and did not come back in time are out of the match. If they join again, they are a spectator.
+     * After the victory, players can leave because the season is decided, so that is not a retirement.
+     */
+    public void retirePlayers() {
+        final Map<UUID, Offline> retired = new LinkedHashMap<>(game.state().offline);
+        retired.values().removeIf(player -> !game.isAwayTooLong(player) || player.left() >= game.state().victoryAt);
+        if (retired.isEmpty()) return;
+        retired.forEach((id, player) -> {
+            game.state().dead.add(id);
+            game.state().offline.remove(id);
+            game.state().respawning.remove(id);
+            game.log().retired(player.name(), player.left());
+            final Team team = game.scores().teamOf(player.name());
+            Messages.everybody().sendMessage(Component.text()
+                    .append(Component.text(player.name(), team == null ? NamedTextColor.WHITE : TeamStyle.of(team).text()))
+                    .append(Component.text(" has retired", NamedTextColor.WHITE)));
+        });
+        Messages.sound(DEATH_SOUND);
         game.save();
     }
 

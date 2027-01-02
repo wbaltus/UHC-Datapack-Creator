@@ -62,7 +62,7 @@ Each class in `uhc.plugin.feature` has one subject:
 | Class | Subject |
 |---|---|
 | `Startup` | Everything from `/uhc setup` to `/uhc start`, and the messages about PvP and eternal day |
-| `Deaths` | Dying and coming back |
+| `Deaths` | Dying, retiring and coming back |
 | `PlayerHeads` | The head of a dead player on a fence |
 | `ControlPointFeature` | Buildings, scores, boss bars, waypoints and perks |
 | `CarePackages` | Chests with loot |

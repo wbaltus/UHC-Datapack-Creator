@@ -109,7 +109,7 @@ public final class Game {
 
     private void second() {
         final int seconds = state.match.seconds();
-        logRetirements();
+        deaths.retirePlayers();
         ending.checkIronMan();
         if (seconds >= settings.game().controlPoint()) {
             controlPoints.second();
@@ -148,16 +148,9 @@ public final class Game {
         return List.copyOf(result.values());
     }
 
-    private boolean isAwayTooLong(GameState.Offline player) {
+    /** @return whether the time to come back has run out. */
+    public boolean isAwayTooLong(GameState.Offline player) {
         return player.since() < state.match.ticks() - (long) settings.offlineTime() * Match.TICKS_PER_SECOND;
-    }
-
-    /** After the victory, players can leave because the season is decided. That is not a retirement. */
-    private void logRetirements() {
-        if (state.match.phase() != Match.Phase.RUNNING) return;
-        state.offline.forEach((id, player) -> {
-            if (isAwayTooLong(player) && state.retired.add(id)) log.retired(player.name());
-        });
     }
 
     /** @return the survivors, in the form that the rules need. */
@@ -184,7 +177,6 @@ public final class Game {
 
     public void joined(Player player) {
         final boolean wasAlive = state.offline.remove(player.getUniqueId()) != null;
-        state.retired.remove(player.getUniqueId());
         if (isStarted() && wasAlive && player.getGameMode() == GameMode.SPECTATOR && isAliveInState(player)) {
             // The server crashed, and Minecraft restored an older game mode
             player.setGameMode(GameMode.SURVIVAL);
@@ -204,7 +196,8 @@ public final class Game {
 
     public void left(Player player) {
         if (isStarted() && isAlive(player) && !state.dead.contains(player.getUniqueId())) {
-            state.offline.put(player.getUniqueId(), new GameState.Offline(player.getName(), state.match.ticks()));
+            final long now = state.match.ticks();
+            state.offline.put(player.getUniqueId(), new GameState.Offline(player.getName(), now, now));
             log.left(player);
         }
     }
@@ -213,6 +206,7 @@ public final class Game {
 
     /** @param captured whether the winner captured the Control Point. Otherwise, they are the last ones alive. */
     public void win(VictoryRules.Winner winner, boolean captured) {
+        if (state.match.phase() == Match.Phase.RUNNING) state.victoryAt = state.match.ticks();
         ending.win(winner, captured);
         save();
     }

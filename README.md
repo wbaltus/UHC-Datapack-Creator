@@ -174,7 +174,8 @@ All commands need the permission `uhc.admin`, which operators have.
   most 10 seconds older, and the inventories and positions of players at most a minute. Buildings and mined blocks can be some
   minutes older, because Minecraft saves those less often.
 - **Somebody loses the connection.** They count as alive for 5 minutes, and can continue when they join again.
-  If they do not return, the log has this as a Retirement. They can still join and continue later, which cancels it.
+  After that, everybody sees that they have retired, and they are a spectator if they still join. After a restart of the server, they
+  get 5 new minutes. Players who leave after the victory do not retire.
 
 ### After the season
 

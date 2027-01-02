@@ -1,5 +1,7 @@
 package uhc.plugin;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -131,14 +133,14 @@ class GameTest {
         assertEquals(Phase.VICTORY, game().state().match.phase());
     }
 
-    /** @return the names of the events in the log from now on, with the player. */
+    /** @return the names of the events in the log from now on, with the player and the time. */
     private List<String> log() {
         final List<String> events = new ArrayList<>();
         plugin.getLogger().addHandler(new Handler() {
             @Override
             public void publish(LogRecord line) {
                 LogEvent.parse("[17:14:16] [Server thread/INFO]: [UHC] " + line.getMessage())
-                        .ifPresent(event -> events.add(event.name() + " " + event.get("player")));
+                        .ifPresent(event -> events.add(event.name() + " " + event.get("player") + " " + event.get("time")));
             }
 
             @Override
@@ -154,17 +156,83 @@ class GameTest {
     void playerWhoDoesNotComeBackRetires() {
         run("start");
         final List<String> events = log();
+        seconds(10);
         yellow2.disconnect();
         seconds(299);
-        assertEquals(List.of("leave yellow2"), events);
+        assertEquals(List.of("leave yellow2 10"), events);
+        assertFalse(messages(blue).contains("yellow2 has retired"));
         seconds(10);
-        assertEquals(List.of("leave yellow2", "retirement yellow2"), events);
-        // They can still continue, and retire again
+        // The time is when they left, not when the countdown ended
+        assertEquals(List.of("leave yellow2 10", "retirement yellow2 10"), events);
+        assertEquals(1, messages(blue).stream().filter("yellow2 has retired"::equals).count());
+
         yellow2.reconnect();
+        seconds(1);
+        assertEquals(GameMode.SPECTATOR, yellow2.getGameMode());
+        assertEquals(2, game().survivors().size());
+        assertEquals(2, events.size());
+    }
+
+    @Test
+    void playerWhoComesBackInTimeDoesNotRetire() {
+        run("start");
+        yellow2.disconnect();
+        seconds(290);
+        yellow2.reconnect();
+        seconds(20);
+        assertEquals(GameMode.SURVIVAL, yellow2.getGameMode());
+        assertFalse(messages(blue).contains("yellow2 has retired"));
+    }
+
+    /** Otherwise, they would come back to life when they join. */
+    @Test
+    void playerWhoLeavesOnTheDeathScreenCanRetire() {
+        run("start");
+        yellow2.setHealth(0);
+        server.getScheduler().performTicks(2);
         yellow2.disconnect();
         seconds(310);
-        assertEquals(List.of("leave yellow2", "retirement yellow2", "join yellow2", "leave yellow2", "retirement yellow2"), events);
-        assertEquals(Phase.RUNNING, game().state().match.phase());
+        assertTrue(game().state().respawning.isEmpty());
+        yellow2.reconnect();
+        seconds(1);
+        assertEquals(GameMode.SPECTATOR, yellow2.getGameMode());
+    }
+
+    @Test
+    void restartKeepsTheTimeOfLeaving() throws IOException {
+        run("start");
+        seconds(10);
+        yellow2.disconnect();
+        seconds(20);
+        game().save();
+        final GameState loaded = GameState.load(plugin.getDataPath().resolve("match.json"));
+        final GameState.Offline player = loaded.offline.get(yellow2.getUniqueId());
+        assertEquals(loaded.match.ticks(), player.since());
+        assertEquals(10, player.left() / 20);
+    }
+
+    private static List<String> messages(PlayerMock player) {
+        final List<String> messages = new ArrayList<>();
+        for (Component message = player.nextComponentMessage(); message != null; message = player.nextComponentMessage()) {
+            messages.add(PlainTextComponentSerializer.plainText().serialize(message));
+        }
+        return messages;
+    }
+
+    /** They left before the victory, but their countdown ends after it. */
+    @Test
+    void playerWhoLeftBeforeTheVictoryCanRetireAfterIt() {
+        run("start");
+        skipTo(1201);
+        game().scores().set("Kills", "yellow1", 1);
+        yellow2.disconnect();
+        seconds(10);
+        kill(blue);
+        seconds(1);
+        assertEquals(Phase.VICTORY, game().state().match.phase());
+        final List<String> events = log();
+        seconds(300);
+        assertEquals(List.of("retirement yellow2 1201"), events);
     }
 
     @Test
@@ -173,10 +241,10 @@ class GameTest {
         final List<String> events = log();
         blue.disconnect();
         seconds(310);
-        assertEquals(List.of("leave blue", "retirement blue", "traitors ", "victory "), events);
+        assertEquals(List.of("leave blue 0", "retirement blue 0", "traitors  300", "victory  300"), events);
         yellow2.disconnect();
         seconds(310);
-        assertEquals("leave yellow2", events.getLast());
+        assertTrue(events.getLast().startsWith("leave yellow2"));
     }
 
     @Test

@@ -26,8 +26,13 @@ import java.util.UUID;
  */
 public final class GameState {
 
-    /** A living player that lost the connection, and the tick of the match in which that happened. */
-    public record Offline(String name, long since) {}
+    /**
+     * A living player that lost the connection.
+     *
+     * @param since the tick of the match in which their time to come back started. After a restart, they get the full time again.
+     * @param left the tick in which they left.
+     */
+    public record Offline(String name, long since, long left) {}
 
     /** The fence below the head of a dead player. */
     public record HeadPlace(String world, int x, int y, int z) {}
@@ -45,12 +50,10 @@ public final class GameState {
     public Map<UUID, Integer> perks = new LinkedHashMap<>();
     /** Players that died and come back, with the tick in which that happens. */
     public Map<UUID, Long> respawning = new LinkedHashMap<>();
-    /** Players that died and do not come back. */
+    /** Players that died and do not come back, or that retired. */
     public Set<UUID> dead = new HashSet<>();
     public List<HeadPlace> heads = new ArrayList<>();
     public Map<UUID, Offline> offline = new LinkedHashMap<>();
-    /** Players who were away for so long that the log has their retirement. It is not final, because they can still come back. */
-    public Set<UUID> retired = new HashSet<>();
     /** The living players when the state was saved. */
     public Map<UUID, String> living = new LinkedHashMap<>();
     /** The names of the players on each team, in team order. */
@@ -58,6 +61,8 @@ public final class GameState {
     /** Players that died during the predictions. */
     public Set<UUID> predictedLosers = new HashSet<>();
     public String ironMan;
+    /** The tick of the victory. Players who leave after it do not retire. */
+    public long victoryAt = Long.MAX_VALUE;
 
     public void save(Path file) throws IOException {
         Files.createDirectories(file.toAbsolutePath().getParent());
@@ -78,7 +83,8 @@ public final class GameState {
         if (state == null) {
             throw new IOException(file + " is empty.");
         }
-        state.living.forEach((id, name) -> state.offline.put(id, new Offline(name, state.match.ticks())));
+        final long now = state.match.ticks();
+        state.living.forEach((id, name) -> state.offline.merge(id, new Offline(name, now, now), (old, other) -> new Offline(name, now, old.left())));
         return state;
     }
 }

@@ -138,7 +138,9 @@ public final class MatchLogReader {
         final Map<String, String> notes = new LinkedHashMap<>();
         // Players who are away, and the number of deaths before they left
         final Map<String, Integer> away = new LinkedHashMap<>();
-        // The players of whom the plugin logged the retirement, for a match without a victory
+        // The time of each death in the report
+        final List<Integer> times = new ArrayList<>();
+        // The players of whom the plugin logged the retirement. They cannot continue when they join again
         final Set<String> retired = new HashSet<>();
         final List<String> known = new ArrayList<>();
         List<String> alive = List.of();
@@ -148,9 +150,7 @@ public final class MatchLogReader {
             final String player = event.get("player");
             switch (event.name()) {
                 case "join" -> {
-                    // Somebody who was away for too long before the victory is not in the match anymore
-                    if (!decided || alive.contains(player)) away.remove(player);
-                    retired.remove(player);
+                    if (!retired.contains(player) && (!decided || alive.contains(player))) away.remove(player);
                     if (!known.contains(player) && !decided) {
                         known.add(player);
                         report.teams.computeIfAbsent(teamName(event.get("team")), team -> new ArrayList<>()).add(player);
@@ -161,14 +161,16 @@ public final class MatchLogReader {
                     if (!decided) away.put(player, report.deaths.size());
                 }
                 case "retirement" -> {
-                    // After a crash, there is no line for leaving
-                    away.putIfAbsent(player, report.deaths.size());
+                    // After a crash, there is no line for leaving. This line comes later, but has the time at which they left
+                    final int left = Integer.parseInt(event.get("time"));
+                    away.putIfAbsent(player, (int) times.stream().filter(time -> time <= left).count());
                     retired.add(player);
                 }
                 case "death" -> {
                     if (event.get("final").equals("true") && known.contains(player)) {
                         away.remove(player);
                         addDeath(report, notes, event, decided);
+                        times.add(Integer.parseInt(event.get("time")));
                     }
                 }
                 case "traitors" -> event.list("players").stream().filter(known::contains).forEach(report.traitors::add);

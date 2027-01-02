@@ -34,6 +34,9 @@ class SeasonTest {
     private static final Path S51 = Path.of("src", "test", "resources", "S51.txt");
     private static final Path S62 = Path.of("src", "test", "resources", "S62-report.txt");
 
+    /** It is written after 5 minutes, with the time at which the player left. */
+    private static final String RETIREMENT = "event=retirement season=63 time=1300 player=Bredark";
+
     /** Two teams of two. Yellow wins, and has a traitor. */
     private static final List<String> LOG = List.of(
             "event=start season=63 time=0 date=2026-05-30 test=false",
@@ -48,7 +51,7 @@ class SeasonTest {
             "event=join season=63 time=1320 player=Vogelfan team=dark_red",
             "event=iron_man season=63 time=1400 player=Newcomer",
             "event=death season=63 time=1500 player=YeetFrog killer=Snodog627 cause=wolf final=true",
-            "event=retirement season=63 time=1600 player=Bredark",
+            RETIREMENT,
             "event=death season=63 time=2500 player=Vogelfan killer=Newcomer cause=lava final=true",
             "event=traitors season=63 time=2501 players=Snodog627",
             "event=victory season=63 time=2501 type=last_alive winner=yellow alive=Snodog627,Newcomer",
@@ -121,12 +124,28 @@ class SeasonTest {
                 .getFirst().report().deaths;
     }
 
+    /** Somebody who returns after a retirement is a spectator. */
     @Test
-    void playersWhoReturnDoNotRetire() {
+    void retirementIsFinal() {
         final List<String> log = new ArrayList<>(LOG);
-        log.add(log.indexOf("event=retirement season=63 time=1600 player=Bredark") + 1, "event=join season=63 time=1700 player=Bredark team=blue");
+        log.add(log.indexOf(RETIREMENT) + 1, "event=join season=63 time=1700 player=Bredark team=blue");
+        assertEquals(new Death("Bredark", "Retirement", false), deaths(log).getFirst());
+    }
+
+    @Test
+    void playersWhoReturnInTimeDoNotRetire() {
+        final List<String> log = new ArrayList<>(LOG);
+        log.set(log.indexOf(RETIREMENT), "event=join season=63 time=1550 player=Bredark team=blue");
         log.replaceAll(line -> line.replace("alive=Snodog627,Newcomer", "alive=Snodog627,Newcomer,Bredark"));
         assertTrue(deaths(log).stream().noneMatch(death -> death.cause().equals("Retirement")));
+    }
+
+    /** After a crash, only the retirement itself has the time at which the player left. */
+    @Test
+    void retirementAfterACrashHasTheRightPlace() {
+        final List<String> log = new ArrayList<>(LOG);
+        log.remove("event=leave season=63 time=1300 player=Bredark");
+        assertEquals("Bredark", deaths(log).getFirst().victim());
     }
 
     /** Somebody who left less than 5 minutes before the victory still counts as alive in the match. */

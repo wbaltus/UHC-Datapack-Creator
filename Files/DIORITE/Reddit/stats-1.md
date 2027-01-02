@@ -302,7 +302,7 @@
 
 **26th-TNT (4):** Rayqson (S36), TheTolstar (S50)\*\*\*, PbQuinn (S53), Sachi\_Senpai (S56)\*\*\*
 
-**26th-Sachi\_Senpai (4):** JOPONOS (S55), Cthuleric (S56)\*\*\*, smilerification (S56)\*\*\*, EarthKun1 (S57)
+**26th-Sachi\_Senpai (4):** JOPONOS (S55), smilerification (S56)\*\*\*, Cthuleric (S56)\*\*\*, EarthKun1 (S57)
 
 **26th-sanswithagun (4):** Kalazniq (S57), YeetFrog (S59), Vogelfan (S60)\*\*\*, iron\_crate (S61)
 

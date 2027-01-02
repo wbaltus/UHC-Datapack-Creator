@@ -242,7 +242,7 @@ death:Newcomer,World Border
 | `new` | A player who plays for the first time. They get the next identifiers, in the order of `players.txt` |
 | `team` | The name of the team, and its players |
 | `traitor`, `iron` | A traitor, and an iron man. Use one line per player, or commas between them. `-` means nobody |
-| `death` | A player who did not come back, and the cause: a player, the wolf of a player, or something else such as `Gravity`. The order is important. Use `Retirement` for somebody who left |
+| `death` | A player who did not come back, and the cause: a player, the wolf of a player, or something else such as `Gravity`. The order is important. Use `Retirement` for somebody who left before the victory and did not come back |
 | `victory` | `last_alive` or `control_point`, with the team or `Traitors`. Use `victory:none` if nobody won. **Deaths below this line are after the victory** |
 
 These rules are the same as in the results of earlier seasons:
@@ -263,11 +263,16 @@ These rules are the same as in the results of earlier seasons:
 |---|---|
 | `start` | `date`, and `test`: whether the server has `online-mode=false` |
 | `join`, `leave` | `player`, and `team` for `join`. Everybody on a team gets a `join` at the start |
+| `retirement` | `player`. A living player was away for 5 minutes, before the victory. A later `join` of this player cancels it |
 | `death` | `player`, `killer`, `cause`, and `final`: whether the player does not come back |
 | `iron_man` | `player` |
 | `traitors` | `players`. This is written when the match is decided, or when it is stopped without a victory |
 | `victory` | `type`, `winner`, and the players who are `alive` |
 | `stop` | None |
+
+`read-log` writes a retirement as `death:<player>,Retirement`, at the moment that the player left. It does the same for a player who left
+less than 5 minutes before the victory, if they did not come back before the end of the match. Leaving after the victory is not a
+retirement.
 
 Each line also has the `season`, and the `time` in seconds since the start.
 

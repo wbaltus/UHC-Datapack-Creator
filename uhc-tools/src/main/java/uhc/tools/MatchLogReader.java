@@ -15,11 +15,13 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -134,25 +136,38 @@ public final class MatchLogReader {
         report.season = "S" + start.get("season");
         report.date = LocalDate.parse(start.get("date"));
         final Map<String, String> notes = new LinkedHashMap<>();
-        // Players who left, and the number of deaths before that
-        final Map<String, Integer> left = new LinkedHashMap<>();
+        // Players who are away, and the number of deaths before they left
+        final Map<String, Integer> away = new LinkedHashMap<>();
+        // The players of whom the plugin logged the retirement, for a match without a victory
+        final Set<String> retired = new HashSet<>();
         final List<String> known = new ArrayList<>();
+        List<String> alive = List.of();
         boolean decided = false;
 
         for (LogEvent event : events) {
             final String player = event.get("player");
             switch (event.name()) {
                 case "join" -> {
-                    left.remove(player);
+                    // Somebody who was away for too long before the victory is not in the match anymore
+                    if (!decided || alive.contains(player)) away.remove(player);
+                    retired.remove(player);
                     if (!known.contains(player) && !decided) {
                         known.add(player);
                         report.teams.computeIfAbsent(teamName(event.get("team")), team -> new ArrayList<>()).add(player);
                     }
                 }
-                case "leave" -> left.put(player, report.deaths.size());
+                case "leave" -> {
+                    // After the victory, leaving is not a retirement
+                    if (!decided) away.put(player, report.deaths.size());
+                }
+                case "retirement" -> {
+                    // After a crash, there is no line for leaving
+                    away.putIfAbsent(player, report.deaths.size());
+                    retired.add(player);
+                }
                 case "death" -> {
                     if (event.get("final").equals("true") && known.contains(player)) {
-                        left.remove(player);
+                        away.remove(player);
                         addDeath(report, notes, event, decided);
                     }
                 }
@@ -162,13 +177,19 @@ public final class MatchLogReader {
                 }
                 case "victory" -> {
                     decided = true;
+                    alive = event.list("alive");
                     report.captured = event.get("type").equals("control_point");
                     report.winner = event.get("winner").equals("traitors") ? SeasonReport.TRAITORS : teamName(event.get("winner"));
-                    retire(report, notes, left, event.list("alive"));
+                    for (String other : known) {
+                        if (!alive.contains(other) && report.isAlive(other)) away.putIfAbsent(other, report.deaths.size());
+                    }
                 }
                 default -> { }
             }
         }
+        if (!decided) away.keySet().retainAll(retired);
+        away.keySet().retainAll(known);
+        retire(report, notes, away, alive);
         return new Match(report, start.get("test").equals("true"), decided, notes);
     }
 
@@ -187,16 +208,18 @@ public final class MatchLogReader {
         report.deaths.add(new Death(event.get("player"), cause, decided));
     }
 
-    /** Players who are neither dead nor alive left the match. They get a place between the deaths, at the moment that they left. */
-    private static void retire(SeasonReport report, Map<String, String> notes, Map<String, Integer> left, List<String> alive) {
-        final List<String> gone = new ArrayList<>(left.keySet());
-        report.players().stream().filter(player -> !gone.contains(player)).forEach(gone::add);
+    /**
+     * Players who left and did not come back get a place between the deaths, at the moment that they left.
+     *
+     * @param alive the living players at the victory. They include players who left less than 5 minutes before it.
+     */
+    private static void retire(SeasonReport report, Map<String, String> notes, Map<String, Integer> away, List<String> alive) {
         int added = 0;
-        for (String player : gone) {
-            if (alive.contains(player) || !report.isAlive(player)) continue;
-            final int place = left.containsKey(player) ? left.get(player) + added : report.deaths.size();
-            report.deaths.add(Math.min(place, report.deaths.size()), new Death(player, SeasonReport.RETIREMENT, false));
-            notes.put(player, "Check this: " + player + " left and did not come back.");
+        for (Map.Entry<String, Integer> player : away.entrySet().stream().sorted(Map.Entry.comparingByValue()).toList()) {
+            final String name = player.getKey();
+            if (!report.isAlive(name)) continue;
+            report.deaths.add(player.getValue() + added, new Death(name, SeasonReport.RETIREMENT, false));
+            notes.put(name, "Check this: " + name + " left " + (alive.contains(name) ? "shortly before the victory " : "") + "and did not come back.");
             added++;
         }
     }

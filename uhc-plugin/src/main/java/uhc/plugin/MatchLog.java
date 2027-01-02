@@ -65,6 +65,11 @@ public final class MatchLog {
         write("leave", "player", player.getName());
     }
 
+    /** A living player did not come back in time. If they still join later, that line cancels this one. */
+    public void retired(String name) {
+        write("retirement", "player", name);
+    }
+
     /** @param comesBack whether the player respawns. Such a death does not count for the results. */
     public void died(Player player, Cause cause, boolean comesBack) {
         write("death", "player", player.getName(), "killer", cause.killer() == null ? "" : cause.killer(),

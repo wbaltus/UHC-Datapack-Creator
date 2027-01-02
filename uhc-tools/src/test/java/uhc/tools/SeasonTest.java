@@ -48,6 +48,7 @@ class SeasonTest {
             "event=join season=63 time=1320 player=Vogelfan team=dark_red",
             "event=iron_man season=63 time=1400 player=Newcomer",
             "event=death season=63 time=1500 player=YeetFrog killer=Snodog627 cause=wolf final=true",
+            "event=retirement season=63 time=1600 player=Bredark",
             "event=death season=63 time=2500 player=Vogelfan killer=Newcomer cause=lava final=true",
             "event=traitors season=63 time=2501 players=Snodog627",
             "event=victory season=63 time=2501 type=last_alive winner=yellow alive=Snodog627,Newcomer",
@@ -113,6 +114,36 @@ class SeasonTest {
                 new Death("Newcomer", "World Border", true)), report.deaths);
         assertEquals(List.of("Newcomer"), report.winners());
         assertEquals(new HashSet<>(List.of("Bredark", "Vogelfan")), match.notes().keySet());
+    }
+
+    private static List<Death> deaths(List<String> log) {
+        return MatchLogReader.matches(log.stream().map(line -> LogEvent.parse(asLog(List.of(line)).getFirst()).orElseThrow()).toList())
+                .getFirst().report().deaths;
+    }
+
+    @Test
+    void playersWhoReturnDoNotRetire() {
+        final List<String> log = new ArrayList<>(LOG);
+        log.add(log.indexOf("event=retirement season=63 time=1600 player=Bredark") + 1, "event=join season=63 time=1700 player=Bredark team=blue");
+        log.replaceAll(line -> line.replace("alive=Snodog627,Newcomer", "alive=Snodog627,Newcomer,Bredark"));
+        assertTrue(deaths(log).stream().noneMatch(death -> death.cause().equals("Retirement")));
+    }
+
+    /** Somebody who left less than 5 minutes before the victory still counts as alive in the match. */
+    @Test
+    void leavingShortlyBeforeTheVictoryIsARetirement() {
+        final List<String> log = new ArrayList<>(LOG);
+        final int victory = log.indexOf("event=traitors season=63 time=2501 players=Snodog627");
+        log.add(victory, "event=leave season=63 time=2400 player=Snodog627");
+        assertTrue(deaths(log).contains(new Death("Snodog627", "Retirement", false)));
+        log.add(victory + 3, "event=join season=63 time=2550 player=Snodog627 team=yellow");
+        assertFalse(deaths(log).stream().anyMatch(death -> death.victim().equals("Snodog627")));
+    }
+
+    @Test
+    void matchWithoutAVictoryHasRetirements() {
+        final List<String> log = LOG.stream().filter(line -> !line.startsWith("event=victory")).toList();
+        assertEquals(new Death("Bredark", "Retirement", false), deaths(log).getFirst());
     }
 
     @Test

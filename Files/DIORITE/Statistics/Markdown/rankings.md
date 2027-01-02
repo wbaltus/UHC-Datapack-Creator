@@ -38,9 +38,9 @@ Seasons lose weight with age, and do not count after four years.
 | 28 | +3 | viccietors | 27 | 11 | 1 | 1 | 0.09 | 0.40 | S62 |
 | 29 | -1 | Cept\_s | 24 | 1 | 0 | 0 | 0.00 | 0.95 | S59 |
 | 30 | +0 | EarthKun1 | 24 | 8 | 0 | 1 | 0.12 | 0.19 | S61 |
-| 31 | +2 | MrUnknown17 | 21 | 2 | 0 | 0 | 0.00 | 0.53 | S60 |
-| 32 | -3 | Bobdafish | 21 | 11 | 3 | 10 | 0.91 | 0.46 | S54 |
-| 33 | -1 | SpookySpiker | 20 | 10 | 1 | 5 | 0.50 | 0.48 | S60 |
+| 31 | -2 | Bobdafish | 21 | 11 | 3 | 10 | 0.91 | 0.46 | S54 |
+| 32 | +0 | SpookySpiker | 20 | 10 | 1 | 5 | 0.50 | 0.48 | S60 |
+| 33 | +0 | MrUnknown17 | 20 | 2 | 0 | 0 | 0.00 | 0.50 | S60 |
 | 34 | +0 | jonmo0105 | 20 | 14 | 4 | 8 | 0.57 | 0.52 | S57 |
 | 35 | +0 | Xylios\_\_ | 19 | 1 | 0 | 0 | 0.00 | 0.69 | S61 |
 | 36 | +0 | PotatoLot | 19 | 1 | 0 | 0 | 0.00 | 0.77 | S58 |
@@ -49,7 +49,7 @@ Seasons lose weight with age, and do not count after four years.
 | 39 | +1 | Mellaan\_ | 15 | 1 | 0 | 0 | 0.00 | 0.64 | S58 |
 | 40 | +1 | ThunderZinogre | 15 | 1 | 0 | 0 | 0.00 | 0.71 | S56 |
 | 41 | -4 | YeetFrog | 15 | 5 | 0 | 1 | 0.20 | 0.12 | S62 |
-| 42 | +0 | KarenFinance1287 | 13 | 1 | 0 | 0 | 0.00 | 0.53 | S59 |
+| 42 | +0 | KarenFinance1287 | 14 | 1 | 0 | 0 | 0.00 | 0.58 | S59 |
 | 43 | +0 | BlueBlacky | 13 | 2 | 0 | 0 | 0.00 | 0.41 | S54 |
 | 44 | +1 | Robert\_Shadow | 12 | 1 | 0 | 0 | 0.00 | 0.47 | S60 |
 | 45 | +1 | TheTolstar | 10 | 1 | 0 | 0 | 0.00 | 0.73 | S50 |

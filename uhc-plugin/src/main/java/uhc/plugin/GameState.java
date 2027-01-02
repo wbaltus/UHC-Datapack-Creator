@@ -49,6 +49,8 @@ public final class GameState {
     public Set<UUID> dead = new HashSet<>();
     public List<HeadPlace> heads = new ArrayList<>();
     public Map<UUID, Offline> offline = new LinkedHashMap<>();
+    /** Players who were away for so long that the log has their retirement. It is not final, because they can still come back. */
+    public Set<UUID> retired = new HashSet<>();
     /** The living players when the state was saved. */
     public Map<UUID, String> living = new LinkedHashMap<>();
     /** The names of the players on each team, in team order. */

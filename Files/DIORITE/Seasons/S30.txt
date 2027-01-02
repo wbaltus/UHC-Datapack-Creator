@@ -1,13 +1,12 @@
-// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
 season:S30
 date:2019-05-19
-team:Team 1,Snodog627,Vladik71
-team:Team 2,Mr9Madness,Kalazniq
-team:Team 3,ThurianBodan,PerfidyIsKey
+team:Red,Snodog627,Vladik71
+team:Blue,Mr9Madness,Kalazniq
+team:Orange,Furrian78,PerfidyIsKey
 iron:Mr9Madness
 death:Vladik71,Wither Skeleton
-victory:control_point,Team 1
-death:Snodog627,ThurianBodan
+victory:control_point,Red
+death:Snodog627,Furrian78
 death:Kalazniq,PerfidyIsKey
-death:ThurianBodan,Gravity
+death:Furrian78,Gravity
 death:PerfidyIsKey,Mr9Madness

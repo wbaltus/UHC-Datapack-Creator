@@ -1,4 +1,3 @@
-// Made from the statistics. Not known: the colours of the teams.
 season:S53
 date:2024-03-09
 new:BlueBlacky
@@ -6,14 +5,14 @@ new:EarthKun1
 new:Leavd
 new:PwodY_
 new:x_Mylan_x
-team:Team 1,Snodog627,PbQuinn
-team:Team 2,Mr9Madness,SpookySpiker
-team:Team 3,Kalazniq,EarthKun1
-team:Team 4,Vladik71,AurqSnqtcher,marckstef
-team:Team 5,PerfidyIsKey,Vogelfan
-team:Team 6,Vermeil_Chan,Leavd
-team:Team 7,NekoBotUwU,PwodY_
-team:Team 8,blacksnake29,BlueBlacky,x_Mylan_x
+team:Purple,Snodog627,PbQuinn
+team:Yellow,Mr9Madness,SpookySpiker
+team:Green,Kalazniq,EarthKun1
+team:Red,Vladik71,AurqSnqtcher,marckstef
+team:Blue,PerfidyIsKey,Vogelfan
+team:Orange,Vermeil_Chan,Leavd
+team:Pink,NekoBotUwU,PwodY_
+team:Black,blacksnake29,BlueBlacky,x_Mylan_x
 traitor:Kalazniq
 traitor:SpookySpiker
 iron:Mr9Madness
@@ -33,4 +32,4 @@ death:SpookySpiker,PerfidyIsKey's Wolf
 death:Mr9Madness,PerfidyIsKey
 death:Kalazniq,Vogelfan
 death:NekoBotUwU,PerfidyIsKey
-victory:last_alive,Team 5
+victory:last_alive,Blue

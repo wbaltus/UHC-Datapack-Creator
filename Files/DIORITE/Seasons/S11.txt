@@ -1,18 +1,16 @@
-// Made from the statistics. Not known: the colours of the teams.
-// Earlier lists also had a kill of k3hba on PR0BA, after Mr8Madness and PR0BA had won. It was not in the death tracker.
 season:S11
 date:2015-12-22
-new:k3hba
-new:Mr8Madness
-team:Team 1,Snodog627,SGT_Prostidude
-team:Team 2,Mr9Madness,k3hba
-team:Team 3,PR0BA,Mr8Madness
-team:Team 4,Tiba101,BV502
+new:ImAEagle
+new:GetJuanDeaged_
+team:Green,Snodog627,SGT_Prostidude
+team:Orange,Mr9Madness,ImAEagle
+team:Blue,PR0BA,GetJuanDeaged_
+team:Red,Tiba101,BV502
 iron:Mr9Madness
 death:Snodog627,Tiba101
 death:Tiba101,SGT_Prostidude
 death:SGT_Prostidude,BV502
-death:BV502,k3hba
+death:BV502,ImAEagle
 death:Mr9Madness,PR0BA
-death:k3hba,Mr8Madness
-victory:last_alive,Team 3
+death:ImAEagle,GetJuanDeaged_
+victory:last_alive,Blue

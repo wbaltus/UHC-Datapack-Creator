@@ -1,6 +1,3 @@
-// Made from the statistics. Not known: the colours of the teams.
-// The team of ANDRIQS was disqualified due to breaking the rules.
-// Earlier ranks were calculated as if the two players of the first team did win.
 season:S58
 date:2025-04-19
 rule:no_winner,disqualified:ANDRIQS
@@ -13,20 +10,19 @@ new:PotatoLot
 new:sugarsweetgen
 new:SunshineWasTaken
 new:YeetFrog
-team:Team 1,Snodog627,_HexGamer
-team:Team 2,Mr9Madness,smilerification
-team:Team 3,Kalazniq,iron_crate
+team:Yellow,Snodog627,_HexGamer
+team:Gray,Mr9Madness,smilerification
+team:Aqua,Kalazniq,iron_crate
 team:Team 4,PerfidyIsKey
-team:Team 5,AurqSnqtcher,EarthKun1
-team:Team 6,Vogelfan,ANDRIQS
-team:Team 7,Sachi_Senpai,sanswithagun
-team:Team 8,JacobWouter,Lazyness98
+team:Green,AurqSnqtcher,EarthKun1
+team:Orange,Vogelfan,ANDRIQS
+team:Blue,Sachi_Senpai,sanswithagun
+team:Black,JacobWouter,Lazyness98
 team:Team 9,YeetFrog
 team:Team 10,Athype
-team:Team 11,AVexedFrog,sugarsweetgen
-team:Team 12,Em0tic0n1212,SunshineWasTaken
-team:Team 13,Mellaan_
-team:Team 14,PotatoLot
+team:Pink,AVexedFrog,sugarsweetgen
+team:Red,Em0tic0n1212,SunshineWasTaken
+team:Purple,Mellaan_,PotatoLot
 traitor:Kalazniq
 traitor:PerfidyIsKey
 iron:PerfidyIsKey
@@ -51,4 +47,4 @@ death:SunshineWasTaken,ANDRIQS
 death:iron_crate,ANDRIQS
 death:Kalazniq,ANDRIQS
 death:PerfidyIsKey,ANDRIQS
-victory:last_alive,Team 6
+victory:last_alive,Orange

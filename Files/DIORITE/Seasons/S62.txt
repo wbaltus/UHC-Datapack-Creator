@@ -1,4 +1,3 @@
-// The deaths are as they are on Reddit.
 season:S62
 date:2026-02-28
 new:AmericanHawk23

@@ -24,6 +24,6 @@ death:Snodog627,TheDinoGame
 death:Rayqson,TheDinoGame
 victory:control_point,Green
 death:Mr9Madness,TheDinoGame
-death:Xx__HexGamer__xX,Bobdafish
 death:Eason950116,TheDinoGame
+death:Xx__HexGamer__xX,Bobdafish
 death:Bobdafish,TheDinoGame

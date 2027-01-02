@@ -1,12 +1,11 @@
-// Made from the statistics. Not known: the colours of the teams, the order of the deaths after the victory, except the last.
 season:S56
 date:2024-09-28
 new:ThunderZinogre
-team:Team 1,Snodog627,Kalazniq,Vladik71
-team:Team 2,Mr9Madness,Vermeil_Chan,AurqSnqtcher
-team:Team 3,PerfidyIsKey,_HexGamer,EarthKun1
-team:Team 4,Vogelfan,mrminebase,Cthuleric
-team:Team 5,smilerification,Sachi_Senpai,ThunderZinogre
+team:Purple,Snodog627,Kalazniq,Vladik71
+team:Red,Mr9Madness,Vermeil_Chan,AurqSnqtcher
+team:Blue,PerfidyIsKey,_HexGamer,EarthKun1
+team:Yellow,Vogelfan,mrminebase,Cthuleric
+team:Green,smilerification,Sachi_Senpai,ThunderZinogre
 traitor:Mr9Madness
 traitor:Sachi_Senpai
 iron:ThunderZinogre
@@ -21,7 +20,7 @@ death:PerfidyIsKey,AurqSnqtcher
 death:Snodog627,Mr9Madness
 death:AurqSnqtcher,Mr9Madness
 victory:control_point,Traitors
-death:Cthuleric,Sachi_Senpai
 death:smilerification,Sachi_Senpai
+death:Cthuleric,Sachi_Senpai
 death:Sachi_Senpai,TNT
 death:ThunderZinogre,Mr9Madness

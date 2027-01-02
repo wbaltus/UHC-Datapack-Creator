@@ -780,33 +780,7 @@ Last UHC season: S61 (06/12/2025)
 
 &nbsp;
 
-**31 (+2) MrUnknown17** **- PB!**
-
-Rank: 21 (-1) 
-
-Number of games: 2
-
-Total number of wins: 0
-
-Best performance: 0.58 (in UHC S59)
-
-Total number of kills: 0
-
-Average number of kills: 0.00
-
-Highest number of kills in a game: 0
-
-Mean Survivalrate: 0.53
-
-Peak ranking score: 23 (after UHC S60)
-
-Highest rank: 31st (x1, last achieved in UHC S62)
-
-Last UHC season: S60 (16/08/2025)
-
-&nbsp;
-
-**32 (-3) Bobdafish**
+**31 (-2) Bobdafish**
 
 Rank: 21 (-3) 
 
@@ -832,7 +806,7 @@ Last UHC season: S54 (18/05/2024)
 
 &nbsp;
 
-**33 (-1) SpookySpiker**
+**32 (+0) SpookySpiker**
 
 Rank: 20 (-3) 
 
@@ -853,6 +827,32 @@ Mean Survivalrate: 0.48
 Peak ranking score: 81 (after UHC S45B)
 
 Highest rank: 5th (x1, last achieved in UHC S45B)
+
+Last UHC season: S60 (16/08/2025)
+
+&nbsp;
+
+**33 (+0) MrUnknown17** **- PB!**
+
+Rank: 20 (-1) 
+
+Number of games: 2
+
+Total number of wins: 0
+
+Best performance: 0.53 (in UHC S59)
+
+Total number of kills: 0
+
+Average number of kills: 0.00
+
+Highest number of kills in a game: 0
+
+Mean Survivalrate: 0.50
+
+Peak ranking score: 22 (after UHC S60)
+
+Highest rank: 33rd (x2, last achieved in UHC S62)
 
 Last UHC season: S60 (16/08/2025)
 
@@ -1068,13 +1068,13 @@ Last UHC season: S62 (28/02/2026)
 
 **42 (+0) KarenFinance1287**
 
-Rank: 13 (-1) 
+Rank: 14 (-1) 
 
 Number of games: 1
 
 Total number of wins: 0
 
-Best performance: 0.53 (in UHC S59)
+Best performance: 0.58 (in UHC S59)
 
 Total number of kills: 0
 
@@ -1082,11 +1082,11 @@ Average number of kills: 0.00
 
 Highest number of kills in a game: 0
 
-Mean Survivalrate: 0.53
+Mean Survivalrate: 0.58
 
-Peak ranking score: 15 (after UHC S59)
+Peak ranking score: 17 (after UHC S59)
 
-Highest rank: 40th (x1, last achieved in UHC S59)
+Highest rank: 38th (x1, last achieved in UHC S59)
 
 Last UHC season: S59 (28/06/2025)
 

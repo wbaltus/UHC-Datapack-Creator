@@ -10,12 +10,16 @@ import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import uhc.core.data.LogEvent;
 import uhc.core.rules.Match.Phase;
 import uhc.core.rules.Team;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Handler;
+import java.util.logging.LogRecord;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -125,6 +129,54 @@ class GameTest {
         assertEquals(Phase.RUNNING, game().state().match.phase());
         seconds(300);
         assertEquals(Phase.VICTORY, game().state().match.phase());
+    }
+
+    /** @return the names of the events in the log from now on, with the player. */
+    private List<String> log() {
+        final List<String> events = new ArrayList<>();
+        plugin.getLogger().addHandler(new Handler() {
+            @Override
+            public void publish(LogRecord line) {
+                LogEvent.parse("[17:14:16] [Server thread/INFO]: [UHC] " + line.getMessage())
+                        .ifPresent(event -> events.add(event.name() + " " + event.get("player")));
+            }
+
+            @Override
+            public void flush() {}
+
+            @Override
+            public void close() {}
+        });
+        return events;
+    }
+
+    @Test
+    void playerWhoDoesNotComeBackRetires() {
+        run("start");
+        final List<String> events = log();
+        yellow2.disconnect();
+        seconds(299);
+        assertEquals(List.of("leave yellow2"), events);
+        seconds(10);
+        assertEquals(List.of("leave yellow2", "retirement yellow2"), events);
+        // They can still continue, and retire again
+        yellow2.reconnect();
+        yellow2.disconnect();
+        seconds(310);
+        assertEquals(List.of("leave yellow2", "retirement yellow2", "join yellow2", "leave yellow2", "retirement yellow2"), events);
+        assertEquals(Phase.RUNNING, game().state().match.phase());
+    }
+
+    @Test
+    void leavingAfterTheVictoryIsNotARetirement() {
+        run("start");
+        final List<String> events = log();
+        blue.disconnect();
+        seconds(310);
+        assertEquals(List.of("leave blue", "retirement blue", "traitors ", "victory "), events);
+        yellow2.disconnect();
+        seconds(310);
+        assertEquals("leave yellow2", events.getLast());
     }
 
     @Test

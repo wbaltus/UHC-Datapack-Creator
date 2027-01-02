@@ -174,10 +174,11 @@ All commands need the permission `uhc.admin`, which operators have.
   most 10 seconds older, and the inventories and positions of players at most a minute. Buildings and mined blocks can be some
   minutes older, because Minecraft saves those less often.
 - **Somebody loses the connection.** They count as alive for 5 minutes, and can continue when they join again.
+  If they do not return, the log has this as a Retirement. They can still join and continue later, which cancels it.
 
 ### After the season
 
-The plugin writes the teams, deaths, traitors, iron man and victory to the server log. The tools make the results from it:
+The plugin writes the teams, deaths, retirements, traitors, iron man and victory to the server log. The tools make the results from it:
 
 1. Read the log. This makes a file such as `Files/DIORITE/Seasons/S63.txt`, and shows the results:
 

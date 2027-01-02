@@ -36,7 +36,7 @@
 | 26 | MTM707 | 4 | Tiba101 (S12), W0omy (S12), Mr9Madness (S12), PR0BA (S12) |
 | 26 | Arrownymes | 4 | EarthKun1 (S55), Vladik71 (S55), DAABlockshomes (S55), NekoBotUwU (S55) |
 | 26 | TNT | 4 | Rayqson (S36), TheTolstar (S50)\*\*\*, PbQuinn (S53), Sachi\_Senpai (S56)\*\*\* |
-| 26 | Sachi\_Senpai | 4 | JOPONOS (S55), Cthuleric (S56)\*\*\*, smilerification (S56)\*\*\*, EarthKun1 (S57) |
+| 26 | Sachi\_Senpai | 4 | JOPONOS (S55), smilerification (S56)\*\*\*, Cthuleric (S56)\*\*\*, EarthKun1 (S57) |
 | 26 | sanswithagun | 4 | Kalazniq (S57), YeetFrog (S59), Vogelfan (S60)\*\*\*, iron\_crate (S61) |
 | 33 | PR0BA | 3 | Mr9Madness (S11), Mr9Madness (S18), Smashking242 (S23) |
 | 33 | P\_Earl\_ | 3 | Mr9Madness (S4), PR0BA (S4), redblack5 (S4) |
